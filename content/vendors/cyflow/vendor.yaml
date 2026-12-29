@@ -1,0 +1,7 @@
+name: Cyflow
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: itnation
+    listed_name: Cyflow
+    discovered_on: 2026-12-29

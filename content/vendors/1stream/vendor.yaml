@@ -1,0 +1,34 @@
+name: 1Stream
+category: Cloud communications
+aliases:
+  - bvoip
+reach:
+  value: 2700
+  unit: partners
+  qualifier: plus
+  note: A 2024 bvoip company announcement counted partners across its ecosystem. The statement includes channel relationships beyond MSPs.
+  source: https://www.1stream.com/news/1stream-featured-in-2024-frost-radar-report-0
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: 1Stream
+    discovered_on: 2026-12-29
+    listed_website: https://www.1stream.com/
+  - source_id: kaseya-apac
+    listed_name: 1Stream
+    discovered_on: 2026-12-29
+    listed_website: https://www.1stream.com/
+channels:
+  - channel_id: 1stream-security-information
+    label: 1Stream · Security information
+    url: https://www.1stream.com/trust
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

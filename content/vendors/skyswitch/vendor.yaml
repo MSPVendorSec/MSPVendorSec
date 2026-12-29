@@ -1,0 +1,28 @@
+name: SkySwitch
+category: Cloud communications
+reach:
+  value: 500
+  unit: msps
+  qualifier: plus
+  note: A 2020 SkySwitch case study described its MSP partners using a range of billing systems. This is a historical lower bound.
+  source: https://skyswitch.com/wp-content/uploads/2020/06/2020-Datagate-SkySwitch-CS-US-Letter-c-1.pdf#page=1
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: SkySwitch
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/skyswitch/
+channels:
+  - channel_id: skyswitch-status-guide
+    label: SkySwitch · Status page guide
+    url: https://docs.skyswitch.com/en/articles/912-statuspage-faqs
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

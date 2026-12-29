@@ -1,0 +1,51 @@
+name: AvePoint
+category: Backup / recovery
+aliases:
+  - AvePoint Cloud Backup
+  - AvePoint Elements
+product_hint: Cloud Backup and SaaS management
+channels:
+  - label: Trust Centre
+    url: https://www.avepoint.com/company/trust-center
+    scope: Trust / support
+    method: Public page
+    note: Vendor trust information.
+    channel_id: avepoint-c788bb6853
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Security notice example
+    url: https://www.avepoint.com/company/security-notice-connectwise-cloud-backup
+    scope: Security bulletin / incident
+    method: Public notice
+    note: Response to another vendor's incident; not evidence of an AvePoint breach. Recurring feed
+      unverified.
+    channel_id: avepoint-47e0168d60
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+discovery:
+  - source_id: channelcon
+    listed_name: Avepoint
+    discovered_on: 2026-12-29
+    listed_website: https://www.avepoint.com/
+  - source_id: itnation
+    listed_name: AvePoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: AvePoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: AvePoint
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-avepoint.png
+  - source_id: mspvendors-az
+    listed_name: Avepoint
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/avepoint/

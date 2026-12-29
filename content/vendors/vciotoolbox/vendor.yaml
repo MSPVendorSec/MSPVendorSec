@@ -1,0 +1,32 @@
+name: vCIOToolbox
+category: Service delivery / client management
+reach:
+  unit: employees
+  value: 2
+  qualifier: estimate
+  source: https://www.linkedin.com/company/vciotoolbox
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: vCIOToolbox
+    discovered_on: 2026-12-29
+    listed_website: https://vciotoolbox.com/
+  - source_id: mspvendors-az
+    listed_name: vCIOToolbox
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/vciotoolbox/
+channels:
+  - channel_id: vciotoolbox-service-help
+    label: vCIOToolbox · Partner support
+    url: https://vciotoolbox.com/contact-us-for-support/
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

@@ -1,0 +1,32 @@
+name: Moovila
+category: Service delivery / client management
+reach:
+  value: 100
+  unit: msps
+  qualifier: estimate
+  note: A Moovila representative described the approximate number of MSPs working with the company to CRN in 2024. The figure is historical.
+  source: https://www.crn.com/events/14-hot-products-from-xchange-2024
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Moovila
+    discovered_on: 2026-12-29
+    listed_website: https://www.moovila.com/
+  - source_id: channelcon
+    listed_name: Moovila
+    discovered_on: 2026-12-29
+    listed_website: https://www.moovila.com/
+channels:
+  - channel_id: moovila-service-help
+    label: Moovila · Partner support
+    url: https://moovila.zendesk.com/hc/en-us
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

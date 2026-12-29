@@ -1,0 +1,51 @@
+name: Rev.io
+category: RMM / PSA
+aliases:
+  - Tigerpaw
+  - Overgroup
+reach:
+  value: 1000
+  unit: msps
+  qualifier: plus
+  note: Rev.io gives a separate estimate for MSPs using its software. Its overall customer population also includes other service providers.
+  source: https://www.rev.io/kaseya-alternative
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Rev.io
+    discovered_on: 2026-12-29
+    listed_website: https://www.rev.io/
+  - source_id: channelcon
+    listed_name: Rev.io
+    discovered_on: 2026-12-29
+    listed_website: https://www.rev.io/
+  - source_id: pax8-sponsors
+    listed_name: Rev.io
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-rev-io.png
+channels:
+  - channel_id: rev-io-status-guide
+    label: Rev.io · Status page guide
+    url: https://www.rev.io/blog/solutions/embracing-transparency
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: rev-io-updates
+    label: Rev.io · Product updates
+    url: https://help.psarev.io/en/news
+    scope: Trust / support
+    method: Public page
+    note: Check changes to the product and published fixes.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

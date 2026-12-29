@@ -1,0 +1,12 @@
+name: SonicWall
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: SonicWall
+    discovered_on: 2026-12-29
+    listed_website: https://www.sonicwall.com/
+  - source_id: mspvendors-az
+    listed_name: SonicWall
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/sonicwall/

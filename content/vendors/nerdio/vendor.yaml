@@ -1,0 +1,53 @@
+name: Nerdio
+category: Network / cloud
+reach:
+  value: 1800
+  qualifier: plus
+  focus: platform
+  unit: msps
+  context: "N. America · 2025"
+  source: https://www.channeldive.com/news/nerdio-microsoft-copilot-msp-channel-partners/807490/
+  note: North America only. Channel Dive reported the regional MSP customer base in December 2025.
+    Nerdio’s larger worldwide customer figure also includes enterprises.
+  checked: 2026-12-29
+discovery:
+  - source_id: pax8-discount
+    listed_name: Nerdio
+    discovered_on: 2026-12-29
+  - source_id: pax8-awards
+    listed_name: Nerdio
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Nerdio
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-nerdio.png
+  - source_id: mspvendors-az
+    listed_name: Nerdio
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/nerdio/
+channels:
+  - channel_id: nerdio-trust
+    label: Nerdio Trust Center
+    url: https://getnerdio.com/nerdio-trust-center/
+    scope: Trust / support
+    method: Public page
+    note: Product security and compliance information.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: nerdio-release
+    label: Nerdio Manager for MSP release notes
+    url: https://nmmhelp.getnerdio.com/hc/en-us/articles/360055385832-NMM-Release-Notes
+    scope: Trust / support
+    method: Public page
+    note: Look for updates relevant to the deployed MSP edition. These notes also cover ordinary product
+      changes.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

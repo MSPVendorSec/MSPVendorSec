@@ -1,0 +1,35 @@
+name: Manage Protect
+category: Distribution
+reach:
+  value: 300
+  unit: msps
+  qualifier: plus
+  note: The distributor reports its MSP partner base in the context of local support for Australia and New Zealand.
+  source: https://www.manageprotect.com/support/
+  focus: msp-service
+  checked: 2026-12-29
+channels:
+  - label: Service status
+    url: https://manageprotect.statuspage.io/
+    scope: Service status
+    method: Email; SMS; Slack; RSS; Atom
+    note: Status subscriptions verified, not a confirmed separate breach feed.
+    channel_id: manage-protect-a1dce26f66
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Partner support
+    url: https://www.manageprotect.com/support/
+    scope: Trust / support
+    method: Support
+    note: Official support route.
+    channel_id: manage-protect-22c313c68e
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

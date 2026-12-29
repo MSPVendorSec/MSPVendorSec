@@ -1,0 +1,46 @@
+name: Sophos
+category: Security / EDR
+aliases:
+  - Sophos, Inc.
+product_hint: MDR, firewall, endpoint
+reach:
+  value: 7000
+  qualifier: plus
+  focus: specialist
+  unit: msps
+  note: Sophos reports MSP partners within a wider endpoint and network security business. The programme does not represent the company’s entire market.
+  source: https://www.sophos.com/en-us/blog/addressing-the-cybersecurity-skills-shortage-in-smbs
+  checked: 2026-12-29
+channels:
+  - label: Security advisories
+    url: https://www.sophos.com/en-us/security-advisories
+    scope: Security bulletin / incident
+    method: RSS
+    note: Public list includes security incidents and an RSS control.
+    channel_id: sophos-e0c4aede8f
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: kaseya
+    listed_name: Sophos
+    discovered_on: 2026-12-29
+    listed_website: https://www.sophos.com/en-us/
+  - source_id: channelcon
+    listed_name: Sophos, Inc.
+    discovered_on: 2026-12-29
+    listed_website: https://sophos.com
+  - source_id: pax8-discount
+    listed_name: Sophos
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Sophos
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-sophos.png
+  - source_id: mspvendors-az
+    listed_name: Sophos
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/sophos/

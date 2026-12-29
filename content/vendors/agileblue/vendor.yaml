@@ -1,0 +1,28 @@
+name: AgileBlue
+category: Managed security
+reach:
+  value: 60
+  unit: msps
+  qualifier: plus
+  note: MSSP Alert reported a worldwide MSP partner count in 2021. The figure is a historical lower bound.
+  source: https://www.msspalert.com/editorial/news/agileblue-adds-endpoint-protection-to-socaas-product
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: AgileBlue
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/agileblue/
+channels:
+  - channel_id: agileblue-service-help
+    label: AgileBlue · Partner support
+    url: https://help.agileblue.com/contacting-agileblue-soc-support
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

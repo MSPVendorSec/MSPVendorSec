@@ -1,0 +1,28 @@
+name: Cloudflare
+category: Network / cloud
+product_hint: DNS, WAF, Zero Trust
+channels:
+  - label: Status notification guide
+    url: https://developers.cloudflare.com/support/cloudflare-status/
+    scope: Service status
+    method: Email; webhook; Slack; Discord; Google Chat; RSS; Atom
+    note: Official instructions and independently hosted status notification options.
+    channel_id: cloudflare-fe79b98fe6
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Incident RSS
+    url: https://www.cloudflarestatus.com/api/v3/incidents.rss
+    scope: Service status
+    method: RSS
+    note: Exact feed documented in official guide.
+    channel_id: cloudflare-cd10dd5954
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: https://www.cloudflarestatus.com/api/v3/incidents.rss
+    method_verification: documented

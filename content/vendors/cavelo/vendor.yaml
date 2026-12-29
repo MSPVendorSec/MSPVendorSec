@@ -1,0 +1,38 @@
+name: Cavelo
+category: Vulnerability / risk management
+aliases:
+  - Cavelo, Inc
+reach:
+  unit: employees
+  value: 25
+  qualifier: estimate
+  source: https://www.msp-navigator.com/vendors/cavelo-inc
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Cavelo, Inc
+    discovered_on: 2026-12-29
+    listed_website: https://www.cavelo.com/
+  - source_id: channelcon
+    listed_name: Cavelo
+    discovered_on: 2026-12-29
+    listed_website: https://Cavelo.com
+  - source_id: pax8-sponsors
+    listed_name: Cavelo
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-cavelo.png
+channels:
+  - channel_id: cavelo-security-information
+    label: Cavelo · Security information
+    url: https://www.cavelo.com/trust
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

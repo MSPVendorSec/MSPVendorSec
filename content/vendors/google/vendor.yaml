@@ -1,0 +1,11 @@
+name: Google
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: pax8-awards
+    listed_name: Google
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Google
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-google-enterprise.png

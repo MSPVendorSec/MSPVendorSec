@@ -1,0 +1,43 @@
+name: Microsoft
+category: Network / cloud
+aliases:
+  - Microsoft 365
+  - M365
+  - Entra ID
+  - Intune
+  - Azure
+  - Microsoft Defender
+product_hint: Microsoft 365, Entra, Intune, Azure, Defender
+channels:
+  - label: MSRC Security Update Guide
+    url: https://msrc.microsoft.com/update-guide
+    scope: Security bulletin / incident
+    method: Public page
+    note: Product vulnerability disclosures; dedicated vendor incident subscriptions distinct.
+    channel_id: microsoft-ef9996ed23
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Cloud service health
+    url: https://status.cloud.microsoft/
+    scope: Service status
+    method: Status page
+    note: Public service health; tenant-specific information may require admin access.
+    channel_id: microsoft-b029d261b1
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: pax8-awards
+    listed_name: Microsoft
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Microsoft
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-microsoft.png

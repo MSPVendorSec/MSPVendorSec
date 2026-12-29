@@ -1,0 +1,11 @@
+name: Evo Security
+category: Documentation / PAM
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Evo Security
+    discovered_on: 2026-12-29
+  - source_id: mspvendors-az
+    listed_name: Evo Security
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/evosecurity_1/

@@ -1,0 +1,28 @@
+name: RingLogix
+category: Cloud communications
+reach:
+  value: 600
+  unit: partners
+  qualifier: plus
+  note: RingLogix reports partners selling under their own brands. It does not separate MSPs from other resellers in that statement.
+  source: https://www.ringlogix.com/msps
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: RingLogix
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/ringlogix/
+channels:
+  - channel_id: ringlogix-status-guide
+    label: RingLogix · Status page guide
+    url: https://support.ringlogix.com/portal/en/kb/articles/status-page
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

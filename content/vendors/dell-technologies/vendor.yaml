@@ -1,0 +1,7 @@
+name: Dell Technologies
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: itnation
+    listed_name: Dell Technologies
+    discovered_on: 2026-12-29

@@ -1,0 +1,40 @@
+name: DNSFilter
+category: Security / EDR
+aliases:
+  - Zorus
+reach:
+  value: 6000
+  unit: msps
+  qualifier: plus
+  note: The provider gives a specific count of MSPs using DNSFilter.
+  source: https://www.dnsfilter.com/msp
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: DNS Filter
+    discovered_on: 2026-12-29
+    listed_website: https://www.dnsfilter.com/
+  - source_id: itnation
+    listed_name: DNSFilter
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: DNSFilter
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: DNSFilter
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-dns-filter.png
+channels:
+  - label: Service status history
+    url: https://status.dnsfilter.com/history
+    scope: Service status
+    method: Status page
+    note: General incident history. Subscription methods not verified.
+    channel_id: dnsfilter-0c2720291b
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

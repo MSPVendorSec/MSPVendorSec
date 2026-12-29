@@ -1,0 +1,42 @@
+name: Intermedia
+category: Cloud communications
+aliases:
+  - Intermedia Cloud Communications
+reach:
+  value: 7500
+  unit: partners
+  qualifier: plus
+  note: The company reports channel partners across its reseller and agent models. A separate MSP count was unavailable.
+  source: https://www.intermedia.com/about-us/who-we-are
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Intermedia
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/intermedia/
+channels:
+  - channel_id: intermedia-security-information
+    label: Intermedia · Security information
+    url: https://trust.intermedia.com/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: intermedia-reporting
+    label: Intermedia · Security reporting
+    url: https://www.intermedia.com/about-us/vulnerability-disclosure
+    scope: Trust / support
+    method: Public page
+    note: Follow the published scope and process for reporting a security concern.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

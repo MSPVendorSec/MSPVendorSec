@@ -1,0 +1,8 @@
+name: Orpheus Cybersecurity
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Orpheus Cybersecurity
+    discovered_on: 2026-12-29
+    listed_website: https://orpheus-cyber.com/us/

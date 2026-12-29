@@ -1,0 +1,42 @@
+name: CYRISMA
+category: Vulnerability / risk management
+reach:
+  value: 4000
+  unit: customers
+  qualifier: plus
+  note: The company reports organisations served across its risk and compliance platform. It does not break out MSPs.
+  source: https://www.cyrisma.com/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: CYRISMA
+    discovered_on: 2026-12-29
+    listed_website: https://cyrisma.com
+  - source_id: itnation
+    listed_name: Cyrisma
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Cyrisma
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: CYRISMA
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/05/beyond-logo-cyrisma.png
+  - source_id: mspvendors-az
+    listed_name: Cyrisma
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cyrisma/
+channels:
+  - channel_id: cyrisma-service-help
+    label: CYRISMA · Partner support
+    url: https://support.cyrisma.com/
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

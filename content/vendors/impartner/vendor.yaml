@@ -1,0 +1,8 @@
+name: Impartner
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Impartner
+    discovered_on: 2026-12-29
+    listed_website: https://www.impartner.com

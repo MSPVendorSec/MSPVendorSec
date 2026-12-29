@@ -1,0 +1,30 @@
+name: CyberQP
+category: Identity / privileged access
+aliases:
+  - Quickpass
+reach:
+  value: 1000
+  qualifier: plus
+  focus: msp-service
+  unit: msps
+  note: Privileged access management offering.
+  source: https://go.cyberqp.com/CyberQPLovesMSPs
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: CyberQP
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cyberqp/
+channels:
+  - channel_id: cyberqp-status
+    label: CyberQP · Service status
+    url: https://status.cyberqp.com/history
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

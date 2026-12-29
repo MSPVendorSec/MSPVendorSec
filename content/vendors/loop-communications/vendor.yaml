@@ -1,0 +1,8 @@
+name: Loop Communications
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Loop Communications
+    discovered_on: 2026-12-29
+    listed_website: https://www.loopcommunications.com/

@@ -1,0 +1,10 @@
+name: OIT
+category: Network / cloud
+provisional: true
+aliases:
+  - OIT, LLC
+discovery:
+  - source_id: mspvendors-az
+    listed_name: OIT, LLC
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/oit/

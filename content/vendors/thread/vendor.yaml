@@ -1,0 +1,46 @@
+name: Thread
+category: Service delivery / client management
+aliases:
+  - getthread
+reach:
+  value: 750
+  qualifier: plus
+  focus: msp-service
+  unit: msps
+  source: https://www.getthread.com/
+  note: MSPs using Thread for service desk communication and automation.
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Thread
+    discovered_on: 2026-12-29
+    listed_website: https://www.getthread.com/
+  - source_id: pax8-sponsors
+    listed_name: Thread
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-thread.png
+channels:
+  - label: Security updates
+    url: https://trust.getthread.com/updates
+    scope: Security bulletin / incident
+    method: Email subscription
+    note: Vendor explicitly directs partners to subscribe to trust centre updates for email alerts.
+    channel_id: thread-706ab5cbc2
+    recipient: Security-update email subscribers; affected partners also contacted during incident
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Service status
+    url: https://status.getthread.com/
+    scope: Service status
+    method: Email; SMS; Slack; RSS; Atom
+    note: General status including incident updates.
+    channel_id: thread-5c28ce2df4
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

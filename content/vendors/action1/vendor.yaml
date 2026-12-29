@@ -1,0 +1,28 @@
+name: Action1
+category: RMM / PSA
+product_hint: Patch management
+channels:
+  - label: Service status
+    url: https://status.action1.com/
+    scope: Service status
+    method: Status page
+    note: Service status page; subscription controls not verified.
+    channel_id: action1-6cf64d7dfe
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Security information
+    url: https://www.action1.com/legal/security/
+    scope: Trust / support
+    method: Public page
+    note: General security information, not confirmed disclosure feed.
+    channel_id: action1-d07b520cc3
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

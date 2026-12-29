@@ -1,0 +1,35 @@
+name: Alternative Payments
+category: Sales / billing
+reach:
+  value: 1000
+  unit: msps
+  qualifier: plus
+  note: The vendor’s summary of an MSP Success interview describes MSPs supported at the time. The platform also serves other businesses.
+  source: https://www.alternativepayments.io/resources/msp-success-alternative-payments-debuts-api-to-accelerate-msp-payment-workflows
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: Alternative Payments
+    discovered_on: 2026-12-29
+    listed_website: https://www.alternativepayments.io/
+  - source_id: itnation
+    listed_name: Alternative Payments
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Alternative Payments
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-alternative-payments.png
+channels:
+  - channel_id: alternative-payments-status
+    label: Alternative Payments · Service status
+    url: https://alternativepayments.statuspage.io/history
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

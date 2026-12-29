@@ -1,0 +1,8 @@
+name: SaaS Alerts
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: SaaS Alerts
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/saasalerts/

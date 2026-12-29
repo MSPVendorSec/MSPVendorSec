@@ -1,0 +1,40 @@
+name: Hook Security
+category: Security awareness
+reach:
+  value: 500
+  unit: customers
+  qualifier: plus
+  note: Hook reports accounts served. It describes hundreds of MSP partners separately without a precise count.
+  source: https://www.hooksecurity.co/about
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Hook Security
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/hooksecurity/
+channels:
+  - channel_id: hook-security-security-information
+    label: Hook Security · Security information
+    url: https://trust.hooksecurity.co/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: hook-security-status-email
+    label: Hook Security · Service updates by email
+    url: https://status.hooksecurity.co/subscribe/email
+    scope: Service status
+    method: Email subscription
+    note: The provider offers email updates for incidents and planned maintenance.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

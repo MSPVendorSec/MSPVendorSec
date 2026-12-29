@@ -1,0 +1,50 @@
+name: Blackpoint Cyber
+category: Managed security
+reach:
+  value: 1800
+  unit: msps
+  qualifier: plus
+  note: Blackpoint counts MSPs protected worldwide, separately from individual customer endpoints.
+  source: https://blackpointcyber.com/platform/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+    listed_website: https://blackpointcyber.com/
+  - source_id: kaseya-apac
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+    listed_website: https://blackpointcyber.com/
+  - source_id: channelcon
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+    listed_website: https://blackpointcyber.com/
+  - source_id: itnation
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-blackpoint.png
+  - source_id: mspvendors-az
+    listed_name: Blackpoint Cyber
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/blackpointcyber/
+channels:
+  - channel_id: blackpoint-cyber-security-information
+    label: Blackpoint Cyber · Security information
+    url: https://blackpointcyber.com/company/trust-center/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

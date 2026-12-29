@@ -1,0 +1,28 @@
+name: V2 Cloud
+category: Network / cloud
+reach:
+  value: 100
+  unit: msps
+  qualifier: plus
+  note: V2 Cloud identifies the provider partners working with its cloud desktop team. The estimate excludes individual desktop users.
+  source: https://v2cloud.com/blog/msps-scale-client-success-cloud-desktops
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: V2 Cloud
+    discovered_on: 2026-12-29
+    listed_website: https://v2cloud.com/
+channels:
+  - channel_id: v2-cloud-status
+    label: V2 Cloud · Service status
+    url: https://status.v2cloud.com/
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

@@ -1,0 +1,17 @@
+name: JumpCloud
+category: Documentation / PAM
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: JumpCloud
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/jumpcloud/
+reach:
+  value: 800
+  qualifier: reported
+  focus: specialist
+  unit: msps
+  source: https://www.enterprisetimes.co.uk/2024/09/24/jumpcloud-launches-new-partner-program/
+  note: Enterprise Times reported this MSP partner claim in 2024. The public partner finder covered a
+    smaller subset. JumpCloud sells a broader identity platform.
+  checked: 2026-12-29

@@ -1,0 +1,79 @@
+name: Rewst
+category: Automation / integration
+reach:
+  value: 1500
+  qualifier: plus
+  focus: platform
+  unit: msps
+  note: MSPs using the automation platform, as reported at the launch of the new Rewst platform.
+  source: https://go.rewst.io/brand-ga
+  checked: 2026-12-29
+channels:
+  - label: US status
+    url: https://status-us.rewst.io/
+    scope: Service status
+    method: Subscribe (method not checked)
+    note: Regional status feed with a subscribe control.
+    channel_id: rewst-b048f77a5c
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: UK status history
+    url: https://status-uk.rewst.io/history
+    scope: Service status
+    method: Status history
+    note: Regional service status history.
+    channel_id: rewst-9043c679b6
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Security event
+    url: https://status-us.rewst.io/history/fd4f7ee563a73795
+    scope: Security bulletin / incident
+    method: Public page
+    note: Example vendor security event published on regional status service.
+    channel_id: rewst-24bf364aee
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Trust Centre
+    url: https://rewst.io/trust-center
+    scope: Trust / support
+    method: Public page
+    note: General security/compliance information.
+    channel_id: rewst-b4e2cac7ca
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: kaseya
+    listed_name: Rewst
+    discovered_on: 2026-12-29
+    listed_website: https://rewst.io/
+  - source_id: channelcon
+    listed_name: Rewst
+    discovered_on: 2026-12-29
+    listed_website: https://www.rewst.io
+  - source_id: pax8-discount
+    listed_name: Rewst
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Rewst
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-rewst.png
+  - source_id: mspvendors-az
+    listed_name: Rewst
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/rewst/

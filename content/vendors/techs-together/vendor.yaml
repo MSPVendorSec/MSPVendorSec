@@ -1,0 +1,30 @@
+name: Techs+Together
+category: Distribution
+aliases:
+  - Techs+ Together
+reach:
+  value: 2000
+  unit: msps
+  qualifier: plus
+  note: The buying group states how many MSPs have joined. This cumulative membership figure may include inactive members.
+  source: https://techstogether.com/msp-buying-group-faq/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Techs+ Together
+    discovered_on: 2026-12-29
+    listed_website: https://techstogether.com/
+channels:
+  - channel_id: techs-together-service-help
+    label: Techs+Together · Partner support
+    url: https://techstogether.com/faq/
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

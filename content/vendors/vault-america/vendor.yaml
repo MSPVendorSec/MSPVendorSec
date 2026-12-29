@@ -1,0 +1,8 @@
+name: Vault America
+category: Backup / recovery
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Vault America
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/vaultamerica/

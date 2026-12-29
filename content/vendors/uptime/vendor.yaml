@@ -1,0 +1,28 @@
+name: Uptime
+category: MSP service desk / NOC
+reach:
+  value: 500
+  unit: msps
+  qualifier: plus
+  note: A 2026 profile of the company’s leadership reported the number of MSPs supported worldwide.
+  source: https://mspinfluencer.com/jason-kemsley-2026-mspinfluencer-channel-leader/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Uptime
+    discovered_on: 2026-12-29
+    listed_website: https://www.uptimeglobal.tech/
+channels:
+  - channel_id: uptime-security-information
+    label: Uptime · Security information
+    url: https://www.uptimeglobal.tech/faq
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

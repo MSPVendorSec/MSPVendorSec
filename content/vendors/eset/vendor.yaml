@@ -1,0 +1,8 @@
+name: ESET
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: ESET
+    discovered_on: 2026-12-29
+    listed_website: https://www.eset.com/

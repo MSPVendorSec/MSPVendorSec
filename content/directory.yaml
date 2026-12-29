@@ -1,0 +1,6 @@
+version: "0.9"
+review_date: 2026-12-29
+profile_limit: 100
+reach_scale_max: 50000
+coverage: Public vendor listings and notification routes with selected MSP profiles. Discovery shows
+  how a name was found. Missing routes and incident records indicate limits in coverage.

@@ -1,0 +1,8 @@
+name: Xplifi
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Xplifi
+    discovered_on: 2026-12-29
+    listed_website: https://www.xplifi.com/

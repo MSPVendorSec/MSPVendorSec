@@ -1,0 +1,10 @@
+name: Schneider Electric
+category: Network / cloud
+provisional: true
+aliases:
+  - Schneider Electric SE
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Schneider Electric SE
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/schneiderelectric/

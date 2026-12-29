@@ -1,0 +1,16 @@
+name: Fortinet
+category: Network / cloud
+product_hint: FortiGate, FortiOS, FortiClient
+channels:
+  - label: PSIRT advisories
+    url: https://fortiguard.fortinet.com/psirt
+    scope: Security bulletin / incident
+    method: Public page
+    note: Official product security advisories; subscription method not checked.
+    channel_id: fortinet-a0ad5fc098
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

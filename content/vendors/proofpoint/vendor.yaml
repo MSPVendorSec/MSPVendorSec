@@ -1,0 +1,49 @@
+name: Proofpoint
+category: Security / EDR
+aliases:
+  - Proofpoint Essentials
+product_hint: Email security
+channels:
+  - label: Security advisories
+    url: https://www.proofpoint.com/us/security/security-advisories
+    scope: Security bulletin / incident
+    method: Public page
+    note: Vendor advisory page. Dedicated push method not verified.
+    channel_id: proofpoint-6eaea3b10d
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Security information
+    url: https://www.proofpoint.com/us/security
+    scope: Trust / support
+    method: Public page
+    note: Official security area.
+    channel_id: proofpoint-2963bf753d
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: channelcon
+    listed_name: Proofpoint
+    discovered_on: 2026-12-29
+    listed_website: https://www.proofpoint.com/us
+  - source_id: pax8-discount
+    listed_name: Proofpoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-awards
+    listed_name: Proofpoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Proofpoint
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-proofpoint.png
+  - source_id: mspvendors-az
+    listed_name: Proofpoint
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/proofpoint/

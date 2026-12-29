@@ -1,0 +1,39 @@
+name: ThreatMate
+category: Vulnerability / risk management
+reach:
+  unit: employees
+  value: 2
+  qualifier: estimate
+  source: https://www.linkedin.com/company/threatmate
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: ThreatMate
+    discovered_on: 2026-12-29
+    listed_website: https://www.threatmate.com/
+  - source_id: channelcon
+    listed_name: Threatmate
+    discovered_on: 2026-12-29
+    listed_website: https://www.threatmate.com
+  - source_id: pax8-discount
+    listed_name: Threatmate
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: ThreatMate
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-threatmate.png
+channels:
+  - channel_id: threatmate-security-information
+    label: ThreatMate · Security information
+    url: https://www.threatmate.com/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

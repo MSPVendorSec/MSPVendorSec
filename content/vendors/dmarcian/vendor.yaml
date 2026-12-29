@@ -1,0 +1,10 @@
+name: dmarcian
+category: Security / EDR
+provisional: true
+aliases:
+  - dMarcian, Inc.
+discovery:
+  - source_id: channelcon
+    listed_name: dMarcian, Inc.
+    discovered_on: 2026-12-29
+    listed_website: https://dmarcian.com/

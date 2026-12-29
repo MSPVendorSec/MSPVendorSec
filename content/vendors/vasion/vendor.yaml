@@ -1,0 +1,8 @@
+name: Vasion
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Vasion
+    discovered_on: 2026-12-29
+    listed_website: https://vasion.com/

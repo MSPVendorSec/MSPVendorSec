@@ -1,0 +1,28 @@
+name: TruGrid
+category: Secure access
+reach:
+  value: 3000
+  unit: customers
+  qualifier: plus
+  note: TruGrid gives a worldwide count of organisations, which includes customers outside the MSP channel.
+  source: https://www.trugrid.com/press-kit/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: TruGrid
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/trugrid/
+channels:
+  - channel_id: trugrid-security-information
+    label: TruGrid · Security information
+    url: https://www.trugrid.com/security-policy/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

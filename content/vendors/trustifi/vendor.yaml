@@ -1,0 +1,8 @@
+name: Trustifi
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Trustifi
+    discovered_on: 2026-12-29
+    listed_website: https://trustifi.com/

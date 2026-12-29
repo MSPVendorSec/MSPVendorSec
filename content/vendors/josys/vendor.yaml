@@ -1,0 +1,8 @@
+name: Josys
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: kaseya-apac
+    listed_name: Josys
+    discovered_on: 2026-12-29
+    listed_website: https://www.josys.com/msp

@@ -1,0 +1,7 @@
+name: Galactic Advisors
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Galactic Advisors
+    discovered_on: 2026-12-29

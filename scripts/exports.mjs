@@ -1,0 +1,103 @@
+import { hostingLabel } from '../templates/filters.mjs'
+import { measure } from '../templates/pages.mjs'
+
+// Quote values for spreadsheets, including vendor names starting with a formula marker.
+export function csvCell(value) {
+  let text = value == null ? '' : String(value)
+  if (/^\s*[=+\-@\t\r]/.test(text)) text = "'" + text
+  return /[",\r\n]/.test(text) ? '"'+text.replaceAll('"','""')+'"' : text
+}
+export function csv(vendors) {
+  const rows=['vendor_id,vendor,category,products,checked,channel_id,label,url,scope,method,recipient,machine_feed_url,notification_delivery_tested,note,route_status,discovery_events,discovery_urls,category_provisional,hosting_options']
+  for (const v of vendors) {
+    for (const c of v.channels.length?v.channels:[{}]) {
+      rows.push([v.vendor_id,v.vendor,v.category,v.products,v.checked,c.channel_id,c.label,c.url,c.scope,
+        c.method,c.recipient,c.machine_feed_url,c.notification_delivery_tested,c.note,v.route_status,
+        v.discovery_sources.map(s=>s.event).join(' | '),v.discovery_sources.map(s=>s.url).join(' | '),
+        v.category_provisional,v.profile?.hosting.join(' | ')].map(csvCell).join(','))
+    }
+  }
+  return rows.join('\r\n')+'\r\n'
+}
+
+// One row per event, even when several vendor pages link to it.
+export function incidentCsv(events){
+  const rows=['id,date,date_basis,severity,severity_reason,hosting,hosting_note,kind,status,title,vendor_ids,integration_only,scope,checked,summary,sources']
+  for(const e of events){
+    const scope=Object.entries(e.affects).map(([id,label])=>id+' · '+label).join(' | ')
+    rows.push([e.id,e.date,e.date_basis,e.severity,e.severity_reason,e.hosting,e.hosting_note,e.kind,e.status,e.title,
+      Object.keys(e.affects).join(' | '),(e.integration_only||[]).join(' | '),scope,e.checked,e.summary.replaceAll('**',''),e.sources.map(s=>s.url).join(' | ')].map(csvCell).join(','))
+  }
+  return rows.join('\r\n')+'\r\n'
+}
+
+const clean = value => String(value).replace(/([\\<>\[\]*_##])/g,'\\$1').replaceAll('\n',' ')
+const cite = (name,url) => `[${clean(name)}](<${url}>)`
+const refs = links => links.map(s=>cite(s.label,s.url)).join(' · ')
+export function vendorMarkdown(v,origin) {
+  const p=v.profile
+  const lines=['# '+clean(v.vendor),'',v.vendor_id+' · '+clean(v.category)+(v.category_provisional?' (provisional)':''),
+    '',cite('Vendor page',origin+v.page_url)+' · '+cite('JSON',origin+'/api/v1/vendors/'+v.vendor_id)]
+  if (v.aliases.length) lines.push('','Known names include '+v.aliases.map(clean).join(', ')+'.')
+  if (p) {
+    lines.push('',p.summary,'','## Company','',
+      `${clean(p.entity)} · ${clean(p.base)} · Founded ${p.since} · About ${p.age_years} years in ${p.age_as_of_year}`,
+      '',clean(p.primary_use),...(p.staff?['',`Employees · ${clean(p.staff.size)} · ${cite(p.staff.basis,p.staff.source)}`]:[]),
+      '',clean(p.age_basis),'',refs(p.company_sources),'',
+      `${measure(v.reach)}. ${clean(v.reach.note)} ${cite(v.reach.unit==='msps'?'Reach source':'Selection source',v.reach.source)}`,
+      '','## Known products','',
+      `**Hosting options** · ${p.hosting.map(hostingLabel).join(' · ')||'Unspecified'}`,'',clean(p.hosting_note),'',refs(p.hosting_sources),'',
+      ...p.products.map(g=>`- ${cite(g.area,g.source)} · ${hostingLabel(g.hosting)} · ${g.names.map(clean).join(', ')}`),
+      '',`Company and products checked ${p.checked}.`,'','## Security history','',
+      `Reviewed ${p.incident_review.checked}. ${clean(p.incident_review.note)}`,'',refs(p.incident_review.sources))
+    if (!p.incidents.length) lines.push('','No qualifying event found in the sources reviewed. Coverage may be incomplete.')
+    for (const e of p.incidents) {
+      lines.push('',`### ${e.date} · ${clean(e.title)}`,'',
+        `${e.id} · ${e.date_basis} date · ${e.integration_only?.includes(v.vendor_id)?'Integration only':e.kind} · ${e.status} · checked ${e.checked}`,
+        '',`**Severity · ${e.severity}** — ${clean(e.severity_reason)}`,
+        '',`**Affected hosting · ${hostingLabel(e.hosting)}** — ${clean(e.hosting_note)}`,
+        '',...Object.entries(e.affects).map(([id,name])=>`- ${cite(id,origin+'/vendors/'+id+'/')}${e.integration_only?.includes(id)?' (integration only)':''} · ${clean(name)}`),
+        '',e.summary,'',refs(e.sources))
+    }
+  } else {
+    if (v.related_profile_id) lines.push('','See the '+cite('related profile and incident history',origin+'/vendors/'+v.related_profile_id+'/')+'. Check each incident for the product involved.')
+    else lines.push('','This entry has no detailed company or incident review.')
+    if (v.products) lines.push('','Product or service context · '+clean(v.products))
+  }
+  lines.push('','## Notification channels','')
+  if (!v.channels.length) lines.push('No notification routes have been reviewed.')
+  for (const c of v.channels) lines.push(
+    `- ${cite(c.label,c.url)} · ${c.scope} · ${clean(c.method)} · ${c.channel_id}`,
+    `  ${clean(c.note)} ${c.recipient?'Recipient '+clean(c.recipient)+'. ':''}Checked ${c.review_date}. Delivery ${c.notification_delivery_tested?'tested':'untested'}.`)
+  if (v.discovery_sources.length) lines.push('','## Name and listing evidence','',
+    ...v.discovery_sources.map(s=>'- '+cite(s.event,s.profile_url||s.url)+' · '+clean(s.listed_name)))
+  return lines.join('\n')+'\n'
+}
+
+export function agentIndex({config,top,directory,events}) {
+  return `# MSP Security Notices
+
+${directory.vendors.length} vendors, ${top.length} detailed profiles and ${events.length} distinct documented events. Directory review ${config.review_date}. Latest record check ${directory.updated}. Some events concern integrations, tool misuse or affected deployments. Severity is an editorial assessment of the event. Status describes the evidence. The hosting tag on each incident concerns the environment involved. Product groups list available options. Empty results are coverage gaps.
+
+- [Agent guide](${config.origin}/agent-guide.md)
+- [All vendor records](${config.origin}/vendors.json)
+- [MSP profile export](${config.origin}/profiles.json)
+- [Security incident index](${config.origin}/incidents/)
+- [Events by stable ID](${config.origin}/incidents.json)
+- [Incident CSV](${config.origin}/incidents.csv)
+- [Filter by event severity](${config.origin}/api/v1/incidents?severity=critical)
+- [Self-hosted incidents](${config.origin}/api/v1/incidents?hosting=self-hosted)
+- [Vendor index](${config.origin}/index.md)
+- [Full Markdown](${config.origin}/llms-full.txt)
+- [OpenAPI](${config.origin}/openapi.json)
+- [JSON Schema](${config.origin}/schema.json)
+- [Selection rules](${config.origin}/methodology/)
+- [Monitoring prompt](${config.origin}/monitoring-prompt.txt)
+- [CSV](${config.origin}/vendors.csv)
+- [Discovery sources](${config.origin}/discovery-sources.json)
+
+## Featured profiles
+
+${top.map(v=>'- '+cite(v.vendor,config.origin+'/vendors/'+v.vendor_id+'.md')).join('\n')}
+`
+}

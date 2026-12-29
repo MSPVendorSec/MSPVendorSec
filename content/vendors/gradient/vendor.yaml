@@ -1,0 +1,43 @@
+name: Gradient
+category: Sales / billing
+aliases:
+  - Gradient MSP
+  - Synthesize
+reach:
+  value: 1000
+  qualifier: plus
+  focus: msp-service
+  unit: msps
+  source: https://www.meetgradient.com/resources/msp-velocity-report-fall-2026-press-release
+  note: MSPs using the financial operations platform. The figure comes from the 2026 fall industry report announcement.
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Gradient
+    discovered_on: 2026-12-29
+    listed_website: https://www.meetgradient.com/
+channels:
+  - channel_id: gradient-security-information
+    label: Gradient · Security information
+    url: https://www.meetgradient.com/security-compliance
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: gradient-status-guide
+    label: Gradient · Status page guide
+    url: https://support.meetgradient.com/view-status-page
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

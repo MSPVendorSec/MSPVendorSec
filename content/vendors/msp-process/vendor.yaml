@@ -1,0 +1,25 @@
+name: MSP Process
+category: Automation / integration
+aliases:
+  - MSPProcess
+reach:
+  value: 1000
+  unit: customers
+  qualifier: plus
+  note: The vendor reports a combined count of MSPs and IT teams across its service desk products.
+  source: https://mspprocess.com/about-us/
+  focus: msp-service
+  checked: 2026-12-29
+channels:
+  - label: Incident updates
+    url: https://status.mspprocess.com/
+    scope: Security bulletin / incident
+    method: Public page; direct partner email
+    note: Official status page published security incident progress and confirms affected partners were contacted. Public subscription not verified.
+    channel_id: msp-process-302417b4fe
+    recipient: Affected partners contacted directly in the disclosed incident; default recipient unverified
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

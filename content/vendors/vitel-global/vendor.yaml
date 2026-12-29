@@ -1,0 +1,7 @@
+name: Vitel Global
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Vitel Global
+    discovered_on: 2026-12-29

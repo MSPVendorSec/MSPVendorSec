@@ -1,0 +1,39 @@
+name: Pia
+category: Automation / integration
+reach:
+  value: 500
+  unit: msps
+  qualifier: plus
+  note: Pia describes MSPs using its automation platform worldwide. The product site also describes the group as MSP partners.
+  source: https://pia.ai/contact
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Pia
+    discovered_on: 2026-12-29
+    listed_website: https://pia.ai/
+  - source_id: kaseya-apac
+    listed_name: Pia
+    discovered_on: 2026-12-29
+    listed_website: https://pia.ai/
+  - source_id: pax8-discount
+    listed_name: Pia
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Pia
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-pia.png
+channels:
+  - channel_id: pia-security-information
+    label: Pia · Security information
+    url: https://pia.ai/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

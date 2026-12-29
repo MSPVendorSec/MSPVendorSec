@@ -1,0 +1,16 @@
+name: PC Matic
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: PC Matic
+    discovered_on: 2026-12-29
+    listed_website: https://pcmatic.com
+  - source_id: channelcon
+    listed_name: PC Matic
+    discovered_on: 2026-12-29
+    listed_website: https://www.pcmatic.com/
+  - source_id: mspvendors-az
+    listed_name: PC Matic
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/pcmatic/

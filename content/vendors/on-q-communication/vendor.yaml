@@ -1,0 +1,8 @@
+name: On Q Communication
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: kaseya-apac
+    listed_name: On Q Communication
+    discovered_on: 2026-12-29
+    listed_website: https://onq.com.au/

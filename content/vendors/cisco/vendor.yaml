@@ -1,0 +1,58 @@
+name: Cisco
+category: Network / cloud
+aliases:
+  - Cisco Systems, Inc.
+product_hint: Cisco, Meraki, Duo
+channels:
+  - label: Security notifications
+    url: https://sec.cloudapps.cisco.com/security/center/navigation.x?i=122
+    scope: Security bulletin / incident
+    method: Registration
+    note: Official notification registration.
+    channel_id: cisco-ec7c7ba6a7
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Security RSS feeds
+    url: https://sec.cloudapps.cisco.com/security/center/rss.x?i=44
+    scope: Security bulletin / incident
+    method: RSS
+    note: Vendor security RSS options.
+    channel_id: cisco-489982b7ab
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Product alerts
+    url: https://www.cisco.com/c/en/us/support/web/tools/cns/notifications.html
+    scope: Security bulletin / incident
+    method: Subscription
+    note: Official product notification service.
+    channel_id: cisco-5012810bd5
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: kaseya
+    listed_name: Cisco
+    discovered_on: 2026-12-29
+    listed_website: https://www.cisco.com/
+  - source_id: kaseya-apac
+    listed_name: Cisco
+    discovered_on: 2026-12-29
+    listed_website: https://www.cisco.com/
+  - source_id: itnation
+    listed_name: Cisco
+    discovered_on: 2026-12-29
+  - source_id: mspvendors-az
+    listed_name: Cisco Systems, Inc.
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cisco_1/

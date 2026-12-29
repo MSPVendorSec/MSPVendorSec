@@ -1,0 +1,12 @@
+name: Lenovo
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Lenovo
+    discovered_on: 2026-12-29
+    listed_website: https://www.lenovo.com/us/en/solutions/
+  - source_id: pax8-sponsors
+    listed_name: Lenovo
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-lenovo.png

@@ -1,0 +1,10 @@
+name: Insight Enterprises
+category: Distribution
+provisional: true
+aliases:
+  - Insight Enterprises Inc.
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Insight Enterprises Inc.
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/insight/

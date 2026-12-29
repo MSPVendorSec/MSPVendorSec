@@ -1,0 +1,23 @@
+name: Empath
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Empath
+    discovered_on: 2026-12-29
+    listed_website: https://empathmsp.com/
+  - source_id: kaseya-apac
+    listed_name: Empath
+    discovered_on: 2026-12-29
+    listed_website: https://empathmsp.com/
+  - source_id: itnation
+    listed_name: Empath
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Empath
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-empath.png
+  - source_id: mspvendors-az
+    listed_name: Empath
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/empath/

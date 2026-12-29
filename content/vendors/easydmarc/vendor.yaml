@@ -1,0 +1,18 @@
+name: EasyDMARC
+category: Security / EDR
+provisional: true
+aliases:
+  - EasyDMARC Inc.
+discovery:
+  - source_id: kaseya
+    listed_name: EasyDMARC
+    discovered_on: 2026-12-29
+    listed_website: https://easydmarc.com/
+  - source_id: kaseya-apac
+    listed_name: EasyDMARC
+    discovered_on: 2026-12-29
+    listed_website: https://easydmarc.com/
+  - source_id: channelcon
+    listed_name: EasyDMARC Inc.
+    discovered_on: 2026-12-29
+    listed_website: https://easydmarc.com/

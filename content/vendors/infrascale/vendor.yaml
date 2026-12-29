@@ -1,0 +1,28 @@
+name: Infrascale
+category: Backup / recovery
+reach:
+  value: 1000
+  unit: msps
+  qualifier: plus
+  note: Infrascale identifies MSPs using its data protection services in addition to the wider partner and end-customer totals on its company page.
+  source: https://www.infrascale.com/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Infrascale
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/infrascale/
+channels:
+  - channel_id: infrascale-service-help
+    label: Infrascale · Partner support
+    url: https://www.infrascale.com/support/
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

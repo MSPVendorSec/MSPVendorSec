@@ -1,0 +1,45 @@
+name: Addigy
+category: RMM / PSA
+discovery:
+  - source_id: itnation
+    listed_name: Addigy
+    discovered_on: 2026-12-29
+  - source_id: mspvendors-az
+    listed_name: Addigy
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/addigy/
+reach:
+  value: 1800
+  qualifier: estimate
+  focus: platform
+  unit: msps
+  context: "2021"
+  source: https://www.channelpronetwork.com/2022/09/28/addigy-rides-the-work-from-home-tsunami/
+  note: Approximate MSP customers in 2021, reported by ChannelPro in September 2022. This historical
+    figure excludes other IT customers.
+  checked: 2026-12-29
+channels:
+  - channel_id: addigy-security
+    label: Security at Addigy
+    url: https://addigy.com/security/
+    scope: Trust / support
+    method: Public page
+    note: Vendor security information and references to controls for the management platform.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: addigy-status
+    label: Addigy service status
+    url: https://status.addigy.com/
+    scope: Service status
+    method: Public page
+    note: Service incidents, maintenance and historical updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

@@ -1,0 +1,31 @@
+name: Breach Secure Now
+category: Security awareness
+reach:
+  value: 3000
+  unit: msps
+  qualifier: reported
+  note: The company reports MSP partners separately from the client businesses and employees they support.
+  source: https://breachsecurenow.com/breach-secure-now-partners-with-lyra-technology-group/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: pax8-discount
+    listed_name: Breach Secure Now
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Breach Secure Now
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-breach-secure-now.png
+channels:
+  - channel_id: breach-secure-now-contact
+    label: Breach Secure Now · Partner contact
+    url: https://breachsecurenow.com/contact-us-existing-partner/
+    scope: Trust / support
+    method: Public page
+    note: Use the company contact page for questions about support and incident communications.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

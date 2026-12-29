@@ -1,0 +1,76 @@
+- source_id: kaseya
+  event: Kaseya Connect 2026
+  url: https://www.kaseyaconnect.com/sponsors/
+  retrieved: 2026-12-29
+  note: Official organizer 2026 sponsor roll.
+  listed_rows: 98
+  included_vendor_count: 76
+  omitted_non_target_count: 14
+  source_kind: event_discovery
+- source_id: kaseya-apac
+  event: Kaseya Connect APAC sponsor roster
+  url: https://www.kaseyaconnect.com/apac/sponsors/
+  retrieved: 2026-12-29
+  note: Official organizer sponsor names; duplicate sponsor tiers may recur. APAC event year not
+    explicit on the retrieved sponsor page.
+  listed_rows: 35
+  included_vendor_count: 29
+  omitted_non_target_count: 4
+  source_kind: event_discovery
+- source_id: channelcon
+  event: GTIA ChannelCon 2026
+  url: https://channelcon.gtia.org/exhibitors-vendors
+  retrieved: 2026-12-29
+  note: Official organizer exhibitor grid, includes nontechnology exhibitors.
+  listed_rows: 169
+  included_vendor_count: 134
+  omitted_non_target_count: 33
+  source_kind: event_discovery
+- source_id: itnation
+  event: IT Nation Connect Global 2026
+  url: https://connectwise.cventevents.com/event/8ca179c4-f932-45d9-842e-1906b3ff96ef/exhibitors?RefId=exhibitorweb
+  retrieved: 2026-12-29
+  note: Official exhibitor grid, first 50 rendered cards only; not the entire event.
+  listed_rows: 50
+  included_vendor_count: 45
+  omitted_non_target_count: 5
+  source_kind: event_discovery
+- source_id: pax8-discount
+  event: Pax8 Beyond 2026 eligible sponsoring vendors
+  url: https://www.pax8beyond.com/discount-promo/
+  retrieved: 2026-12-29
+  note: Official 2026 promotion eligible sponsor list; not the broader marketplace catalogue.
+  listed_rows: 59
+  included_vendor_count: 63
+  omitted_non_target_count: 0
+  source_kind: event_discovery
+- source_id: pax8-awards
+  event: Pax8 Beyond 2026 vendor award recipients
+  url: https://www.pax8.com/en-us/news-post/pax8-honors-top-partners-and-vendors-with-awards-at-pax8-beyond-2026/
+  retrieved: 2026-12-29
+  note: Only named vendor awards, not MSP partner awards.
+  listed_rows: 17
+  included_vendor_count: 15
+  omitted_non_target_count: 1
+  source_kind: event_discovery
+- source_id: pax8-sponsors
+  event: Pax8 Beyond 2026 sponsor logos
+  url: https://www.pax8beyond.com/pax8beyond-sponsors/
+  retrieved: 2026-12-29
+  note: Organizer page explicitly thanks 2026 sponsors; labels from alt text and reviewed readable
+    logo filenames, not 2027 sponsors.
+  listed_rows: 115
+  included_vendor_count: 111
+  omitted_non_target_count: 4
+  source_kind: event_discovery
+- source_id: mspvendors-az
+  event: MSPVendors.com A–Z vendor profiles
+  url: https://mspvendors.com/vendor/
+  retrieved: 2026-12-29
+  note: Public third-party vendor-name discovery; all 230 visible profile headings. No copied
+    descriptions, ratings, prices, logos, or product listings; source is not an authoritative vendor
+    notice channel.
+  listed_rows: 230
+  included_vendor_count: 221
+  omitted_non_target_count: 8
+  source_kind: third_party_directory

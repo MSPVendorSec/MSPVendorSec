@@ -1,0 +1,32 @@
+name: Nodeware
+category: Vulnerability / risk management
+reach:
+  value: 300
+  unit: msps
+  qualifier: estimate
+  note: Nodeware gave an approximate count of its MSP channel in a December 2026 company announcement.
+  source: https://www.fidelity.com/news/article/default/202612180845PRIMZONEFULLFEED9898840
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: Nodeware
+    discovered_on: 2026-12-29
+    listed_website: https://nodeware.com
+  - source_id: mspvendors-az
+    listed_name: Nodeware
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/nodeware/
+channels:
+  - channel_id: nodeware-contact
+    label: Nodeware · Partner contact
+    url: https://nodeware.com/contact-us
+    scope: Trust / support
+    method: Public page
+    note: Use the company contact page for questions about support and incident communications.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

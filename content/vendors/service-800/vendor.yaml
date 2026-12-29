@@ -1,0 +1,8 @@
+name: SERVICE 800
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: SERVICE 800
+    discovered_on: 2026-12-29
+    listed_website: https://service800.com

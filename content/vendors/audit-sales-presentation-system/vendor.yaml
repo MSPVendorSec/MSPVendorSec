@@ -1,0 +1,8 @@
+name: audIT Sales Presentation System
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: audIT Sales Presentation System
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/auditsalespresentationsystem/

@@ -1,0 +1,8 @@
+name: inSOC
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: inSOC
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/insoc/

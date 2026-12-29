@@ -1,0 +1,28 @@
+name: ZeroTek
+category: Identity / privileged access
+reach:
+  value: 100
+  unit: msps
+  qualifier: plus
+  note: The company gives a lower bound for its MSP partner base. The number of Okta users at those providers is a separate measure.
+  source: https://zerotek.com/about
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: ZeroTek
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/zerotek/
+channels:
+  - channel_id: zerotek-security-information
+    label: ZeroTek · Security information
+    url: https://zerotek.com/privacy-security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

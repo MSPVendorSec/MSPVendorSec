@@ -1,0 +1,8 @@
+name: LevelBlue
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: LevelBlue
+    discovered_on: 2026-12-29
+    listed_website: https://www.levelblue.com/

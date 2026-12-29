@@ -1,0 +1,7 @@
+name: Printix
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: pax8-discount
+    listed_name: Printix (Tungsten Automation)
+    discovered_on: 2026-12-29

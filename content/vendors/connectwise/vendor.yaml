@@ -1,0 +1,90 @@
+name: ConnectWise
+category: RMM / PSA
+aliases:
+  - ScreenConnect
+  - ConnectWise PSA
+  - ConnectWise Manage
+  - ConnectWise Automate
+  - SkyKick
+  - ConnectWise Cloud Backup
+  - ConnectWise LLC
+  - Continuum
+  - ConnectWise Command
+  - Axcient
+  - ITBoost
+  - BrightGauge
+  - WiseSync
+reach:
+  value: 44000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  context: "2024"
+  note: ConnectWise reported its MSP partner reach in 2024. The media kit cites the same partner figure. Broader IT provider totals use a different definition.
+  source: https://www.connectwise.com/company/press/releases/it-nation-announces-finalist-companies-for-the-pitchit-class-of-2024
+  checked: 2026-12-29
+channels:
+  - label: Security advisories
+    url: https://www.connectwise.com/company/trust/advisories
+    scope: Security bulletin / incident
+    method: Public page
+    note: Official incident updates; direct partner communications described.
+    channel_id: connectwise-d2e9c4c8b0
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Security bulletins & RSS
+    url: https://www.connectwise.com/company/trust/security-bulletins
+    scope: Security bulletin / incident
+    method: RSS
+    note: Vendor documents a dedicated security bulletin RSS feed.
+    channel_id: connectwise-91aab9278d
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Service status
+    url: https://status.connectwise.com/
+    scope: Service status
+    method: Subscribe (method not checked)
+    note: General availability channel; not a substitute for security bulletins.
+    channel_id: connectwise-262566a950
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Partner communication channels
+    url: https://www.connectwise.com/company/partner-communications
+    scope: Security bulletin / incident
+    method: Direct account email; RSS; contact settings
+    note: Vendor documents email to primary and product contacts for its security issues, together with security bulletins and RSS. Verify recipients through the account manager or preference centre.
+    recipient: Primary contact and product contact(s)
+    channel_id: connectwise-c02e3c5377
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: channelcon
+    listed_name: ConnectWise LLC
+    discovered_on: 2026-12-29
+    listed_website: https://www.connectwise.com/
+  - source_id: pax8-discount
+    listed_name: ConnectWise
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: ConnectWise
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-connectwise.png
+  - source_id: mspvendors-az
+    listed_name: ConnectWise
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/connectwise/

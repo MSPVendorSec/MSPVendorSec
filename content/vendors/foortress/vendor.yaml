@@ -1,0 +1,8 @@
+name: Foortress
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Foortress
+    discovered_on: 2026-12-29
+    listed_website: https://foortress.com/

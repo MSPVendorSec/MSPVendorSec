@@ -1,0 +1,11 @@
+name: ControlCase
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: ControlCase
+    discovered_on: 2026-12-29
+    listed_website: https://www.controlcase.com/
+  - source_id: itnation
+    listed_name: ControlCase
+    discovered_on: 2026-12-29

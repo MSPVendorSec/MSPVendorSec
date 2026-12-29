@@ -1,0 +1,7 @@
+name: belfor.io
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: itnation
+    listed_name: belfor.io
+    discovered_on: 2026-12-29

@@ -1,0 +1,28 @@
+name: Hosted Network
+category: Network / cloud
+reach:
+  value: 420
+  unit: msps
+  qualifier: plus
+  note: Hosted Network gives the size of its Australian MSP network, separately from individual end customers.
+  source: https://www.hostednetwork.com.au/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya-apac
+    listed_name: Hosted Network
+    discovered_on: 2026-12-29
+    listed_website: https://www.hostednetwork.com.au/
+channels:
+  - channel_id: hosted-network-status-guide
+    label: Hosted Network · Status page guide
+    url: https://kb.hostednetwork.com.au/support/getting-started/getting-support/service-status-and-incidents
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

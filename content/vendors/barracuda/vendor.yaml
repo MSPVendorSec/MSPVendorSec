@@ -1,0 +1,29 @@
+name: Barracuda
+category: Security / EDR
+provisional: true
+aliases:
+  - Barracuda MSP
+discovery:
+  - source_id: kaseya
+    listed_name: Barracuda
+    discovered_on: 2026-12-29
+    listed_website: https://www.barracuda.com/
+  - source_id: kaseya-apac
+    listed_name: Barracuda
+    discovered_on: 2026-12-29
+    listed_website: https://www.barracuda.com/
+  - source_id: channelcon
+    listed_name: Barracuda
+    discovered_on: 2026-12-29
+    listed_website: https://www.barracuda.com/
+  - source_id: itnation
+    listed_name: Barracuda
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Barracuda
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-barracuda.png
+  - source_id: mspvendors-az
+    listed_name: Barracuda MSP
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/barracudamsp/

@@ -1,0 +1,40 @@
+name: Invarosoft
+category: Service delivery / client management
+reach:
+  unit: employees
+  value: 11
+  qualifier: estimate
+  source: https://au.linkedin.com/company/invarosoft
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Invarosoft
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/invarosoft/
+channels:
+  - channel_id: invarosoft-security-information
+    label: Invarosoft · Security information
+    url: https://invarosoft.com/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: invarosoft-service-help
+    label: Invarosoft · Partner support
+    url: https://www.invarosoft.com/contact
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

@@ -1,0 +1,28 @@
+name: TeamViewer
+category: Remote access
+product_hint: Remote support
+channels:
+  - label: Security bulletins
+    url: https://www.teamviewer.com/en/resources/trust-center/security-bulletins/
+    scope: Security bulletin / incident
+    method: Email subscription
+    note: Vendor offers email delivery of security bulletins.
+    channel_id: teamviewer-2b53d1cda9
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Service status
+    url: https://status.teamviewer.com/
+    scope: Service status
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: Status feed also has security notices; separate bulletin email recommended.
+    channel_id: teamviewer-2c6c413daf
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MSP vendor profiles with products, sourced security histories and official notification routes.">
+<title>MSP Security Notices</title>
+<link rel="describedby" href="/llms.txt"><link rel="alternate" type="text/markdown" href="/index.md"><link rel="alternate" type="application/json" href="/vendors.json">
+<link rel="stylesheet" href="/directory.css">
+</head>
+<body>
+{{header}}
+<main class="wrap">
+{{ranking}}
+
+<section id="directory" aria-labelledby="directory-heading">
+ <div class="section-title"><h2 id="directory-heading">All vendors</h2><div class="exports"><a href="/vendors.csv" download>CSV</a><span aria-hidden="true">·</span><a href="/vendors.json" download>JSON</a></div></div>
+ <p class="muted" style="margin-bottom:1rem"><strong id="total">{{total}}</strong> entries · <strong id="reviewed">{{ready}}</strong> with reviewed routes · <strong id="routes">{{routes}}</strong> notification links</p>
+ <div class="toolbar"><div class="field"><label for="q">Search vendors</label><input id="q" type="search" placeholder="e.g. ConnectWise, CyberQP, RSS" autocomplete="off"></div><div class="field"><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div><div class="field"><label for="scope">Notification type</label><select id="scope"><option value="">All types</option><option>Security bulletin / incident</option><option>Service status</option><option>Trust / support</option></select></div></div>
+ <div class="tabs" aria-label="Route status"><button class="tab" data-verification="" aria-pressed="true">All<span id="tabAll">{{total}}</span></button><button class="tab" data-verification="routes_catalogued" aria-pressed="false">Routes listed<span id="tabReady">{{ready}}</span></button><button class="tab" data-verification="needs_review" aria-pressed="false">Needs review<span id="tabPending">{{pending}}</span></button></div>
+ <div class="results"><span id="resultCount" role="status" aria-live="polite"></span><div class="results-controls"><button id="clear" class="link-button">Reset</button><button id="copy" class="link-button">Copy matching links</button></div></div><div id="feedback" role="status" class="statusline"></div>
+ <div class="directory"><div class="head" aria-hidden="true"><div>Vendor</div><div>Notification links</div><div>Route status</div></div><div id="list"></div></div>
+ <div class="pager"><span id="pageInfo"></span><div class="pagination-buttons"><button id="previous" class="btn" disabled>Previous</button><button id="next" class="btn">Next</button></div></div>
+</section>
+<section id="agents" class="agent" aria-labelledby="agent-heading">
+ <div class="agent-row"><div><h2 id="agent-heading">Build a monitoring plan with your AI</h2><p>Copy the ready-to-use prompt into ChatGPT, Claude or another agent.</p></div><div class="agent-actions"><button id="copyPrompt" class="btn primary">Copy monitoring prompt</button><a class="btn" href="/llms.txt">Agent guide</a></div></div><div id="agentFeedback" role="status" class="statusline"></div>
+ <details class="agent-detail"><summary>Customise the prompt and access data</summary><div class="detail-grid"><div><label for="stackInput">Your vendor stack (optional)</label><input type="text" id="stackInput" placeholder="ConnectWise, Keeper, AvePoint" autocomplete="off"><label for="agentPrompt">Prompt</label><textarea id="agentPrompt" readonly></textarea><a class="btn" href="/monitoring-prompt.txt" download>Download base prompt</a></div><div><p class="resource-detail">Read-only resources for humans, agents and integrations.</p><ul class="resources"><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">Full text</a></li><li><a href="/vendors.json">JSON snapshot</a></li><li><a href="/vendors.csv">CSV export</a></li><li><a href="/api/v1/vendors">REST API</a></li><li><a href="/openapi.json">OpenAPI</a></li><li><a href="/schema.json">JSON Schema</a></li><li><a href="/agent-guide.md">MCP tool guide</a></li><li><a href="/profiles.json">Profile data</a></li><li><a href="/incidents.json">Incident records</a></li></ul><p class="resource-detail">Vendor input stays in this page. Keep credentials and client secrets out. Copying this prompt leaves subscriptions and alerts unchanged.</p></div></div></details>
+</section>
+<footer class="foot"><p>Public listings identify names. Check recipients and delivery separately. Status pages can omit security notices.</p><div class="foot-links"><a href="/discovery-sources.json">Discovery sources</a><a href="/agent-guide.md">Data and limitations</a><button id="template" class="link-button">Copy correction template</button><span>Directory review {{date}}</span></div></footer>
+</main>
+<script id="data" type="application/json">{{data}}</script>
+<script>
+const basePrompt={{prompt}};
+const data=JSON.parse(document.querySelector('#data').textContent).sort((a,b)=>a.vendor.localeCompare(b.vendor));
+const $=s=>document.querySelector(s), q=$('#q'), cat=$('#category'), scope=$('#scope'), list=$('#list'), feedback=$('#feedback'), agentFeedback=$('#agentFeedback'), stackInput=$('#stackInput'), promptBox=$('#agentPrompt');
+const pageSize=25;let page=0, verification='',matches=[];
+const ready=data.filter(v=>v.route_status==='routes_catalogued').length, pending=data.length-ready;
+$('#total').textContent=$('#tabAll').textContent=data.length;$('#reviewed').textContent=$('#tabReady').textContent=ready;$('#tabPending').textContent=pending;$('#routes').textContent=data.reduce((sum,v)=>sum+v.channels.length,0);
+const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+const link=(label,url)=>{const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+for(const name of [...new Set(data.map(v=>v.category))].sort()){const o=el('option','',name);o.value=name;cat.append(o)}
+function refreshPrompt(){promptBox.value=basePrompt+(stackInput.value.trim()?'\n\nMy vendor stack: '+stackInput.value.trim():'')}
+stackInput.addEventListener('input',refreshPrompt);refreshPrompt();
+async function copyText(value,out,success){try{await navigator.clipboard.writeText(value);out.textContent=success}catch{const t=el('textarea');t.value=value;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();out.textContent=ok?success:'Clipboard not available. Use the downloadable resource.'}}
+$('#copyPrompt').addEventListener('click',()=>copyText(promptBox.value,agentFeedback,'Prompt copied. Paste it into your agent.'));
+function getMatches(){const needle=q.value.trim().toLowerCase();return data.flatMap(v=>{if(cat.value&&v.category!==cat.value)return [];if(verification&&v.route_status!==verification)return [];let channels=v.channels.filter(c=>!scope.value||c.scope===scope.value);const vendorMatch=[v.vendor,v.vendor_id,v.products,v.category,...v.aliases].join(' ').toLowerCase().includes(needle);if(needle&&!vendorMatch)channels=channels.filter(c=>[c.label,c.url,c.scope,c.method,c.note,c.recipient].join(' ').toLowerCase().includes(needle));if(v.route_status==='needs_review')return !scope.value&&(!needle||vendorMatch)?[{...v,channels:[]}]:[];return channels.length?[{...v,channels}]:[]})}
+function shortScope(s){return s==='Security bulletin / incident'?'Security':s==='Service status'?'Status':'Trust / support'}
+function sourceEvidence(v){const d=el('details','evidence');d.append(el('summary','','Name discovery sources'));const ul=el('ul');for(const source of [...new Map(v.discovery_sources.map(x=>[x.source_id,x])).values()]){const li=el('li');li.append(link(source.event,source.profile_url||source.url));ul.append(li)}d.append(ul);return d}
+function row(v){const a=el('article','vendor');const info=el('div');const name=el('h3');const detail=el('a','',v.vendor);detail.href=v.page_url;name.append(detail);info.append(name,el('div','category',v.category+(v.category_provisional?' · provisional':'')));if(v.route_status==='routes_catalogued'&&v.products&&!v.detailed)info.append(el('div','small',v.products));
+ const routes=el('div','routes'), state=el('div','vendor-status'), pill=el('span','state '+(v.route_status==='routes_catalogued'?'ready':'pending'));pill.append(el('span','dot'),el('span','',v.route_status==='routes_catalogued'?'Routes listed':'Needs review'));state.append(pill);
+ if(v.channels.length){const ul=el('ul','route-list');for(const c of v.channels){const li=el('li','route-item');li.append(link(c.label,c.url),el('span','route-kind',shortScope(c.scope)+' · '+c.method));ul.append(li)}routes.append(ul);const details=el('details','evidence');details.append(el('summary','','Route details'));for(const c of v.channels){const p=el('p');p.append(el('strong','',c.label+': '),document.createTextNode(c.note+(c.recipient?' Recipient: '+c.recipient: ' Recipient not verified.')+' Reviewed '+c.review_date+'.'));details.append(p)}routes.append(details);state.append(el('div','small',v.channels.length+' '+(v.channels.length===1?'link':'links')))}
+ else {routes.append(el('p','empty-route','No reviewed notification route yet.'))}
+ if(v.discovery_sources.length)routes.append(sourceEvidence(v));a.append(info,routes,state);return a}
+function render(){matches=getMatches();const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.min(page,pages-1);const i=page*pageSize, part=matches.slice(i,i+pageSize);list.replaceChildren();for(const v of part)list.append(row(v));if(!matches.length)list.append(el('div','empty','No matching vendors. Try a different search or reset the filters.'));$('#resultCount').textContent=matches.length.toLocaleString('en-AU')+(matches.length===1?' vendor found':' vendors found');$('#pageInfo').textContent=matches.length?'Showing '+(i+1)+'–'+(i+part.length)+' of '+matches.length:'No results';$('#previous').disabled=page===0;$('#next').disabled=page+1>=pages;$('#copy').disabled=!matches.some(v=>v.channels.length)}
+function change(){page=0;feedback.textContent='';render()}
+[q,cat,scope].forEach(e=>e.addEventListener(e===q?'input':'change',change));const tabs=[...document.querySelectorAll('.tab')];function setTab(v){verification=v;for(const e of tabs)e.setAttribute('aria-pressed',String(e.dataset.verification===v));change()}
+tabs.forEach(e=>e.addEventListener('click',()=>setTab(e.dataset.verification)));
+$('#clear').addEventListener('click',()=>{q.value=cat.value=scope.value='';setTab('')});
+function movePage(delta){page+=delta;render();$('#directory-heading').scrollIntoView({block:'start'});}
+$('#previous').addEventListener('click',()=>{if(page>0)movePage(-1)});$('#next').addEventListener('click',()=>{if((page+1)*pageSize<matches.length)movePage(1)});
+$('#copy').addEventListener('click',()=>{const links=matches.flatMap(v=>v.channels.map(c=>v.vendor+' — '+c.label+': '+c.url));if(links.length)copyText(links.join('\n'),feedback,'Copied '+links.length+' matching notification links.');else feedback.textContent='No reviewed notification links in this view.'});
+$('#template').addEventListener('click',()=>copyText('Vendor:\nProduct:\nOfficial notification URL:\nNotification type (security / status / trust):\nMethod (email / RSS / webhook / portal / other):\nAccess requirements:\nSource evidence:\nDate checked:',feedback,'Correction template copied.'));
+render();
+</script>
+</body></html>

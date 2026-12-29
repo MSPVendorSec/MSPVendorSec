@@ -1,0 +1,16 @@
+node_modules/
+dist/
+preview/
+site.tar.gz
+*.log
+
+# Deployment identity, local configuration and credentials
+.openai/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.DS_Store

@@ -1,0 +1,8 @@
+name: Hideez
+category: Documentation / PAM
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Hideez
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/hideez/

@@ -1,0 +1,38 @@
+name: Hatz.ai
+category: Automation / integration
+aliases:
+  - Hatz AI, Inc
+reach:
+  value: 1000
+  unit: msps
+  qualifier: plus
+  note: Hatz reports MSP partners separately from the end users they support.
+  source: https://www.hatz.ai/why-hatz/msps
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Hatz.ai
+    discovered_on: 2026-12-29
+    listed_website: https://hatz.ai/
+  - source_id: channelcon
+    listed_name: Hatz AI, Inc
+    discovered_on: 2026-12-29
+    listed_website: https://hatz.ai/en/
+  - source_id: pax8-sponsors
+    listed_name: Hatz AI
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-hatz.png
+channels:
+  - channel_id: hatz-ai-service-help
+    label: Hatz.ai · Partner support
+    url: https://docs.hatz.ai/en/articles/15681401-support-severity-and-priority-guide
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

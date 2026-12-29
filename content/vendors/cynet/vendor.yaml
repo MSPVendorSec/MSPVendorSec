@@ -1,0 +1,18 @@
+name: Cynet
+category: Security / EDR
+provisional: true
+aliases:
+  - Cynet Security
+discovery:
+  - source_id: channelcon
+    listed_name: Cynet
+    discovered_on: 2026-12-29
+    listed_website: https://cynet.com
+  - source_id: pax8-sponsors
+    listed_name: Cynet
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-cynet.png
+  - source_id: mspvendors-az
+    listed_name: Cynet Security
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cynetsecurity/

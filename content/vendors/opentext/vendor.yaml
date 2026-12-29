@@ -1,0 +1,23 @@
+name: OpenText
+category: Unclassified / research
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: OpenText
+    discovered_on: 2026-12-29
+    listed_website: https://www.opentext.com/
+  - source_id: channelcon
+    listed_name: OpenText
+    discovered_on: 2026-12-29
+    listed_website: https://www.opentext.com
+  - source_id: pax8-discount
+    listed_name: OpenText
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: OpenText
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-opentext.png
+  - source_id: mspvendors-az
+    listed_name: OpenText
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/opentext/

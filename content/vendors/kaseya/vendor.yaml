@@ -1,0 +1,54 @@
+name: Kaseya
+category: RMM / PSA
+aliases:
+  - VSA
+  - Kaseya BMS
+  - Autotask
+  - Unitrends
+  - Datto
+  - Datto RMM
+  - IT Glue
+  - Pulseway
+  - SaaS Alerts
+  - ConnectBooster
+  - Graphus
+  - INKY
+reach:
+  value: 35000
+  qualifier: estimate
+  focus: platform
+  unit: msps
+  context: "2026"
+  note: Approximate MSP customer base quoted in a 2026 Kaseya discussion. Datto and IT Glue are counted within Kaseya. The group’s overall customer figure includes internal IT.
+  source: https://www.truthinit.com/index.php/video/5223/state-of-msp-m-a-platform-insights-valuation-tips/
+  checked: 2026-12-29
+channels:
+  - label: Security advisories & status
+    url: https://status.kaseya.com/
+    scope: Security bulletin / incident
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: Security advisories appear in the status feed; inspect selected components and incident types.
+    channel_id: kaseya-7f314031c2
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: channelcon
+    listed_name: Kaseya
+    discovered_on: 2026-12-29
+    listed_website: https://www.kaseya.com/
+  - source_id: pax8-sponsors
+    listed_name: Kaseya
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-kaseya.png
+  - source_id: mspvendors-az
+    listed_name: Kaseya BMS
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/kaseyabms/
+  - source_id: mspvendors-az
+    listed_name: Unitrends
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/unitrends/

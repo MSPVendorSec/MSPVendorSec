@@ -1,0 +1,33 @@
+name: Sherweb
+category: Distribution
+reach:
+  value: 7500
+  qualifier: plus
+  focus: marketplace
+  unit: msps
+  note: MSPs supported worldwide, including the combined business after the MicroWarehouse acquisition.
+  source: https://www.sherweb.com/about/newsroom/microwarehouse-becomes-sherweb
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Sherweb
+    discovered_on: 2026-12-29
+    listed_website: https://www.sherweb.com/
+  - source_id: mspvendors-az
+    listed_name: Sherweb
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/sherweb/
+channels:
+  - channel_id: sherweb-status
+    label: Service status
+    url: https://status.sherweb.com/
+    scope: Service status
+    method: Public page
+    note: Look up the affected hosted service, region and incident updates. A service incident may have
+      an operational cause.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

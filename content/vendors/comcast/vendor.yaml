@@ -1,0 +1,7 @@
+name: Comcast
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: pax8-awards
+    listed_name: Comcast
+    discovered_on: 2026-12-29

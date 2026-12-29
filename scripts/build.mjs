@@ -1,0 +1,99 @@
+import { existsSync, lstatSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { root, read, readDirectory, assemble, yaml, assert } from './catalogue.mjs'
+import { agentIndex, csv, incidentCsv, vendorMarkdown } from './exports.mjs'
+import { filterStyles } from '../templates/filters.mjs'
+import { date, header, eventIndex, methodContent, methodPage, offlineGuide, ranking, reach, vendorPage } from '../templates/pages.mjs'
+
+const source=readDirectory()
+if (process.argv.includes('--rank')) {
+  console.table(source.rankings.map((v,i)=>({
+    rank:i+1,vendor:v.vendor_id,measure:v.reach.unit,value:reach(v.reach),checked:v.reach.checked,
+    selected:i<source.config.profile_limit,profile:existsSync(join(root,'content','vendors',v.vendor_id,'profile.md'))
+  })))
+  process.exit(0)
+}
+
+const model=assemble(source)
+const {directory,events,top,schema,config}=model
+const {vendors}=directory
+const names=new Map(top.map(v=>[v.vendor_id,v.vendor]))
+const openapi=yaml('contracts/openapi.yaml')
+openapi.servers=[{url:config.origin||'/'}]
+openapi.info.version=config.version
+// Keep all accepted impact and evidence filters aligned with the authoring contract.
+for(const param of openapi.paths['/api/v1/incidents'].get.parameters){
+  if(param.name==='hosting') param.schema.enum=schema.$defs.hosting.enum
+  if(['severity','status'].includes(param.name)) param.schema.enum=schema.$defs.incident.properties[param.name].enum
+}
+const css=[read('templates/directory.css'),read('templates/charts.css'),filterStyles()].join('\n')
+const prompt=read('content/monitoring-prompt.md').trim()
+  .replace('{{directory}}',config.origin?config.origin+'/llms.txt':'the supplied vendors.json file or the /llms.txt guide on the directory site')
+const methodology=methodContent(model,read('content/methodology.md'))
+const guide=agentIndex(model)
+const all=vendors.map(v=>vendorMarkdown(v,config.origin))
+const ready=vendors.filter(v=>v.channels.length).length
+const routes=vendors.reduce((n,v)=>n+v.channels.length,0)
+const inline=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')
+const values={
+  header, ranking:ranking(model), date:date(config.review_date), total:vendors.length, ready, routes,
+  pending:vendors.length-ready, prompt:inline(prompt),
+  data:inline(vendors.map(({reach,profile,...v})=>({...v,detailed:!!profile})))
+}
+const home=read('templates/directory.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>{
+  assert(Object.hasOwn(values,key),'Unexpected template field '+key)
+  return values[key]
+})
+const meta={version:config.version,review_date:config.review_date,updated:directory.updated,coverage:config.coverage}
+const files={
+  '/index.html':home, '/directory.css':css,
+  '/vendors.json':JSON.stringify(directory), '/schema.json':JSON.stringify(schema),
+  '/openapi.json':JSON.stringify(openapi),
+  '/profiles.json':JSON.stringify({...meta,vendors:top}),
+  '/incidents.csv':incidentCsv(events),
+  '/incidents.json':JSON.stringify({...meta,incidents:events}),
+  '/vendors.csv':csv(vendors), '/discovery-sources.json':JSON.stringify(directory.discovery_sources),
+  '/llms.txt':guide,'/llm.txt':guide,'/llms-full.txt':guide+'\n'+all.join('\n---\n\n'),
+  '/agent-guide.md':read('content/agent-guide.md'),'/monitoring-prompt.txt':prompt+'\n',
+  '/index.md':guide+'\n## All vendors\n\n'+vendors.map(v=>'- ['+v.vendor.replaceAll(']','\\]')+'](/vendors/'+v.vendor_id+'.md)').join('\n')+'\n',
+  '/methodology/':methodPage(methodology), '/incidents/':eventIndex(model,names)
+}
+for (const [i,v] of vendors.entries()) {
+  files[v.page_url]=vendorPage(v,names,config)
+  files['/vendors/'+v.vendor_id+'.md']=all[i]
+}
+
+// Fail before writing output if a template produces a broken internal link.
+for (const [path,html] of Object.entries(files)) {
+  if (!path.endsWith('/') && !path.endsWith('.html')) continue
+  for (const [,href] of html.matchAll(/href="(\/[^"?#]*)/g)) {
+    assert(href==='/' || Object.hasOwn(files,href) || href.startsWith('/api/v1/'), 'Bad link in '+path+' to '+href)
+  }
+}
+
+function emit(relative,contents) {
+  const path=join(root,relative)
+  const folder=dirname(path)
+  let current=root
+  for(const part of relative.split('/').slice(0,-1)){
+    current=join(current,part)
+    if(existsSync(current)) assert(realpathSync(current)===current && lstatSync(current).isDirectory(), 'Unexpected output path '+current)
+    else mkdirSync(current)
+  }
+  assert(realpathSync(folder)===folder,'Redirected output folder')
+  const t=lstatSync(path,{throwIfNoEntry:false})
+  assert(!t || (t.isFile() && t.nlink===1 && realpathSync(path)===path),'Unsafe output file '+path)
+  writeFileSync(path,contents,'utf8')
+}
+// Hosting configuration stays local. A standalone build needs no linked project.
+const manifest=existsSync(join(root,'.openai/hosting.json'))
+  ? JSON.parse(read('.openai/hosting.json'))
+  : {capabilities:['mcp']}
+assert(manifest.capabilities.includes('mcp') && !manifest.static,'Expected an MCP Worker')
+const worker='// Generated by npm run build. Edit content, templates and worker/routes.mjs.\nconst assets = '+JSON.stringify(files)+';\n'+read('worker/routes.mjs')
+const portable=offlineGuide(model,names,methodology,css)
+emit('dist/server/index.js',worker)
+emit('dist/.openai/hosting.json',JSON.stringify(manifest,null,2)+'\n')
+emit('preview/MSP-vendor-profiles.html',portable)
+emit('preview/MSP-incidents.csv','\uFEFF'+files['/incidents.csv'])
+console.log(`Built ${vendors.length} vendor pages, ${top.length} profiles, ${events.length} distinct events and ${routes} channels.${'\n'}Worker ${Buffer.byteLength(worker).toLocaleString('en-AU')} bytes. Offline guide in preview/.`)

@@ -1,0 +1,66 @@
+name: CIPP
+category: Automation / integration
+aliases:
+  - CIPP-API
+  - CyberDrain Improved Partner Portal
+reach:
+  value: 10000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  context: "Active MSPs"
+  source: https://cyberdrain.com/products/cipp/facts/
+  note: CyberDrain reports active MSPs using CIPP, including self-hosted users. Its public indicator
+    is Discord membership. The founder also gave an MSP count in an interview. This measures
+    adoption, including unpaid use.
+  checked: 2026-12-29
+channels:
+  - label: CIPP security
+    url: https://github.com/KelvinTegelaar/CIPP/security
+    scope: Security bulletin / incident
+    method: GitHub security page
+    note: Project security policy/advisory location; separate subscription not verified.
+    channel_id: cipp-c4fa223d32
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: CIPP API security
+    url: https://github.com/KelvinTegelaar/CIPP-API/security
+    scope: Security bulletin / incident
+    method: GitHub security page
+    note: Separate API repository security page.
+    channel_id: cipp-9c585089a9
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Release notes
+    url: https://github.com/KelvinTegelaar/CIPP/releases
+    scope: Service status
+    method: GitHub releases
+    note: Release notices; not an incident-only feed.
+    channel_id: cipp-55ccb05747
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Security notification policy
+    url: https://docs.cipp.app/security/cipp-security-and-compliance/security-policy
+    scope: Security bulletin / incident
+    method: GitHub notification/advisory; hosted subscriber notice
+    note: Official policy specifies GitHub notifications and advisories; hosted subscribers receive
+      direct notification. Verify the relevant product and recipients.
+    recipient: Hosted subscribers; GitHub advisory subscribers
+    channel_id: cipp-ad9f721351
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

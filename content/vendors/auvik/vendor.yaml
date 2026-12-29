@@ -1,0 +1,52 @@
+name: Auvik
+category: Network / cloud
+reach:
+  value: 3000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  note: MSPs managing client networks, as reported on Auvik’s MSP page. Individual devices and client
+    sites are separate measures.
+  source: https://www.auvik.com/industry/msps/
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: Auvik
+    discovered_on: 2026-12-29
+    listed_website: https://auvik.com
+  - source_id: itnation
+    listed_name: Auvik
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Auvik
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Auvik
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-auvik.png
+channels:
+  - channel_id: auvik-trust
+    label: Auvik Trust Center
+    url: https://trust.auvik.com/
+    scope: Trust / support
+    method: Public page
+    note: Security and compliance resources. Access to some documents may require approval.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: auvik-status-guide
+    label: System status email guide
+    url: https://support.auvik.com/hc/en-us/articles/115000271203-About-the-Auvik-system-status-page
+    scope: Service status
+    method: Subscription guide
+    note: Auvik explains how to subscribe to system status emails. Service alerts may omit security
+      notices.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

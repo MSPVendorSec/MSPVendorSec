@@ -1,0 +1,10 @@
+name: Access Smart
+category: Documentation / PAM
+provisional: true
+aliases:
+  - Access Smart, LLC
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Access Smart, LLC
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/accesssmart/

@@ -1,0 +1,39 @@
+name: Cynomi
+category: Vulnerability / risk management
+reach:
+  value: 200
+  unit: msps
+  qualifier: estimate
+  context: Pax8 only · Dec 2025
+  note: Cynomi’s 2025 year in review estimated adoption through Pax8 at just under this level. This covers the Pax8 channel only. Its wider partner number includes other security providers and advisers.
+  source: https://cynomi.com/author/davidprimor/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Cynomi
+    discovered_on: 2026-12-29
+    listed_website: https://cynomi.com/
+  - source_id: itnation
+    listed_name: Cynomi
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Cynomi
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Cynomi
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-cynomi.png
+channels:
+  - channel_id: cynomi-security-information
+    label: Cynomi · Security information
+    url: https://cynomi.com/security/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

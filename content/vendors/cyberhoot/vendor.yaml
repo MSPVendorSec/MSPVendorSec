@@ -1,0 +1,28 @@
+name: Cyberhoot
+category: Security awareness
+reach:
+  unit: employees
+  value: 2
+  qualifier: estimate
+  source: https://www.linkedin.com/company/cyberhoot/
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Cyberhoot
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cyberhoot/
+channels:
+  - channel_id: cyberhoot-contact
+    label: Cyberhoot · Partner contact
+    url: https://cyberhoot.com/contact-us/
+    scope: Trust / support
+    method: Public page
+    note: Use the company contact page for questions about support and incident communications.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

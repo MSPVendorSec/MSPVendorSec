@@ -1,0 +1,47 @@
+name: Hornetsecurity
+category: Email / data protection
+aliases:
+  - Altaro
+  - Proofpoint MSP
+reach:
+  value: 12000
+  unit: partners
+  qualifier: plus
+  note: Proofpoint’s MSP business announcement combines channel partners and MSPs. This replaces the older combined partner figure for research priority.
+  source: https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-launches-dedicated-msp-business-unit-and-introduces-365-total
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: Hornetsecurity
+    discovered_on: 2026-12-29
+    listed_website: https://www.hornetsecurity.com/en/
+  - source_id: mspvendors-az
+    listed_name: Hornetsecurity
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/hornetsecurity/
+channels:
+  - channel_id: hornetsecurity-reporting
+    label: Hornetsecurity · Security reporting
+    url: https://csirt.hornetsecurity.com/CSIRT_HORNETSECURITY_RFC2350.pdf#page=8
+    scope: Trust / support
+    method: Public page
+    note: Follow the published scope and process for reporting a security concern.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: hornetsecurity-status-guide
+    label: Hornetsecurity · Status page guide
+    url: https://support.hornetsecurity.com/hc/en-us/articles/360012267278-System-Status-Website
+    scope: Service status
+    method: Public page
+    note: Use the provider’s instructions to find service updates. Some details can require a partner account.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

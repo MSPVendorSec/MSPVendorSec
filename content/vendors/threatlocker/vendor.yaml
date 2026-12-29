@@ -1,0 +1,44 @@
+name: ThreatLocker
+category: Security / EDR
+reach:
+  value: 4000
+  unit: msps
+  qualifier: plus
+  note: CRN reported this MSP partner milestone in 2024. The total number of endpoints and business customers is a different measure.
+  source: https://www.crn.com/news/security/2024/partners-threatlocker-s-move-into-mdr-shows-they-are-owning-the-endpoint
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: threatlocker
+    discovered_on: 2026-12-29
+    listed_website: https://www.threatlocker.com/
+  - source_id: kaseya-apac
+    listed_name: ThreatLocker
+    discovered_on: 2026-12-29
+    listed_website: https://www.threatlocker.com/
+  - source_id: channelcon
+    listed_name: ThreatLocker
+    discovered_on: 2026-12-29
+    listed_website: https://www.threatlocker.com
+  - source_id: pax8-sponsors
+    listed_name: ThreatLocker
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-threatlocker.png
+  - source_id: mspvendors-az
+    listed_name: ThreatLocker
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/threatlocker/
+channels:
+  - label: Service status
+    url: https://threatlockerstatus.com/
+    scope: Service status
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: Verified general status subscriptions. Security-only alert scope not verified.
+    channel_id: threatlocker-8a46bd3ca9
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

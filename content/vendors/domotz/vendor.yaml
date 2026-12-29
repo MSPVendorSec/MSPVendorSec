@@ -1,0 +1,39 @@
+name: Domotz
+category: Network / cloud
+reach:
+  value: 5000
+  unit: customers
+  qualifier: plus
+  note: The vendor counts customers across MSPs and other IT teams. A single account may manage multiple networks.
+  source: https://www.linkedin.com/company/domotz
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: itnation
+    listed_name: Domotz
+    discovered_on: 2026-12-29
+channels:
+  - channel_id: domotz-status
+    label: Domotz · Service status
+    url: https://status.domotz.com/
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: domotz-security-information
+    label: Domotz · Security information
+    url: https://www.domotz.com/knowledge-base/Domotz-Security-Standards.pdf#page=5
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

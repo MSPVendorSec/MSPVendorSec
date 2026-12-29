@@ -1,0 +1,11 @@
+name: RingCentral
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: pax8-awards
+    listed_name: RingCentral
+    discovered_on: 2026-12-29
+  - source_id: mspvendors-az
+    listed_name: RingCentral
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/ringcentral/

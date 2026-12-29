@@ -1,0 +1,40 @@
+name: AnyDesk
+category: Remote access
+product_hint: Remote support
+channels:
+  - label: Trust Centre updates
+    url: https://trust.anydesk.com/updates
+    scope: Security bulletin / incident
+    method: Public page
+    note: Vendor trust updates; subscription method not verified.
+    channel_id: anydesk-f38cddfc8c
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Service status
+    url: https://status.anydesk.com/
+    scope: Service status
+    method: Email; RSS; Atom
+    note: Verified status subscriptions.
+    channel_id: anydesk-92a22e041c
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Status API
+    url: https://status.anydesk.com/api
+    scope: Service status
+    method: JSON API
+    note: Vendor status API documentation.
+    channel_id: anydesk-b03cd5554b
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

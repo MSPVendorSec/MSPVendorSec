@@ -1,0 +1,30 @@
+name: Zendesk
+category: RMM / PSA
+aliases:
+  - Zendesk Support
+product_hint: Service desk
+channels:
+  - label: Required security notification contact
+    url: https://support.zendesk.com/hc/en-us/articles/5436977203610-Designating-an-email-address-to-receive-required-security-notifications
+    scope: Security bulletin / incident
+    method: Admin email configuration
+    note: Vendor documents how to designate recipient of required security notifications.
+    channel_id: zendesk-8f6003d264
+    recipient: Admin-configured security notification email address
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Service status
+    url: https://status.zendesk.com/
+    scope: Service status
+    method: Status page
+    note: Availability status; separate from account security contact.
+    channel_id: zendesk-f1b6a235e6
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

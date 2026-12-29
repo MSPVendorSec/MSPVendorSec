@@ -1,0 +1,11 @@
+name: Blacksmith InfoSec
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Blacksmith InfoSec
+    discovered_on: 2026-12-29
+    listed_website: https://blacksmithinfosec.com/
+  - source_id: itnation
+    listed_name: Blacksmith InfoSec
+    discovered_on: 2026-12-29

@@ -1,0 +1,8 @@
+name: SoftwareOne
+category: Distribution
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: SoftwareOne
+    discovered_on: 2026-12-29
+    listed_website: https://www.softwareone.com/en-us

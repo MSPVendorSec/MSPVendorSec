@@ -1,0 +1,43 @@
+name: Beauceron Security
+category: Security awareness
+reach:
+  value: 1200
+  unit: customers
+  qualifier: plus
+  note: The customer figure includes businesses served through the channel. A separate total for MSPs was unavailable.
+  source: https://cambridgeforums.com/forums/cyber-2025/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Beauceron Security
+    discovered_on: 2026-12-29
+    listed_website: https://www.beauceronsecurity.com/
+  - source_id: itnation
+    listed_name: Beauceron Security
+    discovered_on: 2026-12-29
+channels:
+  - channel_id: beauceron-security-reporting
+    label: Beauceron Security · Security reporting
+    url: https://www.beauceronsecurity.com/security-disclosure
+    scope: Trust / support
+    method: Public page
+    note: Follow the published scope and process for reporting a security concern.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: beauceron-security-status
+    label: Beauceron Security · Service status
+    url: https://status.beauceronsecurity.com/
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

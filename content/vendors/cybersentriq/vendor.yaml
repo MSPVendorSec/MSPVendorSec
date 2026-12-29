@@ -1,0 +1,37 @@
+name: CyberSentriq
+category: Email / data protection
+aliases:
+  - TitanHQ
+  - Redstor
+reach:
+  value: 3000
+  unit: msps
+  qualifier: plus
+  note: CyberSentriq explicitly reports MSP partners. Other announcements combine resellers and MSPs. The predecessor businesses are counted together.
+  source: https://www.cybersentriq.com/news/cybersentriq-techround-top-40/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: itnation
+    listed_name: CyberSentriq
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Cybersentriq (Redstor)
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: CyberSentriq
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-cyber-centriq.png
+channels:
+  - channel_id: cybersentriq-service-help
+    label: CyberSentriq · Partner support
+    url: https://helpdesk.cybersentriq.com/support/solutions/articles/4000219858
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

@@ -1,0 +1,28 @@
+name: CloudRadial
+category: Service delivery / client management
+reach:
+  value: 1000
+  qualifier: plus
+  focus: msp-service
+  unit: msps
+  note: MSPs using its client portal and account management platform.
+  source: https://www.cloudradial.com/msp-platform
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: CloudRadial
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cloudradial/
+channels:
+  - label: Security information
+    url: https://www.cloudradial.com/security
+    scope: Trust / support
+    method: Public page
+    note: Vendor security information; public notification channel not yet verified.
+    channel_id: cloudradial-45f78ac25b
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

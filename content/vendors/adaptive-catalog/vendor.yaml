@@ -1,0 +1,8 @@
+name: Adaptive Catalog
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Adaptive Catalog
+    discovered_on: 2026-12-29
+    listed_website: https://www.adaptivecatalog.com/

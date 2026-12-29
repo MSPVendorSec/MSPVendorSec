@@ -1,0 +1,8 @@
+name: Giant Rocketship
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Giant Rocketship
+    discovered_on: 2026-12-29
+    listed_website: https://giantrocketship.com/

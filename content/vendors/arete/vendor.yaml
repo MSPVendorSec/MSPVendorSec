@@ -1,0 +1,7 @@
+name: Arete
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: itnation
+    listed_name: Arete
+    discovered_on: 2026-12-29

@@ -1,0 +1,8 @@
+name: 42Gears Mobility Systems
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: 42Gears Mobility Systems
+    discovered_on: 2026-12-29
+    listed_website: https://www.42gears.com/

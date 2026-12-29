@@ -1,0 +1,8 @@
+name: GoWest AI
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: GoWest AI
+    discovered_on: 2026-12-29
+    listed_website: https://www.gowest.ai/

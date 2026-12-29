@@ -1,0 +1,10 @@
+name: Modius
+category: Network / cloud
+provisional: true
+aliases:
+  - Modius Inc
+discovery:
+  - source_id: channelcon
+    listed_name: Modius Inc
+    discovered_on: 2026-12-29
+    listed_website: https://modius.com/?utm_source=google.com

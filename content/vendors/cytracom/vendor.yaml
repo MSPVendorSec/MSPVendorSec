@@ -1,0 +1,43 @@
+name: Cytracom
+category: Cloud communications
+reach:
+  value: 5000
+  unit: msps
+  qualifier: plus
+  note: Cytracom states the number of MSP partners participating in its programme. Some older reports use a smaller regional figure.
+  source: https://www.cytracom.com/partners/success-team
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Cytracom
+    discovered_on: 2026-12-29
+    listed_website: https://www.cytracom.com/
+  - source_id: channelcon
+    listed_name: Cytracom
+    discovered_on: 2026-12-29
+    listed_website: https://cytekpr.com
+  - source_id: itnation
+    listed_name: Cytracom
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Cytracom
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-cytracom.png
+  - source_id: mspvendors-az
+    listed_name: Cytracom
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cytracom/
+channels:
+  - channel_id: cytracom-service-help
+    label: Cytracom · Partner support
+    url: https://help.cytracom.com/hc/en-us/articles/5906677741453-How-to-Contact-Cytracom-Technical-Support
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

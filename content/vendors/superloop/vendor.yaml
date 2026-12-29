@@ -1,0 +1,8 @@
+name: Superloop
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: kaseya-apac
+    listed_name: Superloop
+    discovered_on: 2026-12-29
+    listed_website: https://www.superloop.com/

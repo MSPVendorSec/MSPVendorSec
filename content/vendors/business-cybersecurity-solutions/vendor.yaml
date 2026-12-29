@@ -1,0 +1,8 @@
+name: Business CyberSecurity Solutions
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Business CyberSecurity Solutions
+    discovered_on: 2026-12-29
+    listed_website: https://businesscybersecuritysolutions.com/

@@ -1,0 +1,15 @@
+name: Atakama
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Atakama
+    discovered_on: 2026-12-29
+    listed_website: https://www.atakama.com/
+  - source_id: itnation
+    listed_name: Atakama
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Atakama
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-atakama.png

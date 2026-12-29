@@ -1,0 +1,8 @@
+name: Kzero Passwordless
+category: Documentation / PAM
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Kzero Passwordless
+    discovered_on: 2026-12-29
+    listed_website: https://kzero.com/

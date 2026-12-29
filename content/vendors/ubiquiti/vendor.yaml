@@ -1,0 +1,18 @@
+name: Ubiquiti
+category: Network / cloud
+aliases:
+  - UniFi
+product_hint: UniFi
+channels:
+  - label: Security advisory example
+    url: https://community.ui.com/releases/Security-Advisory-Bulletin-074/54fce862-9199-4e30-aa8d-25099f0073e8
+    scope: Security bulletin / incident
+    method: Community bulletin
+    note: Official security bulletin example; dedicated subscription unverified.
+    channel_id: ubiquiti-d2721a79c0
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

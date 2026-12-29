@@ -1,0 +1,30 @@
+name: Bitdefender
+category: Security / EDR
+provisional: true
+reach:
+  value: 20000
+  qualifier: plus
+  focus: specialist
+  unit: msps
+  note: The company supplies a broad security market. The figure describes its MSP programme within that larger business.
+  source: https://www.bitdefender.com/content/dam/bitdefender/msp-partners/Bitdefender-PAN-Guide-EN.pdf#page=5
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Bitdefender
+    discovered_on: 2026-12-29
+    listed_website: https://www.bitdefender.com/en-us/
+  - source_id: itnation
+    listed_name: Bitdefender
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Bitdefender
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Bitdefender
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-bitdefender.png
+  - source_id: mspvendors-az
+    listed_name: Bitdefender
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/bitdefender/

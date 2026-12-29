@@ -1,0 +1,39 @@
+name: usecure
+category: Security awareness
+reach:
+  value: 2500
+  qualifier: plus
+  focus: msp-service
+  unit: msps
+  note: The company reports MSP partners separately from organisations using the service.
+  source: https://usecure.io/
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: usecure
+    discovered_on: 2026-12-29
+    listed_website: https://usecure.io/
+  - source_id: pax8-discount
+    listed_name: usecure
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: usecure
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-usecure.png
+  - source_id: mspvendors-az
+    listed_name: Usecure
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/usecure/
+channels:
+  - channel_id: usecure-security-information
+    label: usecure · Security information
+    url: https://trust.usecure.io/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

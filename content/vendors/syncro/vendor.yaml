@@ -1,0 +1,56 @@
+name: Syncro
+category: RMM / PSA
+reach:
+  value: 4000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  context: "2022"
+  note: Syncro reported this MSP count in 2022. Its present customer total may differ and includes internal IT teams.
+  source: https://community.syncromsp.com/t/syncro-s-priorities-for-q4/7645
+  checked: 2026-12-29
+channels:
+  - label: Support contact
+    url: https://help.syncromsp.com/en/articles/10262138-contact-syncro-support
+    scope: Trust / support
+    method: Support portal; phone; email
+    note: Official contact methods. Dedicated vendor security alerts not yet verified.
+    channel_id: syncro-94d6140e81
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Community announcements
+    url: https://community.syncromsp.com/t/notice-scripting-delays/18595
+    scope: Service status
+    method: Public community
+    note: Example vendor community announcement, not a security-only feed.
+    channel_id: syncro-7e99e9b6d4
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - channel_id: syncro-security
+    label: Platform security
+    url: https://academy.syncromsp.com/platform/security/
+    scope: Trust / support
+    method: Public page
+    note: Security practices for the platform. Contact support for account-specific issues.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Syncro
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/syncro/
+aliases:
+  - SyncroMSP
+  - RepairShopr

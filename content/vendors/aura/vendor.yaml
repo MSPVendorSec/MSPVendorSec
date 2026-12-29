@@ -1,0 +1,13 @@
+name: Aura
+category: Security / EDR
+provisional: true
+aliases:
+  - Aura Business
+discovery:
+  - source_id: channelcon
+    listed_name: Aura Business
+    discovered_on: 2026-12-29
+    listed_website: https://www.aura.com/business
+  - source_id: itnation
+    listed_name: Aura
+    discovered_on: 2026-12-29

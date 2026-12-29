@@ -1,0 +1,11 @@
+name: Trend Micro
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: pax8-discount
+    listed_name: Trend Micro
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Trend Micro
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/05/beyond-logo-trend-micro.png

@@ -1,0 +1,47 @@
+name: Acronis
+category: Backup / recovery
+reach:
+  value: 21000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  note: MSP partners using the service provider platform, including backup, endpoint security, RMM and
+    PSA.
+  source: https://www.acronis.com/en/pr/2026/acronis-appoints-jim-tedesco-as-chief-revenue-officer/
+  checked: 2026-12-29
+channels:
+  - label: Advisory database
+    url: https://security-advisory.acronis.com/
+    scope: Security bulletin / incident
+    method: Public page
+    note: Official product advisories; dedicated independent breach notification feed unverified.
+    channel_id: acronis-562b2f597f
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+discovery:
+  - source_id: kaseya
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+    listed_website: https://www.acronis.com/
+  - source_id: channelcon
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+    listed_website: https://www.acronis.com
+  - source_id: pax8-discount
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+  - source_id: pax8-awards
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-acronis.png
+  - source_id: mspvendors-az
+    listed_name: Acronis
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/acronis/

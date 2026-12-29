@@ -1,0 +1,49 @@
+name: SuperOps
+category: RMM / PSA
+aliases:
+  - SuperOps.ai
+reach:
+  value: 1000
+  qualifier: plus
+  focus: msp-service
+  unit: customers
+  note: SuperOps cited a company-wide milestone without a separate count of MSP customers.
+  source: https://superops.com/blog/future-of-msp-management
+  checked: 2026-12-29
+discovery:
+  - source_id: pax8-discount
+    listed_name: SuperOps
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: SuperOps
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-superops.png
+  - source_id: mspvendors-az
+    listed_name: SuperOps.ai
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/superopsai/
+channels:
+  - label: Service status
+    url: https://status.superops.com/
+    scope: Service status
+    method: Email; RSS; JSON; webhook; Slack
+    note: General status feed; dedicated security-only alert scope unverified.
+    channel_id: superops-31f919e373
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - channel_id: superops-security-information
+    label: SuperOps · Security information
+    url: https://superops.com/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

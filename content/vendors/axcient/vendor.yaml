@@ -1,0 +1,16 @@
+name: Axcient
+category: Backup / recovery
+provisional: true
+reach:
+  value: 5200
+  qualifier: plus
+  focus: group
+  unit: msps
+  note: Backup brand counted with ConnectWise.
+  source: https://info.axcient.com/hubfs/00_Downloadable%20Content/Integrations/nerdio-int.pdf#page=3
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Axcient
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/axcient/

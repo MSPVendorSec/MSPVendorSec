@@ -1,0 +1,10 @@
+name: SHI International
+category: Distribution
+provisional: true
+aliases:
+  - SHI International Corp
+discovery:
+  - source_id: mspvendors-az
+    listed_name: SHI International Corp
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/shiinternational/

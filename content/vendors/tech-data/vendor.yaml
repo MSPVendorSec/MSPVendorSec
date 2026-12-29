@@ -1,0 +1,8 @@
+name: Tech Data
+category: Distribution
+provisional: true
+discovery:
+  - source_id: kaseya-apac
+    listed_name: Tech Data
+    discovered_on: 2026-12-29
+    listed_website: https://www.techdata.com/in

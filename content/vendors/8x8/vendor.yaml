@@ -1,0 +1,10 @@
+name: 8x8
+category: Network / cloud
+provisional: true
+aliases:
+  - 8x8, Inc.
+discovery:
+  - source_id: mspvendors-az
+    listed_name: 8x8, Inc.
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/8x8/

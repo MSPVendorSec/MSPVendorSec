@@ -1,0 +1,8 @@
+name: SeedPod Cyber
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: SeedPod Cyber
+    discovered_on: 2026-12-29
+    listed_website: https://seedpodcyber.com

@@ -1,0 +1,30 @@
+name: Humanize IT
+category: Service delivery / client management
+aliases:
+  - Managed Services Platform
+reach:
+  value: 130
+  unit: msps
+  qualifier: estimate
+  note: CRN reported an approximate worldwide MSP partner count in 2025. It is a historical estimate.
+  source: https://www.crn.com/news/channel-news/2025/humanize-it-helps-msps-shift-from-sales-driven-to-value-based-conversations
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Humanize IT
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/humanizeit/
+channels:
+  - channel_id: humanize-it-security-information
+    label: Humanize IT · Security information
+    url: https://www.humanizeit.biz/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

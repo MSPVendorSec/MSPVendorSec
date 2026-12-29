@@ -1,0 +1,49 @@
+name: Pax8
+category: Distribution
+aliases:
+  - Pax8, Inc.
+reach:
+  value: 47000
+  qualifier: plus
+  focus: marketplace
+  unit: msps
+  note: MSPs reached through the Pax8 Marketplace. End businesses are counted separately.
+  source: https://www.pax8.com/en-us/marketplace/vendors/
+  checked: 2026-12-29
+channels:
+  - label: Platform status
+    url: https://status.pax8.com/
+    scope: Service status
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: General platform updates; no dedicated security-only channel verified.
+    channel_id: pax8-7a2fe1074a
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Trust & security
+    url: https://www.pax8.com/en-us/about/trust-security/
+    scope: Trust / support
+    method: Public page
+    note: Official trust and security information.
+    channel_id: pax8-f57b7be099
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: kaseya
+    listed_name: Pax8
+    discovered_on: 2026-12-29
+  - source_id: kaseya-apac
+    listed_name: Pax8
+    discovered_on: 2026-12-29
+    listed_website: https://www.pax8.com/en-us/
+  - source_id: channelcon
+    listed_name: Pax8, Inc.
+    discovered_on: 2026-12-29
+    listed_website: https://pax8.com

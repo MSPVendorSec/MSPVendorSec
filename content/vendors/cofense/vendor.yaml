@@ -1,0 +1,8 @@
+name: Cofense
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Cofense
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/intelligentemailsecuritypoweredbycrowdsourcedintelligencemachinelearning/

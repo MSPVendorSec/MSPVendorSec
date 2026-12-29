@@ -1,0 +1,183 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: MSP security notice directory
+type: object
+required:
+  - version
+  - review_date
+  - coverage
+  - vendors
+properties:
+  version:
+    type: string
+  review_date:
+    type: string
+    format: date
+  coverage:
+    type: string
+  schema_url:
+    type: string
+  vendors:
+    type: array
+    items:
+      type: object
+      required:
+        - vendor_id
+        - vendor
+        - category
+        - products
+        - aliases
+        - checked
+        - channels
+        - route_status
+        - discovery_sources
+        - category_provisional
+      properties:
+        vendor_id:
+          type: string
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        vendor:
+          type: string
+        category:
+          type: string
+        products:
+          type: string
+        aliases:
+          type: array
+          items:
+            type: string
+        checked:
+          type:
+            - string
+            - "null"
+          format: date
+        channels:
+          type: array
+          items:
+            type: object
+            required:
+              - channel_id
+              - label
+              - url
+              - scope
+              - method
+              - note
+              - recipient
+              - machine_feed_url
+              - review_date
+              - notification_delivery_tested
+              - evidence_type
+              - method_verification
+            properties:
+              channel_id:
+                type: string
+              label:
+                type: string
+              url:
+                type: string
+                format: uri
+              scope:
+                enum:
+                  - Security bulletin / incident
+                  - Service status
+                  - Trust / support
+              method:
+                type: string
+              note:
+                type: string
+              recipient:
+                type:
+                  - string
+                  - "null"
+              machine_feed_url:
+                type:
+                  - string
+                  - "null"
+                format: uri
+              review_date:
+                type: string
+                format: date
+              notification_delivery_tested:
+                type: boolean
+              evidence_type:
+                const: public_primary_source
+              method_verification:
+                enum:
+                  - documented
+                  - partially_verified
+        route_status:
+          enum:
+            - routes_catalogued
+            - needs_review
+        category_provisional:
+          type: boolean
+        discovery_sources:
+          type: array
+          items:
+            type: object
+            required:
+              - source_id
+              - event
+              - url
+              - listed_name
+              - discovered_on
+            properties:
+              source_id:
+                type: string
+              event:
+                type: string
+              url:
+                type: string
+                format: uri
+              listed_name:
+                type: string
+              discovered_on:
+                type: string
+                format: date
+              listed_website:
+                type: string
+                format: uri
+              logo_file:
+                type: string
+                format: uri
+              source_kind:
+                enum:
+                  - event_discovery
+                  - third_party_directory
+              profile_url:
+                type: string
+                format: uri
+              identity_reference:
+                type: string
+                format: uri
+      allOf:
+        - if:
+            properties:
+              route_status:
+                const: needs_review
+          then:
+            properties:
+              channels:
+                maxItems: 0
+              checked:
+                type: "null"
+              discovery_sources:
+                minItems: 1
+          else:
+            properties:
+              channels:
+                minItems: 1
+              checked:
+                type: string
+  discovery_sources:
+    type: array
+    items:
+      type: object
+      required:
+        - source_id
+        - event
+        - url
+        - retrieved
+        - note
+        - listed_rows
+        - included_vendor_count
+        - omitted_non_target_count

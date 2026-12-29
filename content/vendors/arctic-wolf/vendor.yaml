@@ -1,0 +1,15 @@
+name: Arctic Wolf
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Arctic Wolf
+    discovered_on: 2026-12-29
+    listed_website: https://arcticwolf.com/
+  - source_id: itnation
+    listed_name: Arctic Wolf
+    discovered_on: 2026-12-29
+  - source_id: mspvendors-az
+    listed_name: Arctic Wolf
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/arcticwolf/

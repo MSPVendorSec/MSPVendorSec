@@ -1,0 +1,8 @@
+name: SureShield, Inc.
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: SureShield, Inc.
+    discovered_on: 2026-12-29
+    listed_website: https://mymts.net

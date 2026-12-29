@@ -1,0 +1,15 @@
+name: Token
+category: Documentation / PAM
+provisional: true
+aliases:
+  - Token Ring
+discovery:
+  - source_id: channelcon
+    listed_name: Token
+    discovered_on: 2026-12-29
+    listed_website: https://www.tokencore.com/
+  - source_id: mspvendors-az
+    listed_name: Token Ring
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/tokenring/
+    identity_reference: https://www.tokencore.com/press-newsroom/token-evolves-into-tokencore-expanding-its-vision-for-cryptographic-identity-assurance-at-tokencore.com

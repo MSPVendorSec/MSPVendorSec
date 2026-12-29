@@ -1,0 +1,12 @@
+name: Mission Control
+category: Unclassified / research
+provisional: true
+discovery:
+  - source_id: kaseya
+    listed_name: Mission Control
+    discovered_on: 2026-12-29
+    listed_website: https://www.missioncontrolnoc.com/
+  - source_id: channelcon
+    listed_name: Mission Control
+    discovered_on: 2026-12-29
+    listed_website: https://www.missioncontrolnoc.com/

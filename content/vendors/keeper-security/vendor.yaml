@@ -1,0 +1,47 @@
+name: Keeper Security
+category: Documentation / PAM
+aliases:
+  - Keeper
+  - Keeper PAM
+product_hint: Password manager / privileged access
+channels:
+  - label: Security updates
+    url: https://trust.keeper.io/updates
+    scope: Security bulletin / incident
+    method: Subscribe (method not checked)
+    note: Trust updates include security notices and a subscription control.
+    channel_id: keeper-security-955ce10ec0
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Service status
+    url: https://keepersecurity.statuspage.io/
+    scope: Service status
+    method: Email; Slack; RSS; Atom
+    note: General status subscriptions.
+    channel_id: keeper-security-1517a18a62
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: channelcon
+    listed_name: Keeper
+    discovered_on: 2026-12-29
+    listed_website: https://keepersecurity.com
+  - source_id: pax8-discount
+    listed_name: Keeper Security
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Keeper Security
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-keeper-security.png
+  - source_id: mspvendors-az
+    listed_name: Keeper Security
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/keepersecurity/

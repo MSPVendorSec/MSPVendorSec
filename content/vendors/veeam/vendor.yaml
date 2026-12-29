@@ -1,0 +1,50 @@
+name: Veeam
+category: Backup / recovery
+product_hint: Backup & Replication, SaaS backup
+reach:
+  value: 12000
+  qualifier: plus
+  focus: specialist
+  unit: msps
+  note: Cloud and service provider programme for backup. The vendor also serves a broad direct market.
+  source: https://www.veeam.com/company/press-release/veeam-named-a-champion-in-omdia-s-2026-global-managed-backup-and-disaster-recovery-leadership-matrix.html
+  checked: 2026-12-29
+channels:
+  - label: Security knowledge base
+    url: https://www.veeam.com/knowledge-base.html?type=security
+    scope: Security bulletin / incident
+    method: RSS; subscribe
+    note: Official security filter; KB site offers RSS for new/updated articles, which may include
+      non-security items.
+    channel_id: veeam-56e2f147cc
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Subscription preferences
+    url: https://www.veeam.com/subscription-preferences.html
+    scope: Trust / support
+    method: Preferences
+    note: Vendor subscription preferences; exact security filter not verified.
+    channel_id: veeam-b0f8dab62f
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+discovery:
+  - source_id: channelcon
+    listed_name: Veeam
+    discovered_on: 2026-12-29
+    listed_website: https://www.veeam.com/
+  - source_id: pax8-sponsors
+    listed_name: Veeam
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/05/beyond-logo-veam-object-first.png
+  - source_id: mspvendors-az
+    listed_name: Veeam
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/veeam/

@@ -1,0 +1,28 @@
+name: SOCSoter
+category: Managed security
+reach:
+  value: 400
+  unit: msps
+  qualifier: estimate
+  note: CRN described the provider’s approximate MSP partner base in 2020. Current adoption may differ.
+  source: https://www.crn.com/news/security/socsoter-enhances-mdr-platform-through-integrations-with-major-security-tools
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: SOCSoter
+    discovered_on: 2026-12-29
+    listed_website: https://www.socsoter.com
+channels:
+  - channel_id: socsoter-contact
+    label: SOCSoter · Partner contact
+    url: https://www.socsoter.com/contact-socsoter-demo/
+    scope: Trust / support
+    method: Public page
+    note: Use the company contact page for questions about support and incident communications.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

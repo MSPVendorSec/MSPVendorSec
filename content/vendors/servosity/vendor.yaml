@@ -1,0 +1,28 @@
+name: Servosity
+category: Backup / recovery
+reach:
+  value: 120
+  unit: msps
+  qualifier: reported
+  note: Servosity reports the number of MSPs that use its co-managed service.
+  source: https://servosity.com/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Servosity
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/servosity/
+channels:
+  - channel_id: servosity-status
+    label: Servosity · Service status
+    url: https://status.servosity.com/
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

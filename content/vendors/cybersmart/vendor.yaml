@@ -1,0 +1,28 @@
+name: CyberSmart
+category: Vulnerability / risk management
+reach:
+  value: 1000
+  unit: msps
+  qualifier: plus
+  note: The company lists its MSP partners separately from the small businesses it protects.
+  source: https://cybersmart.co.uk/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: CyberSmart
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cybersmart/
+channels:
+  - channel_id: cybersmart-security-information
+    label: CyberSmart · Security information
+    url: https://cybersmart.co.uk/security/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

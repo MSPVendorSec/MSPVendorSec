@@ -1,0 +1,37 @@
+name: Flexpoint
+category: Sales / billing
+reach:
+  unit: employees
+  value: 11
+  qualifier: estimate
+  source: https://www.linkedin.com/company/getflexpoint
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: itnation
+    listed_name: Flexpoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: FlexPoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-awards
+    listed_name: FlexPoint
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: FlexPoint
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-flexpoint.png
+channels:
+  - channel_id: flexpoint-security-information
+    label: Flexpoint · Security information
+    url: https://www.getflexpoint.com/company/security
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

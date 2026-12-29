@@ -1,0 +1,16 @@
+name: Bitwarden
+category: Documentation / PAM
+product_hint: Password manager
+channels:
+  - label: Service status
+    url: https://status.bitwarden.com/
+    scope: Service status
+    method: Status page
+    note: General status; subscription channels not verified.
+    channel_id: bitwarden-240fcd967f
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified

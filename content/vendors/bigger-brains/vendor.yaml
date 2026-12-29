@@ -1,0 +1,12 @@
+name: Bigger Brains
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Bigger Brains
+    discovered_on: 2026-12-29
+    listed_website: https://getbiggerbrains.com/
+  - source_id: mspvendors-az
+    listed_name: Bigger Brains
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/biggerbrains/

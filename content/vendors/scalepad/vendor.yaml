@@ -1,0 +1,58 @@
+name: ScalePad
+category: Client management
+reach:
+  value: 12000
+  qualifier: plus
+  focus: platform
+  unit: msps
+  note: MSPs using the client success platform. The tools in the suite share this audience.
+  source: https://www.scalepad.com/news/scalepad-wins-back-to-back-global-awards-for-excellence-in-msp-customer-support
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: ScalePad
+    discovered_on: 2026-12-29
+    listed_website: https://www.scalepad.com/
+  - source_id: channelcon
+    listed_name: ScalePad
+    discovered_on: 2026-12-29
+    listed_website: https://www.scalepad.com
+  - source_id: pax8-sponsors
+    listed_name: ScalePad
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-scalepad.png
+  - source_id: mspvendors-az
+    listed_name: ScalePad
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/scalepad/
+channels:
+  - channel_id: scalepad-security
+    label: Security at ScalePad
+    url: https://www.scalepad.com/security
+    scope: Trust / support
+    method: Public page
+    note: Vendor security practices and contact information. This page describes the security programme.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: scalepad-status-guide
+    label: Service status and subscription guide
+    url: https://help.scalepad.com/hc/en-us/articles/59441876993179-Check-the-ScalePad-status-page-for-outages
+    scope: Service status
+    method: Subscription guide
+    note: The guide covers email, SMS, Slack, Microsoft Teams, webhooks and RSS for service notices. Individual account issues may be absent.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+aliases:
+  - Warranty Master
+  - Backup Radar
+  - ControlMap
+  - Cognition360
+  - Quoter

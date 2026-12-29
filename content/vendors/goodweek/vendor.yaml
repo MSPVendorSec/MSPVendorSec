@@ -1,0 +1,8 @@
+name: Goodweek
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Goodweek
+    discovered_on: 2026-12-29
+    listed_website: https://www.goodweek.com/en

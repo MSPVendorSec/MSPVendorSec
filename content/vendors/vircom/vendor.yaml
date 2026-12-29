@@ -1,0 +1,28 @@
+name: Vircom
+category: Email / data protection
+reach:
+  unit: employees
+  value: 11
+  qualifier: estimate
+  source: https://www.linkedin.com/company/vircom-enhanced-email-security-for-msps/
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: channelcon
+    listed_name: Vircom
+    discovered_on: 2026-12-29
+    listed_website: https://www.vircom.com/
+channels:
+  - channel_id: vircom-service-help
+    label: Vircom · Partner support
+    url: https://support.vircom.com/support/solutions/articles/48000695008
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

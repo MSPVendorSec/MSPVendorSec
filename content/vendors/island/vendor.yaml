@@ -1,0 +1,11 @@
+name: Island
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: pax8-discount
+    listed_name: Island
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Island
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-island-1.png

@@ -1,0 +1,8 @@
+name: Onyx
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Onyx
+    discovered_on: 2026-12-29
+    listed_website: https://www.getonyx.ai/

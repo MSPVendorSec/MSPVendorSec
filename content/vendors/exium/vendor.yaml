@@ -1,0 +1,7 @@
+name: Exium
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: pax8-discount
+    listed_name: NETGEAR (Exium)
+    discovered_on: 2026-12-29

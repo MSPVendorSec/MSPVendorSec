@@ -1,0 +1,21 @@
+name: WatchGuard
+category: Security / EDR
+provisional: true
+aliases:
+  - WatchGuard Technologies, Inc.
+discovery:
+  - source_id: kaseya
+    listed_name: WatchGuard
+    discovered_on: 2026-12-29
+    listed_website: https://www.watchguard.com/
+  - source_id: pax8-discount
+    listed_name: WatchGuard
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: WatchGuard
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-watchguard.png
+  - source_id: mspvendors-az
+    listed_name: WatchGuard Technologies, Inc.
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/watchguard/

@@ -1,0 +1,118 @@
+# Shared by the input checks and the published JSON Schema.
+text:
+  type: string
+  minLength: 1
+  pattern: '\S'
+url:
+  type: string
+  format: uri
+  pattern: '^https://[^\s/@]+(/|$)'
+date:
+  type: string
+  format: date
+links:
+  type: array
+  minItems: 1
+  uniqueItems: true
+  items:
+    type: object
+    additionalProperties: false
+    required: [label, url]
+    properties:
+      label: { $ref: '#/$defs/text' }
+      url: { $ref: '#/$defs/url' }
+reach:
+  type: object
+  additionalProperties: false
+  required: [value, qualifier, focus, unit, note, source, checked]
+  properties:
+    value: { type: integer, minimum: 1 }
+    qualifier: { enum: [estimate, plus, reported] }
+    focus: { enum: [platform, marketplace, msp-service, specialist, group] }
+    unit: { enum: [msps, customers, partners, community, employees] }
+    context: { $ref: '#/$defs/text' }
+    note: { $ref: '#/$defs/text' }
+    source: { $ref: '#/$defs/url' }
+    checked: { $ref: '#/$defs/date' }
+hosting:
+  type: string
+  enum: [cloud, self-hosted, both, unknown, not-applicable]
+  description: Who operates the service. On a product this describes available deployments. On an incident it describes the affected deployment.
+profile:
+  type: object
+  additionalProperties: false
+  required: [entity, primary_use, since, base, age_basis, checked, company_sources, hosting_note, hosting_sources, products, incident_review, summary]
+  properties:
+    entity: { $ref: '#/$defs/text' }
+    primary_use: { $ref: '#/$defs/text' }
+    staff:
+      type: object
+      additionalProperties: false
+      required: [size, basis, source]
+      properties:
+        size: { $ref: '#/$defs/text' }
+        basis: { $ref: '#/$defs/text' }
+        source: { $ref: '#/$defs/url' }
+    since: { type: integer, minimum: 1000 }
+    base: { $ref: '#/$defs/text' }
+    age_basis: { $ref: '#/$defs/text' }
+    checked: { $ref: '#/$defs/date' }
+    company_sources: { $ref: '#/$defs/links' }
+    hosting_note: { $ref: '#/$defs/text' }
+    hosting_sources: { $ref: '#/$defs/links' }
+    summary: { $ref: '#/$defs/text' }
+    products:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required: [area, names, source, hosting]
+        properties:
+          area: { $ref: '#/$defs/text' }
+          hosting: { $ref: '#/$defs/hosting' }
+          names:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items: { $ref: '#/$defs/text' }
+          source: { $ref: '#/$defs/url' }
+    incident_review:
+      type: object
+      additionalProperties: false
+      required: [checked, note, sources]
+      properties:
+        checked: { $ref: '#/$defs/date' }
+        note: { $ref: '#/$defs/text' }
+        sources: { $ref: '#/$defs/links' }
+incident:
+  type: object
+  additionalProperties: false
+  required: [id, date, date_basis, kind, status, severity, severity_reason, hosting, hosting_note, title, affects, checked, sources, summary]
+  properties:
+    id: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
+    date:
+      type: string
+      pattern: '^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$'
+    date_basis: { enum: [event, notice] }
+    kind: { enum: [vendor, exposure, exploitation, third-party, misuse, availability] }
+    status: { enum: [confirmed, reported, investigating] }
+    severity: { enum: [critical, high, medium, low] }
+    severity_reason: { $ref: '#/$defs/text' }
+    hosting: { $ref: '#/$defs/hosting' }
+    hosting_note: { $ref: '#/$defs/text' }
+    title: { $ref: '#/$defs/text' }
+    integration_only:
+      description: Vendor IDs linked solely through an integration with the affected service.
+      type: array
+      items: {type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'}
+      minItems: 1
+      uniqueItems: true
+    affects:
+      type: object
+      minProperties: 1
+      propertyNames: { pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
+      additionalProperties: { $ref: '#/$defs/text' }
+    checked: { $ref: '#/$defs/date' }
+    sources: { $ref: '#/$defs/links' }
+    summary: { $ref: '#/$defs/text' }

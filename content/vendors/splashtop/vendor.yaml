@@ -1,0 +1,37 @@
+name: Splashtop
+category: Remote access
+product_hint: Remote support
+reach:
+  value: 30000
+  qualifier: estimate
+  focus: specialist
+  unit: msps
+  note: The estimate covers MSPs in the United States using Splashtop Remote Support. It measures use
+    of a specialist product in one market.
+  source: https://www.splashtop.com/blog/security-insights-from-the-splashtop-msp-advisory-council
+  checked: 2026-12-29
+channels:
+  - label: Security update example
+    url: https://www.splashtop.com/blog/security-update-third-party-klue-incident
+    scope: Security bulletin / incident
+    method: Public blog
+    note: Example third-party incident response; not proof of a Splashtop platform compromise.
+    channel_id: splashtop-a2d229b679
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Service status
+    url: https://status.splashtop.com/
+    scope: Service status
+    method: Email; SMS; webhook
+    note: General service status subscriptions.
+    channel_id: splashtop-092ead4b1c
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

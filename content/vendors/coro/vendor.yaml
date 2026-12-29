@@ -1,0 +1,13 @@
+name: Coro
+category: Unclassified / research
+provisional: true
+aliases:
+  - Coro CyberSecurity
+discovery:
+  - source_id: channelcon
+    listed_name: Coro
+    discovered_on: 2026-12-29
+    listed_website: https://www.coro.net
+  - source_id: itnation
+    listed_name: Coro CyberSecurity
+    discovered_on: 2026-12-29

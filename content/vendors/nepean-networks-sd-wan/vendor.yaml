@@ -1,0 +1,8 @@
+name: Nepean Networks SD-WAN
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Nepean Networks SD-WAN
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/nepean-networks-sd-wn/

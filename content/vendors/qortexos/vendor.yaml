@@ -1,0 +1,8 @@
+name: QortexOS
+category: RMM / PSA
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: QortexOS
+    discovered_on: 2026-12-29
+    listed_website: https://channelcon.gtia.org/hubfs/member-portal-logos/QortexOS-01.svg

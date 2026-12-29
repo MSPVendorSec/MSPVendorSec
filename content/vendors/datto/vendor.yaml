@@ -1,0 +1,34 @@
+name: Datto
+category: RMM / PSA
+aliases:
+  - Datto RMM
+  - Datto BCDR
+  - Datto Workplace
+product_hint: Datto RMM, Workplace, BCDR, SaaS Protection; Kaseya
+reach:
+  value: 17000
+  qualifier: plus
+  focus: group
+  unit: msps
+  note: Historical count. Datto belongs to Kaseya.
+  source: https://www.datto.com/about/
+  checked: 2026-12-29
+channels:
+  - label: Kaseya consolidated status
+    url: https://status.kaseya.com/
+    scope: Service status
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: Parent status page includes Datto products; confirm individual components. Also carries parent
+      security advisories.
+    channel_id: datto-8dbe297e87
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Datto
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/datto/

@@ -1,0 +1,8 @@
+name: Private Communications Corp.
+category: Security / EDR
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Private Communications Corp.
+    discovered_on: 2026-12-29
+    listed_website: https://privatecommunicationscorp.com

@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: MSP Security Notices read-only directory
+  description: Read-only vendor profiles, notification channels and incident evidence. Access depends on how the directory is hosted.
+paths:
+  /api/v1/vendors:
+    get:
+      operationId: searchVendorSources
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: hosting
+          in: query
+          description: Available hosting across reviewed products. Both requires both models in the portfolio.
+          schema: {type: string, enum: [cloud, self-hosted, both]}
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum:
+              - Security bulletin / incident
+              - Service status
+              - Trust / support
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: verification
+          in: query
+          schema:
+            type: string
+            enum:
+              - routes_catalogued
+              - needs_review
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        "200":
+          description: Vendor name and route matches; empty channels mean no reviewed routes. Includes
+            pagination counts.
+        "400":
+          description: Invalid filters
+  /api/v1/vendors/{vendor_id}:
+    get:
+      operationId: getVendorSources
+      parameters:
+        - name: vendor_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vendor details and routes, with a sourced profile and related events where reviewed.
+        "404":
+          description: Vendor not found
+  /api/v1/meta:
+    get:
+      operationId: getDirectoryMetadata
+      responses:
+        "200":
+          description: Version, review date, coverage and counts
+  /api/v1/monitoring-prompt:
+    get:
+      operationId: getMonitoringPrompt
+      responses:
+        "200":
+          description: Reusable text prompt
+  /profiles.json:
+    get:
+      operationId: listProfiles
+      responses:
+        "200":
+          description: Detailed MSP profiles in research priority order
+  /api/v1/incidents:
+    get:
+      operationId: filterIncidents
+      summary: Filter unique events by affected hosting, editorial severity, evidence status and vendor
+      parameters:
+        - name: hosting
+          in: query
+          description: Cloud and self-hosted each include events covering both. Both matches only those shared events.
+          schema: {type: string}
+        - name: severity
+          in: query
+          schema: {type: string}
+        - name: status
+          in: query
+          schema: {type: string}
+        - name: vendor_id
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: Includes total_matching_incidents, incidents and profile_reviewed for a vendor filter.
+        "400":
+          description: Invalid, empty, unknown or duplicate parameter
+        "404":
+          description: Unknown vendor ID
+  /incidents.csv:
+    get:
+      operationId: exportIncidentCSV
+      responses:
+        "200":
+          description: CSV with one row per event and all affected vendors
+          content:
+            text/csv:
+              schema: {type: string}
+  /incidents.json:
+    get:
+      operationId: listIncidents
+      responses:
+        "200":
+          description: Unique events with hosting, hosting_note, severity, severity_reason, evidence status and vendor scopes
+  /vendors/{vendor_id}.md:
+    get:
+      operationId: readVendorMarkdown
+      parameters:
+        - name: vendor_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Markdown vendor record
+        "404":
+          description: Unknown vendor ID

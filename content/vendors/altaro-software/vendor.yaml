@@ -1,0 +1,8 @@
+name: Altaro Software
+category: Backup / recovery
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Altaro Software
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/altaro/

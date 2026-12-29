@@ -1,0 +1,55 @@
+name: MSPbots
+category: Automation / integration
+aliases:
+  - MSP Bots
+  - MSPbots.ai
+reach:
+  value: 1600
+  qualifier: plus
+  focus: platform
+  unit: msps
+  note: MSPs using the reporting and automation platform.
+  source: https://mspbots.ai/about-us
+  checked: 2026-12-29
+channels:
+  - label: Vendor service status
+    url: https://www.mspbots.ai/status
+    scope: Service status
+    method: Status page
+    note: Official service page links to the live status service; subscription method not verified.
+    channel_id: mspbots-2e255e1bbf
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Data security
+    url: https://mspbots.ai/data-security
+    scope: Trust / support
+    method: Public page
+    note: Vendor security information; no security-only subscription verified.
+    channel_id: mspbots-6f4a3b8f4e
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+  - label: Kaseya partner advisories
+    url: https://status.kaseya.com/
+    scope: Security bulletin / incident
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: External integration partner's advisory channel; not the MSPbots primary disclosure source.
+    channel_id: mspbots-7f314031c2
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
+discovery:
+  - source_id: channelcon
+    listed_name: MSPbots.ai
+    discovered_on: 2026-12-29
+    listed_website: https://mspbots.ai/

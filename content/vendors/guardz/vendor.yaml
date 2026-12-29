@@ -1,0 +1,46 @@
+name: Guardz
+category: Managed security
+reach:
+  value: 1000
+  unit: msps
+  qualifier: estimate
+  context: Nov 2025
+  note: In a November 2025 interview the chief executive said Guardz was approaching this number of MSP partners. The newer overall partner figure covers a broader audience.
+  source: https://channelbuzz.ca/2025/11/msp-centric-guardz-partners-with-check-point-to-embed-their-harmony-email-into-the-guardz-unified-security-platform-45203/
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: kaseya
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+    listed_website: https://guardz.com/
+  - source_id: channelcon
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+    listed_website: https://guardz.com/
+  - source_id: itnation
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+  - source_id: pax8-discount
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+  - source_id: pax8-awards
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+  - source_id: pax8-sponsors
+    listed_name: Guardz
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2025/03/beyond-logo-guardz.png
+channels:
+  - channel_id: guardz-status
+    label: Guardz · Service status
+    url: https://status.guardz.com/incidents
+    scope: Service status
+    method: Public page
+    note: Check this page for service disruptions and recovery updates.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

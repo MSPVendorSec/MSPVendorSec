@@ -1,0 +1,8 @@
+name: Ooma
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Ooma
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/ooma/

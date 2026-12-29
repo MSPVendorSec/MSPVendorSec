@@ -1,0 +1,44 @@
+name: inforcer
+category: Automation / integration
+aliases:
+  - Inforcer Ltd
+discovery:
+  - source_id: kaseya
+    listed_name: inforcer
+    discovered_on: 2026-12-29
+    listed_website: https://www.inforcer.com/
+  - source_id: kaseya-apac
+    listed_name: inforcer
+    discovered_on: 2026-12-29
+    listed_website: https://www.inforcer.com/
+  - source_id: channelcon
+    listed_name: Inforcer Ltd
+    discovered_on: 2026-12-29
+    listed_website: https://www.inforcer.com
+  - source_id: pax8-sponsors
+    listed_name: inforcer
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-inforcer.png
+reach:
+  value: 1400
+  qualifier: plus
+  focus: platform
+  unit: msps
+  context: "Sep 2026"
+  source: https://www.inforcer.com/company
+  note: MSPs on the platform in September 2026. The company separately reports the size of its community.
+  checked: 2026-12-29
+channels:
+  - channel_id: inforcer-contact
+    label: Contact inforcer
+    url: https://www.inforcer.com/contact-us
+    scope: Trust / support
+    method: Public page
+    note: General enquiry and office contacts. Use the contracted support route for incidents. No
+      dedicated public security subscription was verified.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

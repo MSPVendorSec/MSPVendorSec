@@ -1,0 +1,8 @@
+name: Syndigo
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Syndigo
+    discovered_on: 2026-12-29
+    listed_website: https://syndigo.com/

@@ -1,0 +1,2 @@
+# Keep the compatibility entry point runnable in Unix checkouts.
+scripts/build.sh text eol=lf

@@ -1,0 +1,13 @@
+name: FrictionlessIT
+category: Automation / integration
+provisional: true
+aliases:
+  - FrictionlessIT (FITware)
+discovery:
+  - source_id: channelcon
+    listed_name: FrictionlessIT
+    discovered_on: 2026-12-29
+    listed_website: https://frictionlessit.net/
+  - source_id: itnation
+    listed_name: FrictionlessIT (FITware)
+    discovered_on: 2026-12-29

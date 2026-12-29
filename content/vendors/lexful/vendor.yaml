@@ -1,0 +1,12 @@
+name: Lexful
+category: Documentation / PAM
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Lexful
+    discovered_on: 2026-12-29
+    listed_website: https://lexful.ai/
+  - source_id: pax8-sponsors
+    listed_name: Lexful
+    discovered_on: 2026-12-29
+    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-lexful.png

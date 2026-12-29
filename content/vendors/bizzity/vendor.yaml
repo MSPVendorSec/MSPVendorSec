@@ -1,0 +1,8 @@
+name: Bizzity
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: channelcon
+    listed_name: Bizzity
+    discovered_on: 2026-12-29
+    listed_website: https://bizzity.com/

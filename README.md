@@ -1,1 +1,93 @@
 # MSPVendorSec
+
+**MSP Security Notices** helps managed service providers check what a vendor supplies, who hosts it, which security events have been reported and where to look for updates.
+
+[Browse the 100 vendor profiles](docs/review-2026-12-29.md#vendor-profiles) · [Read the incident index](docs/review-2026-12-29.md#incident-index) · [Review the evidence criteria](content/methodology.md) · [Agent instructions](AGENTS.md)
+
+The 29 December 2026 review covers 100 MSP-focused vendors selected from a directory of 423. It links 113 distinct public reports to 35 vendor histories. **64 reports concern tool misuse or impersonation.** The remaining records include customer deployments, third parties and attacks on vendors. An empty history means the review found no qualifying report. Public disclosures are incomplete.
+
+Build locally for the full directory, related-brand links, searchable notification routes, severity and hosting filters, and annual incident charts. The build also creates a standalone HTML guide and a spreadsheet-ready incident CSV.
+
+The editable records live in [content](content/). One Node build renders the directory, individual vendor pages, a portable guide, Markdown, JSON, CSV and the existing read-only REST and MCP interfaces. No authoring database, browser session or vendor API credentials are required.
+
+## Build and read
+
+Use a local, unsynced checkout with Node.js 22 or later. In Windows PowerShell, use `npm.cmd` if the shell blocks the npm script.
+
+```sh
+npm ci --ignore-scripts
+npm run rank
+npm run check
+npm run preview
+```
+
+Install once per lockfile change. The build itself reads local files only. `npm run check` builds, loads the generated Worker as an ES module and runs the test suite. The optional preview binds to a loopback address and prints its URL. Rebuild and restart after editing. Stop the preview with Ctrl+C. Open `preview/MSP-vendor-profiles.html` directly for a portable reading copy. Its references need internet access. Printing that file includes every featured profile. `preview/MSP-incidents.csv` contains the same events as `/incidents.csv`, with a UTF-8 marker for spreadsheet readers. Both CSVs have one row per event.
+
+## Make a change
+
+| Task | Edit | Example |
+| --- | --- | --- |
+| Correct a company name, alias, notification channel or attributed reach | `content/vendors/<id>/vendor.yaml` | [Pax8](content/vendors/pax8/vendor.yaml) |
+| Update a company, dated size estimate, product family or history review | `content/vendors/<id>/profile.md` | [HaloPSA](content/vendors/halopsa/profile.md) |
+| Add a public incident or update its evidence | `content/incidents/YYYY-MM[-DD]-slug.md` | [One event affecting two vendors](content/incidents/2019-02-vsa-manage-gandcrab.md) |
+| Register a discovery list and its provenance | [discovery.yaml](content/discovery.yaml) | Reuse a `source_id` across listings |
+| Change the scope of a directory review | [directory.yaml](content/directory.yaml) | Review date, canonical origin, profile limit |
+| Change the selection explanation or reader instructions | [methodology](content/methodology.md), [agent guide](content/agent-guide.md), [prompt](content/monitoring-prompt.md) | Keep claims in sync with [the selection rule](scripts/catalogue.mjs) |
+
+A folder name is the vendor ID. A dated filename without `.md` is the incident ID. Keep those stable when facts change. Choose the date of the event or use `date_basis: notice` for the first public notice. Prefer month precision to an invented day. When a later notice supplies an exact date, preserve the original reference and add the detail in the summary.
+
+### Start a record
+
+These examples print drafts. Omit `--print` to create a file once. The command never replaces an existing file. Replace every `FILL_ME`, verify the date and cite actual sources before building.
+
+```sh
+npm run new -- incident connectwise,kaseya 2025-01-15 example-notice --print
+npm run new -- vendor example-vendor "Example Vendor" channelcon --print
+npm run new -- profile pax8 --print
+```
+
+1. For a new event, check existing files by product, campaign, date and aliases. Update an existing record if this is a follow-up. Otherwise create a draft for one or more comma-separated selected IDs. Describe each affected deployment under `affects`. A single file supplies all linked histories. Set `severity` to `critical`, `high`, `medium` or `low` using [the impact criteria](content/methodology.md). Use `severity_reason` for a concise evidence-based explanation. Rate the whole incident once and describe each vendor’s actual role. Use `status` for confirmation and uncertainty. For a shared event, optionally list vendors linked solely through an integration in `integration_only`. Those IDs must form a proper subset of `affects`. See the [MSPbots example](content/incidents/2026-12-25-mspbots-integrations.md).
+2. Use `vendor` for a name you verified on a discovery list. Supply its actual source ID. Verify `listed_name` and the category. A listing establishes a name only. Add channels with stable vendor-prefixed IDs from official sources. Copy the shape from a reviewed YAML entry. Leave recipients and feeds null when unknown and set `notification_delivery_tested` only after an actual test.
+3. For a new detailed profile, run `npm run rank` first. Supply a reach count, unit, focus, qualifier, source, note and check date. Generated drafts contain a staff field. Omit the whole field if there is no credible figure. Transfer any verified `product_hint` names into sourced groups and remove that hint from the vendor file. Write a brief Markdown introduction below the YAML.
+4. Run `npm run check`. Inspect the affected HTML, Markdown and JSON views, including product scope, source dates and the spelling of names. No manual counts, export edits or deployment steps are needed.
+
+### Tag hosting
+
+- In a profile, set `hosting` for every product group. Split groups with different hosting options. Put the distinction in `hosting_note` and provide `hosting_sources` with URLs to deployment or architecture documentation. The build derives the portfolio options. Keep the group's own product link.
+- In an incident, set `hosting` from evidence about that event. Explain the scope in `hosting_note` and cite the disclosure in `sources`. Keep a single record if both models were affected. A general patch release, precautionary outage or integration warning cannot establish which deployments were affected.
+- Use `cloud` for a service the vendor or supplier hosts, `self-hosted` for an application the customer or MSP hosts, including in its own cloud subscription, and `both` for evidence of both. Use `unknown` when hosting is relevant but unspecified, and `not-applicable` when no hosting environment is implicated.
+- Compare [CIPP deployment options](content/vendors/cipp/profile.md) with the [VSA on-premises incident](content/incidents/2021-07-02-kaseya-vsa-ransomware.md). The deployment of a local agent alone does not determine who hosts the server.
+
+### Evidence and selection
+
+- Read the [editorial criteria](content/methodology.md) and [field definitions](contracts/records.yaml). Use public HTTPS evidence. Label third-party reporting and uncertainty. Link official updates when available. Avoid internal client information and unverified allegations.
+- Select MSP platforms and marketplaces with `unit: msps`. For other dedicated MSP software or services, verify the MSP fit and use `focus: msp-service`. Prefer a sourced provider count. Otherwise use `partners`, `customers`, then `employees` in that order, using the lower bound of a staff range. The build sorts each group independently by descending `reach.value` and then vendor ID. Include dates or regions in `reach.context`. Describe the audience in `reach.note` without repeating the figure. The HTML shows an MSP bar only for `msps`. Incident totals never affect priority.
+- Add a documented related brand to the full profile's `aliases`. If it also has a directory listing, an unambiguous match on its name or ID produces `related_profile_id`. The brand keeps its existing ID and channels. Check that the linked profile identifies which products each event involved. A stack lookup prefers the direct name or ID over an alias.
+- When the order changes, a missing selected profile stops the build. Older profiles and events remain in source. Events appear only if they affect at least one selected vendor. A single shared event counts once in the global export.
+- Update an event’s `checked` when reviewing it. Update `incident_review.checked` only after reviewing the wider history. An empty reviewed list indicates a coverage gap. The build derives `updated` from dated records. The separate directory review year anchors approximate ages.
+- Keep build outputs out of version control. The [Node entry point](scripts/build.mjs) generates the site. The dated research index in `docs/` is a snapshot. Keep ongoing corrections in `content/`.
+
+### Reach and incident charts
+
+The HTML directory and the company details share the fixed scale from `0` to `reach_scale_max` in [directory.yaml](content/directory.yaml). This setting must be a positive integer. Keep the actual estimate, qualifier, source and review date in the vendor YAML. Bars stop at the maximum with an overflow marker if a future estimate exceeds it. The build uses the underlying values to choose the featured vendors, even when filtering the page. The research rank and exact reach remain available to agents in JSON. `since` provides the Founded year. Explain any predecessor, project or incorporation date in `age_basis`.
+
+[The chart renderer](templates/charts.mjs) builds an annual line from the same incident records as the index. Each event appears once by `date`. Use `date_basis` to distinguish event and notice dates. The build fills gaps with zero and shares the same scale across the severity and hosting filters and the option to hide misuse or impersonation. Use `kind: misuse` for an attacker abusing a legitimate tool or impersonating a trusted brand. Distinguish suspected targeting from demonstrated compromise in the title and scope. Identical series share a drawing. Selecting a non-zero year opens the matching records. A vendor with incidents in at least two years gets a compact chart from its first record through its last full review or later incident. A year with no records says nothing about actual exposure.
+
+There is no separate chart dataset to edit. After a change, run `npm run check` and open **Incidents** in the portable guide. Check the annual count, select a hosting option and a severity level, then follow a year link into the records.
+
+## Where the outputs come from
+
+[The loader](scripts/catalogue.mjs) parses safe YAML, validates front matter, ranks vendors and joins incidents. [Page templates](templates/pages.mjs) and [exports](scripts/exports.mjs) read the same objects. [The router](worker/routes.mjs) and generated contents are bundled into `dist/server/index.js` with `dist/.openai/hosting.json`. Keeping data in the generated bundle lets a request succeed without an external lookup. Watch bundle size and build time if all vendors gain long histories.
+
+| Reader | Path |
+| --- | --- |
+| Directory, incident index and methodology | `/`, `/incidents/` and `/methodology/` |
+| One vendor | `/vendors/<id>/`, `/vendors/<id>.md`, `/api/v1/vendors/<id>` |
+| Structured exports | `/vendors.json`, `/profiles.json`, `/incidents.json`, `/incidents.csv`, `/vendors.csv` |
+| Filtered vendors | `/api/v1/vendors?hosting=self-hosted` accepts `cloud`, `self-hosted` or `both` for the reviewed portfolio |
+| Filtered events | `/api/v1/incidents?hosting=self-hosted&severity=critical` accepts `hosting`, `severity`, `status` and `vendor_id` |
+| API discovery | `/llms.txt`, `/agent-guide.md`, `/schema.json`, `/openapi.json`, `/mcp` |
+
+Either single-model filter includes records tagged `both`. The explicit `both` filter selects only records covering both. Each incident appears once in the CSV and API.
+
+The portable guide is a reading copy of the selected records. Deployment is independent of building. The preview uses the local server for internal pages. With no `origin` in `content/directory.yaml`, agent links are relative to the site root. A deployment can supply an HTTPS origin without a trailing slash. Keep project-specific hosting files local. A clean checkout builds and tests without a linked project.

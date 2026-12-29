@@ -1,0 +1,35 @@
+name: Atera
+category: RMM / PSA
+reach:
+  value: 13000
+  unit: customers
+  qualifier: reported
+  note: Atera’s customer total covers both MSPs and internal IT teams. The company did not split the two groups in this source.
+  source: https://www.linkedin.com/company/atera-networks/
+  focus: msp-service
+  checked: 2026-12-29
+channels:
+  - label: Service status
+    url: https://status.atera.com/
+    scope: Service status
+    method: Email; SMS; Slack; webhook; RSS; Atom
+    note: Vendor documents status subscription channels; separate security notification channel unverified.
+    channel_id: atera-c1e61216c4
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: partially_verified
+  - label: Subscription instructions
+    url: https://support.atera.com/hc/en-us/articles/14193945432988-Atera-Status-page
+    scope: Service status
+    method: Setup guide
+    note: Official guide for email, SMS, Slack, webhook and feeds.
+    channel_id: atera-752b19cbfa
+    recipient: null
+    review_date: 2026-12-29
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

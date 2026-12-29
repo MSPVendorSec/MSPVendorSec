@@ -1,0 +1,28 @@
+name: Magnus Box
+category: Backup / recovery
+reach:
+  value: 250
+  unit: msps
+  qualifier: plus
+  note: The founder reports the number of MSPs that use Magnus Box separately from devices and storage under management.
+  source: https://www.magnusbox.com/about
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Magnus Box
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/magnusbox/
+channels:
+  - channel_id: magnus-box-service-help
+    label: Magnus Box · Partner support
+    url: https://support.magnusbox.com/article/312-magnus-box-kb-guide
+    scope: Trust / support
+    method: Public page
+    note: Check the provider’s help material for support options and how to raise a service issue.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

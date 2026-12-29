@@ -1,0 +1,7 @@
+name: Avalara
+category: Automation / integration
+provisional: true
+discovery:
+  - source_id: itnation
+    listed_name: Avalara
+    discovered_on: 2026-12-29

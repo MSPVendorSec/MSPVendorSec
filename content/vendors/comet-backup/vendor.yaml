@@ -1,0 +1,28 @@
+name: Comet Backup
+category: Backup / recovery
+reach:
+  unit: employees
+  value: 11
+  qualifier: estimate
+  source: https://nz.linkedin.com/company/cometbackup
+  note: The source describes the size of the team. No comparable MSP customer count was established.
+  focus: msp-service
+  checked: 2026-12-29
+discovery:
+  - source_id: mspvendors-az
+    listed_name: Comet Backup
+    discovered_on: 2026-12-29
+    profile_url: https://mspvendors.com/vendor/cometbackup/
+channels:
+  - channel_id: comet-backup-security-information
+    label: Comet Backup · Security information
+    url: https://docs.cometbackup.com/latest/security-compliance/
+    scope: Trust / support
+    method: Public page
+    note: Review the provider’s security practices and the scope of the service.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

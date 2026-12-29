@@ -1,0 +1,8 @@
+name: Aionix
+category: Network / cloud
+provisional: true
+discovery:
+  - source_id: kaseya-apac
+    listed_name: Aionix
+    discovered_on: 2026-12-29
+    listed_website: https://aionix.com.au/
