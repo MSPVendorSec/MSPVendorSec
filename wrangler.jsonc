@@ -1,0 +1,10 @@
+{
+  "name": "mspvendorsec",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": {
+    "command": "npm run check"
+  }
+}
