@@ -1,0 +1,32 @@
+name: Apple
+category: Network / cloud
+provisional: false
+password_manager:
+  kind: browser_os
+  status: documented
+  products: Apple Passwords / iCloud Keychain
+  source: https://support.apple.com/en-us/120758
+  checked: '2026-12-29'
+  note: Apple security releases cover many products; verify the affected component.
+product_hint: Apple Passwords / iCloud Keychain
+aliases:
+- Apple Passwords
+- iCloud Keychain
+- Apple Passwords app
+discovery:
+- source_id: pw-9f669d93a3
+  listed_name: Apple Passwords / iCloud Keychain
+  discovered_on: '2026-12-29'
+channels:
+- label: Apple security releases
+  url: https://support.apple.com/en-us/100100
+  scope: Security bulletin / incident
+  method: Public page
+  note: Public official security advisories or vulnerability updates. Recurring notification delivery unverified.
+  channel_id: apple-51c6e44ea2
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

@@ -1,0 +1,17 @@
+name: Westcon-Comstor
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Sub-Saharan Africa
+  source: https://www.westconcomstor.com/ssa/en/vendors/microsoft.html
+  checked: '2026-12-29'
+  note: Official page explicitly states indirect Microsoft CSP role in this region. Historical regional ownership
+    and distributor identities should not be conflated.
+aliases:
+- Westcon
+- Westcon Group
+discovery:
+- source_id: csp-612f7228af62
+  listed_name: Westcon-Comstor
+  discovered_on: '2026-12-29'

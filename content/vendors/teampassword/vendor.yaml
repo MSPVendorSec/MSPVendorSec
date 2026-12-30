@@ -1,0 +1,28 @@
+name: TeamPassword
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: TeamPassword
+  source: https://teampassword.com/security
+  checked: '2026-12-29'
+  note: Distinct from the self-hosted Team Password Manager.
+product_hint: TeamPassword
+discovery:
+- source_id: pw-256e5673f2
+  listed_name: TeamPassword
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://teampassword.com/security
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: teampassword-204b14e275
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

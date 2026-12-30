@@ -1,0 +1,16 @@
+name: Telstra
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Australia
+  source: https://forums.whirlpool.net.au/archive/96yz6lzp
+  checked: '2026-12-29'
+  note: 2022 Australian CSP indirect-provider list reported by a community member; Telstra currently offers
+    CSP resale, but indirect distributor role is not verified.
+aliases:
+- Telstra Corporation Ltd
+discovery:
+- source_id: csp-6648cf12e6c0
+  listed_name: Telstra
+  discovered_on: '2026-12-29'

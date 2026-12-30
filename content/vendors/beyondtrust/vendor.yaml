@@ -2,7 +2,34 @@ name: BeyondTrust
 category: Documentation / PAM
 provisional: true
 discovery:
-  - source_id: mspvendors-az
-    listed_name: BeyondTrust
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/beyondtrust/
+- source_id: mspvendors-az
+  listed_name: BeyondTrust
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/beyondtrust/
+- source_id: pw-a780945fb6
+  listed_name: Password Safe
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: pam
+  status: documented
+  products: Password Safe
+  source: https://www.beyondtrust.com/
+  checked: '2026-12-29'
+  note: Do not match the generic name Password Safe to this PAM product.
+product_hint: Password Safe
+aliases:
+- BeyondTrust Password Safe
+channels:
+- label: Security advisories and incidents
+  url: https://www.beyondtrust.com/trust-center/security-advisories
+  scope: Security bulletin / incident
+  method: Public page
+  note: Vendor security advisories, including Password Safe. Check exact product and version; subscription
+    delivery untested.
+  channel_id: beyondtrust-6d0716bb01
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

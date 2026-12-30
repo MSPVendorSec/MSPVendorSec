@@ -1,0 +1,15 @@
+name: PassKeep
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: PassKeep
+  source: https://passkeep.nl/
+  checked: '2026-12-29'
+  note: Dutch PassKeep product, not a similarly named Android application.
+product_hint: PassKeep
+discovery:
+- source_id: pw-cd9177cef1
+  listed_name: PassKeep
+  discovered_on: '2026-12-29'

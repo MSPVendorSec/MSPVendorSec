@@ -2,10 +2,24 @@ name: Trend Micro
 category: Security / EDR
 provisional: true
 discovery:
-  - source_id: pax8-discount
-    listed_name: Trend Micro
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: Trend Micro
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/05/beyond-logo-trend-micro.png
+- source_id: pax8-discount
+  listed_name: Trend Micro
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: Trend Micro
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/05/beyond-logo-trend-micro.png
+- source_id: pw-f6e65af52e
+  listed_name: Trend Micro ID Protection / legacy Password Manager
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Trend Micro ID Protection / legacy Password Manager
+  source: https://helpcenter.trendlife.com/en-us/article/tmka-20502
+  checked: '2026-12-29'
+  note: Legacy Password Manager ended; distinguish successor and associated product.
+product_hint: Trend Micro ID Protection / legacy Password Manager
+aliases:
+- Trend Micro Password Manager
+- Trend Micro ID Protection

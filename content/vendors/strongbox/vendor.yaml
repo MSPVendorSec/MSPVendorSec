@@ -1,0 +1,17 @@
+name: Strongbox
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Strongbox
+  source: https://strongboxsafe.com/personal/
+  checked: '2026-12-29'
+  note: KeePass-compatible vault. Ownership information is published separately.
+product_hint: Strongbox
+aliases:
+- Strongbox Password Safe
+discovery:
+- source_id: pw-1586560869
+  listed_name: Strongbox
+  discovered_on: '2026-12-29'

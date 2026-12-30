@@ -1,0 +1,15 @@
+name: Password Dragon
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Password Dragon
+  source: https://www.passworddragon.com/
+  checked: '2026-12-29'
+  note: Legacy product; verify maintenance.
+product_hint: Password Dragon
+discovery:
+- source_id: pw-bce6bf612b
+  listed_name: Password Dragon
+  discovered_on: '2026-12-29'

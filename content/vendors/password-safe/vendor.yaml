@@ -1,0 +1,32 @@
+name: Password Safe
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Password Safe
+  source: https://pwsafe.org/
+  checked: '2026-12-29'
+  note: Independent Password Safe project, not Netwrix Password Secure.
+product_hint: Password Safe
+aliases:
+- PWSafe
+- Password Safe (PWSafe)
+discovery:
+- source_id: pw-85616b09c1
+  listed_name: Password Safe
+  discovered_on: '2026-12-29'
+channels:
+- label: Release and project news
+  url: https://www.pwsafe.org/news.shtml
+  scope: Trust / support
+  method: Public release notes
+  note: General version or release information. Check for security-relevant updates; distinct from a dedicated
+    advisory feed.
+  channel_id: password-safe-b69f2c80fc
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

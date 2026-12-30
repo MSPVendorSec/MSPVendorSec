@@ -1,0 +1,15 @@
+name: mSecure
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: mSecure
+  source: https://www.msecure.com/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: mSecure
+discovery:
+- source_id: pw-60cb18d89e
+  listed_name: mSecure
+  discovered_on: '2026-12-29'

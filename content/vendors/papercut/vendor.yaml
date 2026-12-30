@@ -1,0 +1,62 @@
+name: PaperCut
+category: Print management
+aliases:
+  - Paper Cut
+  - PaperCut Software
+  - PaperCut Software Pty Ltd
+  - PaperCut NG
+  - PaperCut MF
+  - PaperCut NG/MF
+  - PaperCut MF/NG
+  - PaperCut Hive
+  - PaperCut Pocket
+  - PaperCut Mobility Print
+  - PaperCut Print Deploy
+  - PaperCut QRdoc
+reach:
+  value: 100000
+  qualifier: reported
+  focus: msp-service
+  unit: customers
+  context: PaperCut global company footprint, December 2026
+  note: The figure covers organisations using PaperCut worldwide. PaperCut runs an MSP
+    programme for Pocket but does not give a separate MSP count in the sources reviewed.
+  source: https://builtin.com/job/software-engineer/12494283
+  checked: 2026-12-29
+channels:
+  - channel_id: papercut-security-log
+    label: Security vulnerability log
+    url: https://www.papercut.com/kb/Main/security-vulnerability-log/
+    scope: Security bulletin / incident
+    method: Public page
+    note: Find the affected products and fixed versions, then follow the dated bulletin for the latest response steps.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: papercut-security-notifications
+    label: Security alerts
+    url: https://www.papercut.com/about/security-at-papercut/
+    scope: Security bulletin / incident
+    method: Email subscription
+    note: Use Subscribe under security notifications for critical updates and vulnerability alerts across the product range.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented
+  - channel_id: papercut-service-status
+    label: Cloud and service status
+    url: https://status.papercut.com/
+    scope: Service status
+    method: Email, SMS, Slack or webhook
+    note: Tracks service availability, including regional Hive and Pocket incidents. Check the security log separately for NG and MF.
+    recipient: null
+    machine_feed_url: null
+    review_date: 2026-12-29
+    notification_delivery_tested: false
+    evidence_type: public_primary_source
+    method_verification: documented

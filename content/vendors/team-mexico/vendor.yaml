@@ -1,0 +1,16 @@
+name: TEAM (Microsoft distributor, Mexico)
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Mexico
+  source: https://news.microsoft.com/source/latam/company-news-es/microsoft-mexico-suma-nuevos-mayoristas-a-su-ecosistema-de-socios-de-negocio/
+  checked: '2026-12-29'
+  note: Microsoft named TEAM in 2020 as a CSP distributor. Current exact legal entity and official website
+    require verification; do not conflate unrelated TEAM companies.
+aliases:
+- TEAM Mexico
+discovery:
+- source_id: csp-815fce41abba
+  listed_name: TEAM (Microsoft distributor, Mexico)
+  discovered_on: '2026-12-29'

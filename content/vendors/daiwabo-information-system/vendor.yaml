@@ -1,0 +1,17 @@
+name: Daiwabo Information System
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Japan
+  source: https://www.daiwabo-holdings.com/en/news/news-90046432109226017716767.html
+  checked: '2026-12-29'
+  note: Company announcement of Microsoft Japan 2024 Distributor award explicitly says the award is for domestic
+    indirect providers.
+aliases:
+- DIS
+- Daiwabo Information System Co., Ltd.
+discovery:
+- source_id: csp-d44481169040
+  listed_name: Daiwabo Information System
+  discovered_on: '2026-12-29'

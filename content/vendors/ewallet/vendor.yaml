@@ -1,0 +1,17 @@
+name: eWallet
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: eWallet
+  source: https://www.iliumsoft.com/ewallet/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: eWallet
+aliases:
+- Ilium Software eWallet
+discovery:
+- source_id: pw-0e243079a4
+  listed_name: eWallet
+  discovered_on: '2026-12-29'

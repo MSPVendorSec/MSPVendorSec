@@ -4,7 +4,9 @@
 
 [Browse the 100 vendor profiles](docs/review-2026-12-29.md#vendor-profiles) · [Read the incident index](docs/review-2026-12-29.md#incident-index) · [Review the evidence criteria](content/methodology.md) · [Agent instructions](AGENTS.md)
 
-The 29 December 2026 review covers 100 MSP-focused vendors selected from a directory of 423. It links 113 distinct public reports to 35 vendor histories. **64 reports concern tool misuse or impersonation.** The remaining records include customer deployments, third parties and attacks on vendors. An empty history means the review found no qualifying report. Public disclosures are incomplete.
+The directory contains 537 listings and 231 notification channels. The 100 detailed MSP profiles draw on the 29 December 2026 review, including the [PaperCut update](content/incidents/2026-12-24-papercut-ng-mf.md). The 119 distinct public reports link to 35 vendor histories. **63 reports primarily concern tool misuse or impersonation.** The remaining records include customer deployments, third parties and attacks on vendors. An empty history means the review found no qualifying report. Public disclosures are incomplete.
+
+The directory includes 45 Microsoft CSP distributor records and 97 password management records. These groups can overlap with the detailed profiles. Search for a product or distributor name and check the reported region, status and sources before matching it to a deployment.
 
 Build locally for the full directory, related-brand links, searchable notification routes, severity and hosting filters, and annual incident charts. The build also creates a standalone HTML guide and a spreadsheet-ready incident CSV.
 
@@ -30,11 +32,16 @@ Install once per lockfile change. The build itself reads local files only. `npm 
 | Correct a company name, alias, notification channel or attributed reach | `content/vendors/<id>/vendor.yaml` | [Pax8](content/vendors/pax8/vendor.yaml) |
 | Update a company, dated size estimate, product family or history review | `content/vendors/<id>/profile.md` | [HaloPSA](content/vendors/halopsa/profile.md) |
 | Add a public incident or update its evidence | `content/incidents/YYYY-MM[-DD]-slug.md` | [One event affecting two vendors](content/incidents/2019-02-vsa-manage-gandcrab.md) |
+| Review a distributor or password management product | Check `csp_provider` or `password_manager` in the vendor YAML and cite the identity evidence | [TD SYNNEX](content/vendors/td-synnex/vendor.yaml) and [Vaultwarden](content/vendors/vaultwarden/vendor.yaml) |
 | Register a discovery list and its provenance | [discovery.yaml](content/discovery.yaml) | Reuse a `source_id` across listings |
 | Change the scope of a directory review | [directory.yaml](content/directory.yaml) | Review date, canonical origin, profile limit |
 | Change the selection explanation or reader instructions | [methodology](content/methodology.md), [agent guide](content/agent-guide.md), [prompt](content/monitoring-prompt.md) | Keep claims in sync with [the selection rule](scripts/catalogue.mjs) |
 
 A folder name is the vendor ID. A dated filename without `.md` is the incident ID. Keep those stable when facts change. Choose the date of the event or use `date_basis: notice` for the first public notice. Prefer month precision to an invented day. When a later notice supplies an exact date, preserve the original reference and add the detail in the summary.
+
+### Retire a vendor
+
+Keep retired vendor folders in `archive/vendors/` and their single-vendor incidents in `archive/incidents/`. These files stay out of the build. Check the archive before importing a vendor list. Preserve shared events for the other affected vendors and check the next profile with `npm run rank`.
 
 ### Start a record
 
@@ -46,7 +53,7 @@ npm run new -- vendor example-vendor "Example Vendor" channelcon --print
 npm run new -- profile pax8 --print
 ```
 
-1. For a new event, check existing files by product, campaign, date and aliases. Update an existing record if this is a follow-up. Otherwise create a draft for one or more comma-separated selected IDs. Describe each affected deployment under `affects`. A single file supplies all linked histories. Set `severity` to `critical`, `high`, `medium` or `low` using [the impact criteria](content/methodology.md). Use `severity_reason` for a concise evidence-based explanation. Rate the whole incident once and describe each vendor’s actual role. Use `status` for confirmation and uncertainty. For a shared event, optionally list vendors linked solely through an integration in `integration_only`. Those IDs must form a proper subset of `affects`. See the [MSPbots example](content/incidents/2026-12-25-mspbots-integrations.md).
+1. For a new event, check existing files by product, campaign, date and aliases. Update an existing record if this is a follow-up. Otherwise create a draft for one or more comma-separated selected IDs. Describe each affected deployment under `affects`. A single file supplies all linked histories. Set `severity` to `critical`, `high`, `medium` or `low` using [the impact criteria](content/methodology.md). Use `severity_reason` for a concise evidence-based explanation. Rate the whole incident once and describe each vendor’s actual role. Use `status` for confirmation and uncertainty. For a shared event, optionally list vendors linked solely through an integration in `integration_only`. For tools used by attackers during an incident at another product, put the tool vendor IDs in `misuse_only`. Keep these two lists separate and leave at least one directly affected ID in `affects`. The table and CSV count the primary incident once. See the [MSPbots integration example](content/incidents/2026-12-25-mspbots-integrations.md) and the [PaperCut tool misuse example](content/incidents/2023-05-11-papercut-intrusions.md).
 2. Use `vendor` for a name you verified on a discovery list. Supply its actual source ID. Verify `listed_name` and the category. A listing establishes a name only. Add channels with stable vendor-prefixed IDs from official sources. Copy the shape from a reviewed YAML entry. Leave recipients and feeds null when unknown and set `notification_delivery_tested` only after an actual test.
 3. For a new detailed profile, run `npm run rank` first. Supply a reach count, unit, focus, qualifier, source, note and check date. Generated drafts contain a staff field. Omit the whole field if there is no credible figure. Transfer any verified `product_hint` names into sourced groups and remove that hint from the vendor file. Write a brief Markdown introduction below the YAML.
 4. Run `npm run check`. Inspect the affected HTML, Markdown and JSON views, including product scope, source dates and the spelling of names. No manual counts, export edits or deployment steps are needed.

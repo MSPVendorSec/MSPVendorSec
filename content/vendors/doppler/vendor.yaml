@@ -1,0 +1,17 @@
+name: Doppler
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: secrets_manager
+  status: documented
+  products: Doppler Secrets Manager
+  source: https://www.doppler.com/platform/secrets-manager
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Doppler Secrets Manager
+aliases:
+- Doppler Secrets Manager
+discovery:
+- source_id: pw-fe9dd087f7
+  listed_name: Doppler Secrets Manager
+  discovered_on: '2026-12-29'

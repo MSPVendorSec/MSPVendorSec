@@ -1,0 +1,16 @@
+name: SND / 2BC
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Brazil
+  source: https://partner.microsoft.com/pt-br/licensing/distribuidores-autorizados/
+  checked: '2026-12-29'
+  note: Microsoft regional authorized distributor list explicitly lists CSP under SND / 2BC.
+aliases:
+- SND Distribuição
+- 2BC
+discovery:
+- source_id: csp-d176f29512bd
+  listed_name: SND / 2BC
+  discovered_on: '2026-12-29'

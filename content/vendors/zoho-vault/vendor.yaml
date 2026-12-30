@@ -1,0 +1,17 @@
+name: Zoho Vault
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Zoho Vault
+  source: https://www.zoho.com/vault/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Zoho Vault
+aliases:
+- Zoho Password Vault
+discovery:
+- source_id: pw-fcf37438b5
+  listed_name: Zoho Vault
+  discovered_on: '2026-12-29'

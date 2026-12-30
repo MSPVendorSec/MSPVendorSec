@@ -1,0 +1,16 @@
+name: Rackspace Technology
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: North America
+  source: https://www.rackspace.com/partnetwork/azure
+  checked: '2026-12-29'
+  note: Official partner page describes two-tier CSP program; specific region and active authorization should
+    be checked.
+aliases:
+- Rackspace
+discovery:
+- source_id: csp-dc309c94aad9
+  listed_name: Rackspace Technology
+  discovered_on: '2026-12-29'

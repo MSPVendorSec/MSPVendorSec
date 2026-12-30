@@ -1,8 +1,10 @@
 name: IT Glue
 category: Documentation / PAM
 aliases:
-  - ITGlue
-product_hint: Kaseya
+- ITGlue
+- MyGlue
+- IT Glue Password Manager
+product_hint: Kaseya; IT Glue password vault / MyGlue
 reach:
   value: 13000
   qualifier: plus
@@ -12,32 +14,42 @@ reach:
   source: https://www.itglue.com/msp_old/
   checked: 2026-12-29
 channels:
-  - label: Official support channel guide
-    url: https://www.itglue.com/company/support/
-    scope: Service status
-    method: Status page; X
-    note: Vendor directs partners to the Kaseya status page and @itglue.
-    channel_id: it-glue-3388ee2d22
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
-  - label: Kaseya consolidated status
-    url: https://status.kaseya.com/
-    scope: Service status
-    method: Email; SMS; Slack; webhook; RSS; Atom
-    note: Legacy standalone status page inactive; parent feed carries security advisories.
-    channel_id: it-glue-8dbe297e87
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
+- label: Official support channel guide
+  url: https://www.itglue.com/company/support/
+  scope: Service status
+  method: Status page; X
+  note: Vendor directs partners to the Kaseya status page and @itglue.
+  channel_id: it-glue-3388ee2d22
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Kaseya consolidated status
+  url: https://status.kaseya.com/
+  scope: Service status
+  method: Email; SMS; Slack; webhook; RSS; Atom
+  note: Legacy standalone status page inactive; parent feed carries security advisories.
+  channel_id: it-glue-8dbe297e87
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
 discovery:
-  - source_id: mspvendors-az
-    listed_name: IT Glue
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/itglue/
+- source_id: mspvendors-az
+  listed_name: IT Glue
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/itglue/
+- source_id: pw-10da0e5c9e
+  listed_name: IT Glue password vault / MyGlue
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: IT Glue password vault / MyGlue
+  source: https://www.itglue.com/myglue/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.

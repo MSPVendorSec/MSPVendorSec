@@ -1,0 +1,16 @@
+name: Compuage Infocom
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: India
+  source: https://news.microsoft.com/source/asia/2022/02/17/microsoft-india-announces-winners-for-the-second-season-of-cloud-champions-11-program/
+  checked: '2026-12-29'
+  note: Microsoft named it an indirect-provider award winner in February 2022; check present corporate and
+    authorization status.
+aliases:
+- Compuage Infocom Ltd
+discovery:
+- source_id: csp-a812dde6de8a
+  listed_name: Compuage Infocom
+  discovered_on: '2026-12-29'

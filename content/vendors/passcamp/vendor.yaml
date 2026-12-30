@@ -1,0 +1,15 @@
+name: PassCamp
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: historical
+  products: PassCamp
+  source: https://www.passcamp.com/blog/saying-goodbye-to-passcamp/
+  checked: '2026-12-29'
+  note: Vendor announced closure; retain for historical/legacy inventory matching.
+product_hint: PassCamp
+discovery:
+- source_id: pw-b22f1aec57
+  listed_name: PassCamp
+  discovered_on: '2026-12-29'

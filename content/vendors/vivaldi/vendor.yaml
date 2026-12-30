@@ -1,0 +1,17 @@
+name: Vivaldi
+category: Network / cloud
+provisional: false
+password_manager:
+  kind: browser_os
+  status: documented
+  products: Vivaldi browser password manager
+  source: https://help.vivaldi.com/desktop/privacy/password-management/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Vivaldi browser password manager
+aliases:
+- Vivaldi Password Manager
+discovery:
+- source_id: pw-7aaa19382d
+  listed_name: Vivaldi browser password manager
+  discovered_on: '2026-12-29'

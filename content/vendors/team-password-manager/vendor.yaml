@@ -1,0 +1,28 @@
+name: Team Password Manager
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Team Password Manager
+  source: https://teampasswordmanager.com/
+  checked: '2026-12-29'
+  note: Self-hosted team credential manager, distinct from TeamPassword.
+product_hint: Team Password Manager
+discovery:
+- source_id: pw-32f752266f
+  listed_name: Team Password Manager
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://teampasswordmanager.com/security/
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: team-password-manager-b2ac712287
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

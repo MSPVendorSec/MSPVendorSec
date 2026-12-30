@@ -1,0 +1,17 @@
+name: Kaspersky
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Kaspersky Password Manager
+  source: https://www.kaspersky.com/password-manager
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Kaspersky Password Manager
+aliases:
+- Kaspersky Password Manager
+discovery:
+- source_id: pw-f1db2f7b9a
+  listed_name: Kaspersky Password Manager
+  discovered_on: '2026-12-29'

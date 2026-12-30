@@ -1,5 +1,6 @@
 import { hostingLabel } from '../templates/filters.mjs'
 import { measure } from '../templates/pages.mjs'
+import { vendorRole } from './catalogue.mjs'
 
 // Quote values for spreadsheets, including vendor names starting with a formula marker.
 export function csvCell(value) {
@@ -8,13 +9,13 @@ export function csvCell(value) {
   return /[",\r\n]/.test(text) ? '"'+text.replaceAll('"','""')+'"' : text
 }
 export function csv(vendors) {
-  const rows=['vendor_id,vendor,category,products,checked,channel_id,label,url,scope,method,recipient,machine_feed_url,notification_delivery_tested,note,route_status,discovery_events,discovery_urls,category_provisional,hosting_options']
+  const rows=['vendor_id,vendor,category,products,checked,channel_id,label,url,scope,method,recipient,machine_feed_url,notification_delivery_tested,note,route_status,discovery_events,discovery_urls,category_provisional,csp_provider_status,csp_regions,csp_source,csp_checked,csp_note,password_manager_kind,password_manager_status,password_manager_products,password_manager_source,password_manager_checked,password_manager_note,hosting_options']
   for (const v of vendors) {
     for (const c of v.channels.length?v.channels:[{}]) {
       rows.push([v.vendor_id,v.vendor,v.category,v.products,v.checked,c.channel_id,c.label,c.url,c.scope,
         c.method,c.recipient,c.machine_feed_url,c.notification_delivery_tested,c.note,v.route_status,
         v.discovery_sources.map(s=>s.event).join(' | '),v.discovery_sources.map(s=>s.url).join(' | '),
-        v.category_provisional,v.profile?.hosting.join(' | ')].map(csvCell).join(','))
+        v.category_provisional,v.csp_provider?.status,v.csp_provider?.regions,v.csp_provider?.source,v.csp_provider?.checked,v.csp_provider?.note,v.password_manager?.kind,v.password_manager?.status,v.password_manager?.products,v.password_manager?.source,v.password_manager?.checked,v.password_manager?.note,v.profile?.hosting.join(' | ')].map(csvCell).join(','))
     }
   }
   return rows.join('\r\n')+'\r\n'
@@ -22,11 +23,11 @@ export function csv(vendors) {
 
 // One row per event, even when several vendor pages link to it.
 export function incidentCsv(events){
-  const rows=['id,date,date_basis,severity,severity_reason,hosting,hosting_note,kind,status,title,vendor_ids,integration_only,scope,checked,summary,sources']
+  const rows=['id,date,date_basis,severity,severity_reason,hosting,hosting_note,kind,status,title,vendor_ids,integration_only,scope,checked,summary,sources,misuse_only']
   for(const e of events){
     const scope=Object.entries(e.affects).map(([id,label])=>id+' · '+label).join(' | ')
     rows.push([e.id,e.date,e.date_basis,e.severity,e.severity_reason,e.hosting,e.hosting_note,e.kind,e.status,e.title,
-      Object.keys(e.affects).join(' | '),(e.integration_only||[]).join(' | '),scope,e.checked,e.summary.replaceAll('**',''),e.sources.map(s=>s.url).join(' | ')].map(csvCell).join(','))
+      Object.keys(e.affects).join(' | '),(e.integration_only||[]).join(' | '),scope,e.checked,e.summary.replaceAll('**',''),e.sources.map(s=>s.url).join(' | '),(e.misuse_only||[]).join(' | ')].map(csvCell).join(','))
   }
   return rows.join('\r\n')+'\r\n'
 }
@@ -39,6 +40,8 @@ export function vendorMarkdown(v,origin) {
   const lines=['# '+clean(v.vendor),'',v.vendor_id+' · '+clean(v.category)+(v.category_provisional?' (provisional)':''),
     '',cite('Vendor page',origin+v.page_url)+' · '+cite('JSON',origin+'/api/v1/vendors/'+v.vendor_id)]
   if (v.aliases.length) lines.push('','Known names include '+v.aliases.map(clean).join(', ')+'.')
+  if(v.password_manager) lines.push('','## Password management','',clean(v.password_manager.kind),clean(v.password_manager.status),clean(v.password_manager.products),clean(v.password_manager.note),cite('Product evidence',v.password_manager.source)+' · checked '+v.password_manager.checked+'. Product identity is separate from notification delivery.')
+  if(v.csp_provider) lines.push('','## Microsoft CSP distributor','',v.csp_provider.status==='documented'?'Public programme evidence':'Historical / verify',clean(v.csp_provider.regions),clean(v.csp_provider.note),cite('CSP evidence',v.csp_provider.source)+' · checked '+v.csp_provider.checked+'. Current authorization is not verified.')
   if (p) {
     lines.push('',p.summary,'','## Company','',
       `${clean(p.entity)} · ${clean(p.base)} · Founded ${p.since} · About ${p.age_years} years in ${p.age_as_of_year}`,
@@ -53,10 +56,10 @@ export function vendorMarkdown(v,origin) {
     if (!p.incidents.length) lines.push('','No qualifying event found in the sources reviewed. Coverage may be incomplete.')
     for (const e of p.incidents) {
       lines.push('',`### ${e.date} · ${clean(e.title)}`,'',
-        `${e.id} · ${e.date_basis} date · ${e.integration_only?.includes(v.vendor_id)?'Integration only':e.kind} · ${e.status} · checked ${e.checked}`,
+        `${e.id} · ${e.date_basis} date · ${e.integration_only?.includes(v.vendor_id)?'Integration only':vendorRole(e,v.vendor_id)} · ${e.status} · checked ${e.checked}`,
         '',`**Severity · ${e.severity}** — ${clean(e.severity_reason)}`,
         '',`**Affected hosting · ${hostingLabel(e.hosting)}** — ${clean(e.hosting_note)}`,
-        '',...Object.entries(e.affects).map(([id,name])=>`- ${cite(id,origin+'/vendors/'+id+'/')}${e.integration_only?.includes(id)?' (integration only)':''} · ${clean(name)}`),
+        '',...Object.entries(e.affects).map(([id,name])=>`- ${cite(id,origin+'/vendors/'+id+'/')}${e.integration_only?.includes(id)?' (integration only)':e.misuse_only?.includes(id)?' (tool misuse)':''} · ${clean(name)}`),
         '',e.summary,'',refs(e.sources))
     }
   } else {
@@ -95,6 +98,7 @@ ${directory.vendors.length} vendors, ${top.length} detailed profiles and ${event
 - [Monitoring prompt](${config.origin}/monitoring-prompt.txt)
 - [CSV](${config.origin}/vendors.csv)
 - [Discovery sources](${config.origin}/discovery-sources.json)
+- [Microsoft CSP distributors](${config.origin}/api/v1/vendors?q=Microsoft%20CSP%20distributor) — publicly documented and historical candidates; authorization and regional scope must be independently checked.
 
 ## Featured profiles
 

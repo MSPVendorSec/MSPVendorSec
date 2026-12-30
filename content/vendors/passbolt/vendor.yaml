@@ -1,0 +1,40 @@
+name: Passbolt
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Passbolt
+  source: https://www.passbolt.com/security
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Passbolt
+discovery:
+- source_id: pw-0cffcb9f11
+  listed_name: Passbolt
+  discovered_on: '2026-12-29'
+channels:
+- label: Security incidents and vulnerabilities
+  url: https://www.passbolt.com/incidents
+  scope: Security bulletin / incident
+  method: Public page
+  note: Public official security advisories or vulnerability updates. Recurring notification delivery unverified.
+  channel_id: passbolt-4ae6807ba8
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Security or trust information
+  url: https://www.passbolt.com/security
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: passbolt-db6892ca72
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

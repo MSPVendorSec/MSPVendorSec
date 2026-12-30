@@ -1,0 +1,43 @@
+name: Vaultwarden
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Vaultwarden
+  source: https://github.com/dani-garcia/vaultwarden
+  checked: '2026-12-29'
+  note: Independent compatible server implementation, not Bitwarden itself.
+product_hint: Vaultwarden
+aliases:
+- bitwarden_rs
+discovery:
+- source_id: pw-2597fb590f
+  listed_name: Vaultwarden
+  discovered_on: '2026-12-29'
+channels:
+- label: Security advisories
+  url: https://github.com/dani-garcia/vaultwarden/security/advisories
+  scope: Security bulletin / incident
+  method: Public page
+  note: Public official security advisories or vulnerability updates. Recurring notification delivery unverified.
+  channel_id: vaultwarden-a784e97cf9
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Release and project news
+  url: https://github.com/dani-garcia/vaultwarden/releases
+  scope: Trust / support
+  method: Public release notes
+  note: General version or release information. Check for security-relevant updates; distinct from a dedicated
+    advisory feed.
+  channel_id: vaultwarden-0bf620a43f
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

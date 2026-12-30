@@ -1,0 +1,15 @@
+name: Password Gorilla
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Password Gorilla
+  source: https://github.com/zdia/gorilla
+  checked: '2026-12-29'
+  note: Open source/legacy lifecycle not verified.
+product_hint: Password Gorilla
+discovery:
+- source_id: pw-105b659db3
+  listed_name: Password Gorilla
+  discovered_on: '2026-12-29'

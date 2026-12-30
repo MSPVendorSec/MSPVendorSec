@@ -1,0 +1,15 @@
+name: Westcoast Cloud
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: United Kingdom
+  source: https://westcoastcloud.co.uk/
+  checked: '2026-12-29'
+  note: Official site explicitly identifies indirect CSP for Azure, Dynamics and Office 365.
+aliases:
+- Westcoast
+discovery:
+- source_id: csp-b528cd4bfbb3
+  listed_name: Westcoast Cloud
+  discovered_on: '2026-12-29'

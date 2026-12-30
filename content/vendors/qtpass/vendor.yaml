@@ -1,0 +1,15 @@
+name: QtPass
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: QtPass
+  source: https://qtpass.org/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: QtPass
+discovery:
+- source_id: pw-bc716c2d66
+  listed_name: QtPass
+  discovered_on: '2026-12-29'

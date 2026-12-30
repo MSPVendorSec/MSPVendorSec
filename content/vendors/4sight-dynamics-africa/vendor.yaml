@@ -1,0 +1,16 @@
+name: 4Sight Dynamics Africa
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Africa, Middle East and Central Europe
+  source: https://www.4sight.cloud/clusters/channel-partner/indirect-cloud-solution-provider/
+  checked: '2026-12-29'
+  note: Official group page describes Microsoft-appointed indirect CSP distribution.
+aliases:
+- 4Sight Holdings
+- 4Sight Dynamics
+discovery:
+- source_id: csp-3473674b54b4
+  listed_name: 4Sight Dynamics Africa
+  discovered_on: '2026-12-29'

@@ -1,0 +1,15 @@
+name: KeeWeb
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: KeeWeb
+  source: https://keeweb.info/
+  checked: '2026-12-29'
+  note: KeePass-compatible project; verify current maintenance.
+product_hint: KeeWeb
+discovery:
+- source_id: pw-21c77c244b
+  listed_name: KeeWeb
+  discovered_on: '2026-12-29'

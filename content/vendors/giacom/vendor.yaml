@@ -1,0 +1,16 @@
+name: Giacom
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: United Kingdom
+  source: https://giacom.com/discover-cloud-success/
+  checked: '2026-12-29'
+  note: Official channel-only Microsoft licensing/distribution proposition.
+aliases:
+- Giacom Cloud
+- Giacom Cloud Market
+discovery:
+- source_id: csp-98404adf75a0
+  listed_name: Giacom
+  discovered_on: '2026-12-29'

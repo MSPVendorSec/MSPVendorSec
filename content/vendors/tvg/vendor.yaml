@@ -1,0 +1,16 @@
+name: TVG
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Baltic States
+  source: https://www.pax8.com/en-us/news-post/pax8-acquires-cloud-services-distributor-tvg-to-expand-into-the-baltic-region/
+  checked: '2026-12-29'
+  note: Pax8 2022 acquisition announcement identifies TVG as an authorized CSP indirect provider. Current separate
+    entity authorization unverified.
+aliases:
+- TVG cloud distributor
+discovery:
+- source_id: csp-a0f51c1189e0
+  listed_name: TVG
+  discovered_on: '2026-12-29'

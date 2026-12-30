@@ -1,0 +1,16 @@
+name: Leader Systems
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Australia
+  source: https://leadersystems.com.au/vendors/microsoft-distributor
+  checked: '2026-12-29'
+  note: Official page identifies Leader Cloud as an indirect-model CSP distributor.
+aliases:
+- Leader Cloud
+- Leader Computers
+discovery:
+- source_id: csp-851b82b36e6c
+  listed_name: Leader Systems
+  discovered_on: '2026-12-29'

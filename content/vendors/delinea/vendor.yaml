@@ -2,7 +2,35 @@ name: Delinea
 category: Documentation / PAM
 provisional: true
 discovery:
-  - source_id: mspvendors-az
-    listed_name: Delinea
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/delinea/
+- source_id: mspvendors-az
+  listed_name: Delinea
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/delinea/
+- source_id: pw-cc14f18eed
+  listed_name: Secret Server
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: pam
+  status: documented
+  products: Secret Server
+  source: https://delinea.com/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Secret Server
+aliases:
+- Delinea Secret Server
+- Thycotic Secret Server
+- Thycotic
+channels:
+- label: Security advisories
+  url: https://delinea.com/security-advisories
+  scope: Security bulletin / incident
+  method: Public page
+  note: Vendor advisory index with Secret Server and other products; subscription delivery untested.
+  channel_id: delinea-fd0ee60762
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

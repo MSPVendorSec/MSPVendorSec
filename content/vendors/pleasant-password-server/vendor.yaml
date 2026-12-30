@@ -1,0 +1,17 @@
+name: Pleasant Password Server
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Pleasant Password Server
+  source: https://www.pleasantpasswords.com/passwordserver
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Pleasant Password Server
+aliases:
+- Pleasant Solutions Password Server
+discovery:
+- source_id: pw-f7584c905c
+  listed_name: Pleasant Password Server
+  discovered_on: '2026-12-29'

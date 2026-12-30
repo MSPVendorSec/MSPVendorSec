@@ -1,0 +1,17 @@
+name: One Identity
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: pam
+  status: documented
+  products: One Identity Safeguard
+  source: https://www.oneidentity.com/one-identity-safeguard/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: One Identity Safeguard
+aliases:
+- One Identity Safeguard
+discovery:
+- source_id: pw-bad9936400
+  listed_name: One Identity Safeguard
+  discovered_on: '2026-12-29'

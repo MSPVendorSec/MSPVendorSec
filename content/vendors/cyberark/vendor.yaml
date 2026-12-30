@@ -1,0 +1,43 @@
+name: CyberArk
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: pam
+  status: documented
+  products: Enterprise Password Vault
+  source: https://www.cyberark.com/trust/corporate-security/
+  checked: '2026-12-29'
+  note: Privileged credential vault; not a consumer password manager.
+product_hint: Enterprise Password Vault
+aliases:
+- CyberArk Enterprise Password Vault
+- CyberArk Password Vault
+discovery:
+- source_id: pw-888ca02757
+  listed_name: Enterprise Password Vault
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://www.cyberark.com/trust/corporate-security/
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: cyberark-c5ce33a927
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Published vulnerability update
+  url: https://www.cyberark.com/product-insights/addressing-recent-vulnerabilities-and-our-commitment-to-security/
+  scope: Security bulletin / incident
+  method: Public page
+  note: Public official security advisories or vulnerability updates. Recurring notification delivery unverified.
+  channel_id: cyberark-b9e3a609c8
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

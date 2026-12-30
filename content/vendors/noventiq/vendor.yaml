@@ -1,0 +1,17 @@
+name: Noventiq
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: International (historic Softline group)
+  source: https://noventiq.com/uploads/files/046f85/f18418/504744/PROFILE_2019_ENG.pdf
+  checked: '2026-12-29'
+  note: Historical company profile describes indirect-provider CSP and SPLA; current authorization and regional
+    legal entity not verified.
+aliases:
+- Softline
+- Noventiq International
+discovery:
+- source_id: csp-343d85ad4508
+  listed_name: Noventiq
+  discovered_on: '2026-12-29'

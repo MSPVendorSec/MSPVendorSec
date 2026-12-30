@@ -1,0 +1,17 @@
+name: Velosio
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: United States
+  source: https://rcpmag.com/pages/microsoft-csp
+  checked: '2026-12-29'
+  note: Historical US indirect-provider index lists Velosio, successor to SBS Group. Current status requires
+    verification.
+aliases:
+- SBS Group
+- Signature Business Systems
+discovery:
+- source_id: csp-9ff402bbae05
+  listed_name: Velosio
+  discovered_on: '2026-12-29'

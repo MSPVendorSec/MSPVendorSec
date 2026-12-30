@@ -1,0 +1,31 @@
+name: RoboForm
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: RoboForm
+  source: https://www.roboform.com/security
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: RoboForm
+aliases:
+- RoboForm Password Manager
+- Siber Systems
+discovery:
+- source_id: pw-d49ba31a24
+  listed_name: RoboForm
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://www.roboform.com/security
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: roboform-2c820a9c6c
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

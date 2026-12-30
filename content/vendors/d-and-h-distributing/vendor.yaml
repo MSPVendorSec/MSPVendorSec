@@ -1,0 +1,16 @@
+name: D&H Distributing
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: United States, Canada
+  source: https://www.dandh.com/v4/view?int_cid=sm-rdt&pageReq=mini-microsoft_CSP
+  checked: '2026-12-29'
+  note: Official Microsoft cloud distributor offering for MSPs and resellers.
+aliases:
+- D&H
+- D and H Distributing
+discovery:
+- source_id: csp-9724080aa93c
+  listed_name: D&H Distributing
+  discovered_on: '2026-12-29'

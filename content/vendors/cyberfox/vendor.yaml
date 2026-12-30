@@ -1,9 +1,10 @@
 name: CyberFOX
 category: Secure access
 aliases:
-  - Password Boss
-  - AutoElevate
-  - Timus Networks
+- Password Boss
+- AutoElevate
+- Timus Networks
+- CyberFOX Password Boss
 reach:
   value: 4000
   unit: customers
@@ -13,46 +14,68 @@ reach:
   focus: msp-service
   checked: 2026-12-29
 discovery:
-  - source_id: kaseya
-    listed_name: CyberFOX
-    discovered_on: 2026-12-29
-    listed_website: https://www.cyberfox.com/
-  - source_id: kaseya-apac
-    listed_name: CyberFOX
-    discovered_on: 2026-12-29
-    listed_website: https://www.cyberfox.com/
-  - source_id: itnation
-    listed_name: CyberFOX
-    discovered_on: 2026-12-29
-  - source_id: pax8-discount
-    listed_name: CyberFOX
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: CyberFOX
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-cyberfox.png
+- source_id: kaseya
+  listed_name: CyberFOX
+  discovered_on: 2026-12-29
+  listed_website: https://www.cyberfox.com/
+- source_id: kaseya-apac
+  listed_name: CyberFOX
+  discovered_on: 2026-12-29
+  listed_website: https://www.cyberfox.com/
+- source_id: itnation
+  listed_name: CyberFOX
+  discovered_on: 2026-12-29
+- source_id: pax8-discount
+  listed_name: CyberFOX
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: CyberFOX
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/02/beyond-logo-cyberfox.png
+- source_id: pw-9f19738964
+  listed_name: Password Boss
+  discovered_on: '2026-12-29'
 channels:
-  - channel_id: cyberfox-status
-    label: CyberFOX · Service status
-    url: https://support.cyberfox.com/current-status
-    scope: Service status
-    method: Public page
-    note: Check this page for service disruptions and recovery updates.
-    recipient: null
-    machine_feed_url: null
-    review_date: 2026-12-29
-    notification_delivery_tested: false
-    evidence_type: public_primary_source
-    method_verification: documented
-  - channel_id: cyberfox-security-information
-    label: CyberFOX · Security information
-    url: https://www.cyberfox.com/company/trust-center/
-    scope: Trust / support
-    method: Public page
-    note: Review the provider’s security practices and the scope of the service.
-    recipient: null
-    machine_feed_url: null
-    review_date: 2026-12-29
-    notification_delivery_tested: false
-    evidence_type: public_primary_source
-    method_verification: documented
+- channel_id: cyberfox-status
+  label: CyberFOX · Service status
+  url: https://support.cyberfox.com/current-status
+  scope: Service status
+  method: Public page
+  note: Check this page for service disruptions and recovery updates.
+  recipient: null
+  machine_feed_url: null
+  review_date: 2026-12-29
+  notification_delivery_tested: false
+  evidence_type: public_primary_source
+  method_verification: documented
+- channel_id: cyberfox-security-information
+  label: CyberFOX · Security information
+  url: https://www.cyberfox.com/company/trust-center/
+  scope: Trust / support
+  method: Public page
+  note: Review the provider’s security practices and the scope of the service.
+  recipient: null
+  machine_feed_url: null
+  review_date: 2026-12-29
+  notification_delivery_tested: false
+  evidence_type: public_primary_source
+  method_verification: documented
+- label: Password Boss support update example
+  url: https://support.cyberfox.com/en_US/-announcements/important-password-boss-notification
+  scope: Trust / support
+  method: Public announcement
+  note: Example of product update communications; not a dedicated security bulletin.
+  channel_id: cyberfox-b587f10f44
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: Password Boss
+  source: https://www.cyberfox.com/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.

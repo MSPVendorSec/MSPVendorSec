@@ -1,0 +1,17 @@
+name: InTWO
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Australia, Netherlands, other markets
+  source: https://www.intwo.cloud/news-blog/intwo-formerly-saasplaza-has-earned-the-microsoft-windows-virtual-desktop-advanced-specialization/
+  checked: '2026-12-29'
+  note: Former SaaSplaza brand appeared on historic Australian indirect-provider lists; rebrand officially
+    documented, current distributor authorization not verified.
+aliases:
+- SaaSplaza
+- SaaSplaza Pty Ltd
+discovery:
+- source_id: csp-0cb765bf3967
+  listed_name: InTWO
+  discovered_on: '2026-12-29'

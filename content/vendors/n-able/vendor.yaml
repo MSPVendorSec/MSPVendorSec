@@ -1,14 +1,15 @@
 name: N-able
 category: RMM / PSA
 aliases:
-  - N-central
-  - N-sight
-  - Cove
-  - Passportal
-  - Mail Assure
-  - SolarWinds MSP
-  - SpamExperts
-  - Adlumin
+- N-central
+- N-sight
+- Cove
+- Passportal
+- Mail Assure
+- SolarWinds MSP
+- SpamExperts
+- Adlumin
+- N-able Passportal
 reach:
   value: 25000
   qualifier: plus
@@ -18,39 +19,50 @@ reach:
   source: https://www.n-able.com/solutions/msp-software
   checked: 2026-12-29
 channels:
-  - label: Security statement
-    url: https://www.n-able.com/security-and-privacy/security-statement
-    scope: Trust / support
-    method: Partner portal
-    note: Security statement references security advisories on N-ableMe; portal access and subscriptions not tested.
-    channel_id: n-able-ebedded84a
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
-  - label: Service status
-    url: https://status.n-able.com/
-    scope: Service status
-    method: Status page
-    note: Availability channel.
-    channel_id: n-able-a909a8400c
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
+- label: Security statement
+  url: https://www.n-able.com/security-and-privacy/security-statement
+  scope: Trust / support
+  method: Partner portal
+  note: Security statement references security advisories on N-ableMe; portal access and subscriptions not
+    tested.
+  channel_id: n-able-ebedded84a
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Service status
+  url: https://status.n-able.com/
+  scope: Service status
+  method: Status page
+  note: Availability channel.
+  channel_id: n-able-a909a8400c
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
 discovery:
-  - source_id: channelcon
-    listed_name: N-Able
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: N-able
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-n-able.png
-  - source_id: mspvendors-az
-    listed_name: N-able
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/nable/
+- source_id: channelcon
+  listed_name: N-Able
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: N-able
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-n-able.png
+- source_id: mspvendors-az
+  listed_name: N-able
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/nable/
+- source_id: pw-f6b9a76d18
+  listed_name: N-able Passportal
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: N-able Passportal
+  source: https://www.n-able.com/products/passportal
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.

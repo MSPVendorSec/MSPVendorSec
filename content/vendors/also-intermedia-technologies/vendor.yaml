@@ -1,0 +1,16 @@
+name: ALSO Intermedia Technologies
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: United States
+  source: https://www.intermedia.com/press-release/also-and-intermedia-form-joint-venture
+  checked: '2026-12-29'
+  note: New November 2026 Microsoft cloud marketplace JV disclosed. Separate legal entity; its indirect-provider
+    designation is not independently confirmed.
+aliases:
+- ALSO Intermedia Technologies LLC
+discovery:
+- source_id: csp-5afb1954d88f
+  listed_name: ALSO Intermedia Technologies
+  discovered_on: '2026-12-29'

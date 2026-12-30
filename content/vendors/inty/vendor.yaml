@@ -1,0 +1,17 @@
+name: intY
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: United Kingdom, United States
+  source: https://marketplace.microsoft.com/en-us/partners/8b38bc8c-f70f-4217-aa93-f3828a44d3dc/overview
+  checked: '2026-12-29'
+  note: Microsoft Marketplace profile describes intY distribution under Giacom (Cloud) Ltd; historic indirect-provider
+    brand; verify current legal entity and channel.
+aliases:
+- intY Cascade
+- intY Ltd
+discovery:
+- source_id: csp-127e6bd34c43
+  listed_name: intY
+  discovered_on: '2026-12-29'

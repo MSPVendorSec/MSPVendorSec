@@ -1,0 +1,15 @@
+name: First Distribution
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Southern Africa
+  source: https://firstdistribution.com/our-brands/microsoft-csp/
+  checked: '2026-12-29'
+  note: Official Microsoft CSP distribution programme.
+aliases:
+- First Distribution Cloud
+discovery:
+- source_id: csp-3726ea90a5bf
+  listed_name: First Distribution
+  discovered_on: '2026-12-29'

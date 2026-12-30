@@ -1,0 +1,16 @@
+name: AppRiver
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: United States
+  source: https://rcpmag.com/pages/microsoft-csp
+  checked: '2026-12-29'
+  note: Historic US indirect-provider listing (2015 onward); OpenText brand, current channel status requires
+    verification.
+aliases:
+- AppRiver LLC
+discovery:
+- source_id: csp-9ff402bbae05
+  listed_name: AppRiver
+  discovered_on: '2026-12-29'

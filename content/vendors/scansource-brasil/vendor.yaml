@@ -1,0 +1,16 @@
+name: ScanSource Brasil
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Brazil
+  source: https://partner.microsoft.com/pt-br/licensing/distribuidores-autorizados/
+  checked: '2026-12-29'
+  note: Microsoft regional authorized distributor listing explicitly includes CSP Azure and Microsoft cloud
+    workload licensing.
+aliases:
+- ScanSource Brazil
+discovery:
+- source_id: csp-d176f29512bd
+  listed_name: ScanSource Brasil
+  discovered_on: '2026-12-29'

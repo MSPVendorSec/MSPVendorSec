@@ -1,0 +1,16 @@
+name: Licencias OnLine
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Mexico, Latin America
+  source: https://news.microsoft.com/source/latam/company-news-es/microsoft-mexico-suma-nuevos-mayoristas-a-su-ecosistema-de-socios-de-negocio/
+  checked: '2026-12-29'
+  note: Microsoft announced the distributor as part of Mexican CSP distribution in 2020; verify current regional
+    authorization.
+aliases:
+- LOL
+discovery:
+- source_id: csp-815fce41abba
+  listed_name: Licencias OnLine
+  discovered_on: '2026-12-29'

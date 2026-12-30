@@ -11,8 +11,8 @@
   event: Kaseya Connect APAC sponsor roster
   url: https://www.kaseyaconnect.com/apac/sponsors/
   retrieved: 2026-12-29
-  note: Official organizer sponsor names; duplicate sponsor tiers may recur. APAC event year not
-    explicit on the retrieved sponsor page.
+  note: Official organizer sponsor names; duplicate sponsor tiers may recur. APAC event year not explicit on
+    the retrieved sponsor page.
   listed_rows: 35
   included_vendor_count: 29
   omitted_non_target_count: 4
@@ -57,8 +57,8 @@
   event: Pax8 Beyond 2026 sponsor logos
   url: https://www.pax8beyond.com/pax8beyond-sponsors/
   retrieved: 2026-12-29
-  note: Organizer page explicitly thanks 2026 sponsors; labels from alt text and reviewed readable
-    logo filenames, not 2027 sponsors.
+  note: Organizer page explicitly thanks 2026 sponsors; labels from alt text and reviewed readable logo filenames,
+    not 2027 sponsors.
   listed_rows: 115
   included_vendor_count: 111
   omitted_non_target_count: 4
@@ -67,10 +67,1400 @@
   event: MSPVendors.com A–Z vendor profiles
   url: https://mspvendors.com/vendor/
   retrieved: 2026-12-29
-  note: Public third-party vendor-name discovery; all 230 visible profile headings. No copied
-    descriptions, ratings, prices, logos, or product listings; source is not an authoritative vendor
-    notice channel.
+  note: Public third-party vendor-name discovery; all 230 visible profile headings. No copied descriptions,
+    ratings, prices, logos, or product listings; source is not an authoritative vendor notice channel.
   listed_rows: 230
   included_vendor_count: 221
   omitted_non_target_count: 8
   source_kind: third_party_directory
+- source_id: csp-634442b50045
+  event: 'Public CSP provider evidence: Synnex Australia'
+  url: https://www.synnex.com.au/en/Public/Menu/News/News--Events/synnex-group-named-2026-microsoft-asia-channel-partner-of-the-year/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-28b234c052fc
+  event: 'Public CSP provider evidence: Dicker Data'
+  url: https://www.dickerdata.com.au/microsoft/partner-zone/onboarding
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-851b82b36e6c
+  event: 'Public CSP provider evidence: Leader Systems'
+  url: https://leadersystems.com.au/vendors/microsoft-distributor
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-9f7ba0f82f1c
+  event: 'Public CSP provider evidence: TD SYNNEX'
+  url: https://www.tdsynnex.com/na/us/microsoftcloud/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-0e8df11ee1c3
+  event: 'Public CSP provider evidence: Ingram Micro'
+  url: https://na.ingrammicro.com/en-us/vendors/microsoft/microsoft-cloud/microsoft-csp
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-477f0d0ffc21
+  event: 'Public CSP provider evidence: Pax8'
+  url: https://www.pax8.com/explore/americas-en-us/microsoft-csp-reseller/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-40575f2b3305
+  event: 'Public CSP provider evidence: Arrow ECS'
+  url: https://www.arrow.com/globalecs/na/vendors/microsoft/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-2fc9eff6a23a
+  event: 'Public CSP provider evidence: Crayon'
+  url: https://www.softwareone.com/en-us/channel-partner/articles/2025/05/05/what-csp-requirements-mean-for-your-business
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-9de9e6dfcf86
+  event: 'Public CSP provider evidence: rhipe'
+  url: https://clicklive.rhipe.com/AU-Net-new-Incentive-FY24.html
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-e2c61ead78f2
+  event: 'Public CSP provider evidence: SoftwareOne'
+  url: https://www.softwareone.com/en-ie/channel-partner/articles/2026/05/21/microsoft-partner-offboarding-explained
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-835831f85b55
+  event: 'Public CSP provider evidence: Lenovo'
+  url: https://www.lenovo.com/au/en/servers-storage/software/cloud-marketplace/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-35556414c0d8
+  event: 'Public CSP provider evidence: Insight Enterprises'
+  url: https://uk.insight.com/en_GB/content-and-resources/cloud-care-hub/articles/cloud-care-update-august-2025.html
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-751dc3e93411
+  event: 'Public CSP provider evidence: Sherweb'
+  url: https://www.sherweb.com/blog/sherweb-perspectives/partner-program-perspectives/tips-for-navigating-microsoft-ecosystem/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-5afb1954d88f
+  event: 'Public CSP provider evidence: Intermedia, ALSO Intermedia Technologies'
+  url: https://www.intermedia.com/press-release/also-and-intermedia-form-joint-venture
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 2
+  included_vendor_count: 2
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-e64a3f247e3d
+  event: 'Public CSP provider evidence: ALSO'
+  url: https://www.also.com/ec/cms5/en_1010/1010_central/ms-portal/find-a-partner/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-98404adf75a0
+  event: 'Public CSP provider evidence: Giacom'
+  url: https://giacom.com/discover-cloud-success/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-b528cd4bfbb3
+  event: 'Public CSP provider evidence: Westcoast Cloud'
+  url: https://westcoastcloud.co.uk/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-c22ea6a55921
+  event: 'Public CSP provider evidence: Infinigate Cloud'
+  url: https://infinigate.cloud/microsoft
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-2bae5aa25467
+  event: 'Public CSP provider evidence: Carahsoft'
+  url: https://www.carahsoft.com/microsoft/partners/carahsoft-partner-support
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-9724080aa93c
+  event: 'Public CSP provider evidence: D&H Distributing'
+  url: https://www.dandh.com/v4/view?int_cid=sm-rdt&pageReq=mini-microsoft_CSP
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-dc309c94aad9
+  event: 'Public CSP provider evidence: Rackspace Technology'
+  url: https://www.rackspace.com/partnetwork/azure
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-9ff402bbae05
+  event: 'Historical third-party CSP provider discovery list: AppRiver, Velosio'
+  url: https://rcpmag.com/pages/microsoft-csp
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 2
+  included_vendor_count: 2
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-127e6bd34c43
+  event: 'Public CSP provider evidence: intY'
+  url: https://marketplace.microsoft.com/en-us/partners/8b38bc8c-f70f-4217-aa93-f3828a44d3dc/overview
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-0cb765bf3967
+  event: 'Public CSP provider evidence: InTWO'
+  url: https://www.intwo.cloud/news-blog/intwo-formerly-saasplaza-has-earned-the-microsoft-windows-virtual-desktop-advanced-specialization/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-6648cf12e6c0
+  event: 'Historical third-party CSP provider discovery list: Telstra'
+  url: https://forums.whirlpool.net.au/archive/96yz6lzp
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-06f891934d47
+  event: 'Public CSP provider evidence: Redington'
+  url: https://redingtongroup.com/wp-content/themes/redington/assets/pdf/Corporate_Presentation_Q1FY27.pdf
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-612f7228af62
+  event: 'Public CSP provider evidence: Westcon-Comstor'
+  url: https://www.westconcomstor.com/ssa/en/vendors/microsoft.html
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-3726ea90a5bf
+  event: 'Public CSP provider evidence: First Distribution'
+  url: https://firstdistribution.com/our-brands/microsoft-csp/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-3473674b54b4
+  event: 'Public CSP provider evidence: 4Sight Dynamics Africa'
+  url: https://www.4sight.cloud/clusters/channel-partner/indirect-cloud-solution-provider/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-d44481169040
+  event: 'Public CSP provider evidence: Daiwabo Information System'
+  url: https://www.daiwabo-holdings.com/en/news/news-90046432109226017716767.html
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-8d45b1f54a97
+  event: 'Public CSP provider evidence: Wordtext Systems'
+  url: https://www.wordtext.com.ph/microsoft-cloud-solutions-provider/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-6ab32fd7fc68
+  event: 'Public CSP provider evidence: Synnex New Zealand'
+  url: https://www.synnex.com.au/en/Public/Menu/media-centre/media-releases/synnex-group-strengthens-microsoft-practice-with-four-microsoft-specializations-to-accelerate-partner-growth/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-815fce41abba
+  event: 'Microsoft regional CSP distribution listing or announcement: Intcomex, Licencias OnLine, CompuSoluciones,
+    Nexsys, TEAM (Microsoft distributor, Mexico)'
+  url: https://news.microsoft.com/source/latam/company-news-es/microsoft-mexico-suma-nuevos-mayoristas-a-su-ecosistema-de-socios-de-negocio/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 5
+  included_vendor_count: 5
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-d176f29512bd
+  event: 'Microsoft regional CSP distribution listing or announcement: SND / 2BC, ScanSource Brasil'
+  url: https://partner.microsoft.com/pt-br/licensing/distribuidores-autorizados/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 2
+  included_vendor_count: 2
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-a812dde6de8a
+  event: 'Microsoft regional CSP distribution listing or announcement: Compuage Infocom'
+  url: https://news.microsoft.com/source/asia/2022/02/17/microsoft-india-announces-winners-for-the-second-season-of-cloud-champions-11-program/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-343d85ad4508
+  event: 'Public CSP provider evidence: Noventiq'
+  url: https://noventiq.com/uploads/files/046f85/f18418/504744/PROFILE_2019_ENG.pdf
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-3167767e1190
+  event: 'Public CSP provider evidence: Resello'
+  url: https://www.pax8.com/en-eu/news-post/pax8-acquires-resello-to-expand-international-reach/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: csp-a0f51c1189e0
+  event: 'Public CSP provider evidence: TVG'
+  url: https://www.pax8.com/en-us/news-post/pax8-acquires-cloud-services-distributor-tvg-to-expand-into-the-baltic-region/
+  retrieved: '2026-12-29'
+  note: CSP distributor identity evidence only; not a security notification route or live authorization check.
+    Regional and historical coverage is explicitly limited.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: csp_provider_evidence
+- source_id: pw-17c94641c1
+  event: 'Official password management identity: Dashlane'
+  url: https://trust.dashlane.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-333462bc0f
+  event: 'Official password management identity: NordPass'
+  url: https://nordpass.com/security/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-d49ba31a24
+  event: 'Official password management identity: RoboForm'
+  url: https://www.roboform.com/security
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-1dab174e46
+  event: 'Official password management identity: Enpass'
+  url: https://www.enpass.io/security/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-2d122f6ddd
+  event: 'Official password management identity: Proton Pass'
+  url: https://proton.me/pass/security
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-0cffcb9f11
+  event: 'Official password management identity: Passbolt'
+  url: https://www.passbolt.com/security
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-44405129dd
+  event: 'Official password management identity: Psono'
+  url: https://doc.psono.com/admin/overview/about.html
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-256e5673f2
+  event: 'Official password management identity: TeamPassword'
+  url: https://teampassword.com/security
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-32f752266f
+  event: 'Official password management identity: Team Password Manager'
+  url: https://teampasswordmanager.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-5a8abbc324
+  event: 'Official password management identity: KeePass'
+  url: https://keepass.info/help/base/security.html
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-60b818fd96
+  event: 'Official password management identity: KeePassXC'
+  url: https://keepassxc.org/docs/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-8a6322d622
+  event: 'Official password management identity: KeePassX'
+  url: https://www.keepassx.org/news/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-40940eee83
+  event: 'Official password management identity: KeePassDX'
+  url: https://github.com/Kunzisoft/KeePassDX
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-860e406062
+  event: 'Official password management identity: KeePass2Android'
+  url: https://github.com/PhilippC/keepass2android
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-1586560869
+  event: 'Official password management identity: Strongbox'
+  url: https://strongboxsafe.com/personal/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-38a4b95e23
+  event: 'Official password management identity: KeePassium'
+  url: https://keepassium.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-85616b09c1
+  event: 'Official password management identity: Password Safe'
+  url: https://pwsafe.org/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-bc6db5d20c
+  event: 'Official password management identity: Buttercup'
+  url: https://github.com/buttercup/buttercup-desktop/discussions/1395
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-2597fb590f
+  event: 'Official password management identity: Vaultwarden'
+  url: https://github.com/dani-garcia/vaultwarden
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-713550695f
+  event: 'Official password management identity: LessPass'
+  url: https://github.com/lesspass/lesspass
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b973b793b9
+  event: 'Official password management identity: Click Studios'
+  url: https://www.clickstudios.com.au/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-01c982d51a
+  event: 'Official password management identity: Devolutions'
+  url: https://devolutions.net/security/advisories/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-21b9d1ce03
+  event: 'Official password management identity: Passwork'
+  url: https://passwork.pro/security/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-fcf37438b5
+  event: 'Official password management identity: Zoho Vault'
+  url: https://www.zoho.com/vault/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f7584c905c
+  event: 'Official password management identity: Pleasant Password Server'
+  url: https://www.pleasantpasswords.com/passwordserver
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b006e18ba6
+  event: 'Official password management identity: Password Depot'
+  url: https://www.password-depot.de/en/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-eca6c01604
+  event: 'Official password management identity: TeamPass'
+  url: https://github.com/nilsteampassnet/TeamPass
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b100cfe37f
+  event: 'Official password management identity: Padloc'
+  url: https://github.com/padloc/padloc
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-fa25d7aaa7
+  event: 'Official password management identity: Sticky Password'
+  url: https://www.stickypassword.com/security?lng=en
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b74b00b128
+  event: 'Official password management identity: SafeInCloud'
+  url: https://www.safe-in-cloud.com/en/about-safe/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-59d35a47cd
+  event: 'Official password management identity: LogMeOnce'
+  url: https://logmeonce.com/password-manager/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-60cb18d89e
+  event: 'Official password management identity: mSecure'
+  url: https://www.msecure.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-87e72890fa
+  event: 'Official password management identity: SplashID'
+  url: https://splashdata.com/splashid/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-ddcf25fec9
+  event: 'Official password management identity: aWallet'
+  url: https://www.awallet.org/download
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b22f1aec57
+  event: 'Official password management identity: PassCamp'
+  url: https://www.passcamp.com/blog/saying-goodbye-to-passcamp/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-eff7eb7098
+  event: 'Official password management identity: Ascendo DataVault'
+  url: https://ascendo.co/windows-password-manager.php
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-0e243079a4
+  event: 'Official password management identity: eWallet'
+  url: https://www.iliumsoft.com/ewallet/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-7c6341fa51
+  event: 'Official password management identity: PasswordWallet'
+  url: https://www.selznick.com/products/passwordwallet/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-21c77c244b
+  event: 'Official password management identity: KeeWeb'
+  url: https://keeweb.info/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-103390e6f5
+  event: 'Official password management identity: Codebook'
+  url: https://www.zetetic.net/codebook/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-9f669d93a3
+  event: 'Official password management identity: Apple'
+  url: https://support.apple.com/en-us/120758
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-5764b83414
+  event: 'Official password management identity: Mozilla'
+  url: https://support.mozilla.org/en-US/kb/password-manager-remember-delete-edit-logins
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f1db2f7b9a
+  event: 'Official password management identity: Kaspersky'
+  url: https://www.kaspersky.com/password-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-8bd2ef2c9c
+  event: 'Official password management identity: Norton'
+  url: https://us.norton.com/feature/password-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-947322cbfe
+  event: 'Official password management identity: Avira'
+  url: https://www.avira.com/en/password-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-bef4733c5b
+  event: 'Official password management identity: McAfee'
+  url: https://www.mcafee.com/support/s/article/000001709?language=en_US
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-888ca02757
+  event: 'Official password management identity: CyberArk'
+  url: https://www.cyberark.com/trust/corporate-security/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-55a307468f
+  event: 'Official password management identity: Securden'
+  url: https://www.securden.com/password-manager/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-48c6f23b2b
+  event: 'Official password management identity: WALLIX'
+  url: https://www.wallix.com/support-services/alerts/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-bad9936400
+  event: 'Official password management identity: One Identity'
+  url: https://www.oneidentity.com/one-identity-safeguard/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-2330e0b70d
+  event: 'Official password management identity: Segura'
+  url: https://segura.security/about/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-89acdc11a7
+  event: 'Official password management identity: HashiCorp'
+  url: https://developer.hashicorp.com/vault/docs/get-vault
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-5b58726a9f
+  event: 'Official password management identity: Akeyless'
+  url: https://docs.akeyless.io/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-fe9dd087f7
+  event: 'Official password management identity: Doppler'
+  url: https://www.doppler.com/platform/secrets-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-8a0ec15ef7
+  event: 'Official password management identity: Infisical'
+  url: https://github.com/Infisical/infisical
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-6853821be4
+  event: 'Official password management identity: PassPack'
+  url: https://passpack.com/security/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-1c9b386ae4
+  event: 'Official password management identity: Samsung'
+  url: https://www.samsung.com/au/support/apps-services/what-does-samsung-pass-offer/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-745f243dc8
+  event: 'Official password management identity: Password Store'
+  url: https://www.passwordstore.org/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-3f442a5f3b
+  event: 'Official password management identity: gopass'
+  url: https://github.com/gopasspw/gopass
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-bc716c2d66
+  event: 'Official password management identity: QtPass'
+  url: https://qtpass.org/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-5248bab553
+  event: 'Official password management identity: AuthPass'
+  url: https://authpass.app/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-8050995e12
+  event: 'Official password management identity: Nextcloud Passwords'
+  url: https://apps.nextcloud.com/apps/passwords/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-c1f632f539
+  event: 'Official password management identity: Passman'
+  url: https://github.com/nextcloud/passman
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-7aaa19382d
+  event: 'Official password management identity: Vivaldi'
+  url: https://help.vivaldi.com/desktop/privacy/password-management/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-53b330fec0
+  event: 'Official password management identity: Brave'
+  url: https://brave.com/glossary/password-manager/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-3984c42558
+  event: 'Official password management identity: Avast'
+  url: https://support.avast.com/en-en/article/use-avast-password-manager/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-229f9b0ba3
+  event: 'Official password management identity: Hypervault'
+  url: https://hypervault.com/features/password-manager/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f7f7708ea1
+  event: 'Official password management identity: Clipperz'
+  url: https://clipperz.is/secure/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-cd9177cef1
+  event: 'Official password management identity: PassKeep'
+  url: https://passkeep.nl/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-119ba62963
+  event: 'Official password management identity: Dropbox'
+  url: https://help.dropbox.com/installs/dropbox-passwords-discontinuation
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-4235d83eb3
+  event: 'Official password management identity: Intuitive Password'
+  url: https://www.intuitivepassword.com/en/Home/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-ba8d25b0ec
+  event: 'Official password management identity: Cyclonis'
+  url: https://www.cyclonis.com/products/password-manager/encryption/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-aad8e6a0fc
+  event: 'Official password management identity: IronVest'
+  url: https://ironvest.com/app/blur-sign-up
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-dea3e4fe76
+  event: 'Official password management identity: Spectre'
+  url: https://spectre.app/blog/2021-10-31-spectre-ios-launch/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-105b659db3
+  event: 'Official password management identity: Password Gorilla'
+  url: https://github.com/zdia/gorilla
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-bce6bf612b
+  event: 'Official password management identity: Password Dragon'
+  url: https://www.passworddragon.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-30c835823b
+  event: 'Official password management identity: F-Secure'
+  url: https://www.f-secure.com/gb-en/total
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-50b4a67b7b
+  event: 'Official password management identity: 1Password'
+  url: https://1password.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-9a577f363b
+  event: 'Official password management identity: Bitwarden'
+  url: https://bitwarden.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-c753b70515
+  event: 'Official password management identity: Keeper Security'
+  url: https://www.keepersecurity.com/privileged-access-management/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-dfe2004aa9
+  event: 'Official password management identity: LastPass'
+  url: https://www.lastpass.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-9f19738964
+  event: 'Official password management identity: CyberFOX'
+  url: https://www.cyberfox.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-a780945fb6
+  event: 'Official password management identity: BeyondTrust'
+  url: https://www.beyondtrust.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-cc14f18eed
+  event: 'Official password management identity: Delinea'
+  url: https://delinea.com/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b6dce236ba
+  event: 'Official password management identity: Microsoft'
+  url: https://explore.microsoft.com/en-us/edge/features/microsoft-password-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f792d3b34a
+  event: 'Official password management identity: Google'
+  url: https://support.google.com/chrome/answer/6208650
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f6b9a76d18
+  event: 'Official password management identity: N-able'
+  url: https://www.n-able.com/products/passportal
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-10da0e5c9e
+  event: 'Official password management identity: IT Glue'
+  url: https://www.itglue.com/myglue/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-ff2ea55d03
+  event: 'Official password management identity: ManageEngine'
+  url: https://www.manageengine.com/products/passwordmanagerpro/release-details.html
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-78dd9f77a0
+  event: 'Official password management identity: Hudu'
+  url: https://www.hudu.com/product/features/passwords
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-b87aa2a8aa
+  event: 'Official password management identity: CyberQP'
+  url: https://cyberqp.com/wp-content/uploads/2023/04/CyberQP-Password-Manager.pdf
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-3a52f4004b
+  event: 'Official password management identity: Netwrix'
+  url: https://netwrix.com/en/products/password-secure/
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-975b37a6b9
+  event: 'Official password management identity: JumpCloud'
+  url: https://jumpcloud.com/blog/moving-to-the-new-password-vault-what-changes-and-how-to-migrate
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-34e3061909
+  event: 'Official password management identity: Bitdefender'
+  url: https://www.bitdefender.com/en-us/consumer/password-manager
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-6798d0b5ab
+  event: 'Official password management identity: ESET'
+  url: https://help.eset.com/password_manager/3/en-US/discontinuing.html
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-f6e65af52e
+  event: 'Official password management identity: Trend Micro'
+  url: https://helpcenter.trendlife.com/en-us/article/tmka-20502
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+- source_id: pw-0ca650c6ba
+  event: 'Official password management identity: Kaseya'
+  url: https://help.darkwebid.kaseya.com/help/Content/faq/end-of-life-for-passly.htm
+  retrieved: '2026-12-29'
+  note: Official vendor or project evidence of password-management product identity and, where stated, lifecycle.
+    Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+
+- source_id: keeper-identity-suite
+  event: Keeper Security product identity
+  url: https://www.keepersecurity.com/security.html
+  retrieved: '2026-12-30'
+  note: Official security documentation identifies distinct Connection Manager and Secrets Manager families. Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+
+- source_id: keeper-identity-msp
+  event: Keeper MSP product identity
+  url: https://docs.keeper.io/enterprise-guide/keeper-msp
+  retrieved: '2026-12-30'
+  note: Official MSP guide identifies KeeperMSP and multi-tenant administration. Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+
+- source_id: keeper-identity-msp-plans
+  event: Keeper historic MSP plan names
+  url: https://www.keepersecurity.com/assets/pdf/Keeper-Managed-Service-Provider-Tech-WhitePaper.pdf
+  retrieved: '2026-12-30'
+  note: Official historical technical whitepaper documents Enterprise Plus plan identity; present availability not verified. Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity
+
+- source_id: keeper-identity-compliance
+  event: Keeper Compliance Reporting identity
+  url: https://docs.keeper.io/enterprise-guide/getting-started-with-keeper-admin-console
+  retrieved: '2026-12-30'
+  note: Official Admin Console guide documents Compliance Reports as a distinct add-on. Not a verified notification route.
+  listed_rows: 1
+  included_vendor_count: 1
+  omitted_non_target_count: 0
+  source_kind: official_product_identity

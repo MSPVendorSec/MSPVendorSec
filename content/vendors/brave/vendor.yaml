@@ -1,0 +1,17 @@
+name: Brave
+category: Network / cloud
+provisional: false
+password_manager:
+  kind: browser_os
+  status: documented
+  products: Brave browser password manager
+  source: https://brave.com/glossary/password-manager/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Brave browser password manager
+aliases:
+- Brave Password Manager
+discovery:
+- source_id: pw-53b330fec0
+  listed_name: Brave browser password manager
+  discovered_on: '2026-12-29'

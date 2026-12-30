@@ -1,0 +1,15 @@
+name: KeePassDX
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: KeePassDX
+  source: https://github.com/Kunzisoft/KeePassDX
+  checked: '2026-12-29'
+  note: KeePass-compatible independent Android project.
+product_hint: KeePassDX
+discovery:
+- source_id: pw-40940eee83
+  listed_name: KeePassDX
+  discovered_on: '2026-12-29'

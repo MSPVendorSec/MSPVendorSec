@@ -1,32 +1,56 @@
 name: 1Password
 category: Documentation / PAM
-product_hint: Password manager
+product_hint: Password manager; 1Password
 channels:
-  - label: Security incident update
-    url: https://1password.com/blog/security-incident-root-cause-remediation-nov-2026
-    scope: Security bulletin / incident
-    method: Public blog
-    note: Official example of detailed breach disclosure; recurring security-specific subscription
-      unverified.
-    channel_id: 1password-c27d9310b9
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: partially_verified
+- label: Security incident update
+  url: https://1password.com/blog/security-incident-root-cause-remediation-nov-2026
+  scope: Security bulletin / incident
+  method: Public blog
+  note: Official example of detailed breach disclosure; recurring security-specific subscription unverified.
+  channel_id: 1password-c27d9310b9
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: partially_verified
+- label: Service status
+  url: https://status.1password.com/
+  scope: Service status
+  method: Status page
+  note: Official general service status; notification delivery and region-specific subscriptions have not been
+    tested.
+  channel_id: 1password-f4b5d2ce80
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
 discovery:
-  - source_id: channelcon
-    listed_name: 1Password
-    discovered_on: 2026-12-29
-    listed_website: https://1password.com/
-  - source_id: itnation
-    listed_name: 1Password
-    discovered_on: 2026-12-29
-  - source_id: pax8-discount
-    listed_name: 1Password
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: 1Password
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2025/04/beyond-logo-1password.png
+- source_id: channelcon
+  listed_name: 1Password
+  discovered_on: 2026-12-29
+  listed_website: https://1password.com/
+- source_id: itnation
+  listed_name: 1Password
+  discovered_on: 2026-12-29
+- source_id: pax8-discount
+  listed_name: 1Password
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: 1Password
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2025/04/beyond-logo-1password.png
+- source_id: pw-50b4a67b7b
+  listed_name: 1Password
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: password_manager
+  status: documented
+  products: 1Password
+  source: https://1password.com/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+aliases:
+- 1Password Password Manager

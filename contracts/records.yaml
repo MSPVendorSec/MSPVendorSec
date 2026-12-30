@@ -85,6 +85,11 @@ profile:
         checked: { $ref: '#/$defs/date' }
         note: { $ref: '#/$defs/text' }
         sources: { $ref: '#/$defs/links' }
+vendor_ids:
+  type: array
+  items: {type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'}
+  minItems: 1
+  uniqueItems: true
 incident:
   type: object
   additionalProperties: false
@@ -104,10 +109,10 @@ incident:
     title: { $ref: '#/$defs/text' }
     integration_only:
       description: Vendor IDs linked solely through an integration with the affected service.
-      type: array
-      items: {type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'}
-      minItems: 1
-      uniqueItems: true
+      $ref: '#/$defs/vendor_ids'
+    misuse_only:
+      description: Vendor IDs whose tools or names were misused during a different primary incident.
+      $ref: '#/$defs/vendor_ids'
     affects:
       type: object
       minProperties: 1

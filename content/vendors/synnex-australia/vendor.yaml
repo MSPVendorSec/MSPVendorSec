@@ -1,0 +1,32 @@
+name: Synnex Australia
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Australia, New Zealand
+  source: https://www.synnex.com.au/en/Public/Menu/News/News--Events/synnex-group-named-2026-microsoft-asia-channel-partner-of-the-year/
+  checked: '2026-12-29'
+  note: 2026 Synnex Group Microsoft channel award and local CSP practice. Synnex Australia is part of Synnex
+    Technology International, not TD SYNNEX. Bare Synnex can be ambiguous.
+aliases:
+- Synnex Australia Pty Ltd
+- Synnex Australia Pty. Ltd.
+- Synnex AU
+discovery:
+- source_id: csp-634442b50045
+  listed_name: Synnex Australia
+  discovered_on: '2026-12-29'
+channels:
+- label: Security incident notice – December 2026
+  url: https://synnex.com.au/en/Public/Menu/News/News--Events/synnex-cyber-security
+  scope: Security bulletin / incident
+  method: Public notice
+  note: Synnex Australia confirmed unauthorised customer-tenant access. Affected resellers notified directly;
+    general recurring security-only feed and delivery not verified.
+  channel_id: synnex-australia-2baf87f108
+  recipient: Affected resellers notified directly
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

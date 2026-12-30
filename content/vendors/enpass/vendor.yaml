@@ -1,0 +1,42 @@
+name: Enpass
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Enpass
+  source: https://www.enpass.io/security/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Enpass
+aliases:
+- Enpass Password Manager
+discovery:
+- source_id: pw-1dab174e46
+  listed_name: Enpass
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://www.enpass.io/security/
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: enpass-88f676c6bb
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: Service status
+  url: https://status.enpass.io/
+  scope: Service status
+  method: Status page
+  note: General service health, not a security-specific subscription; delivery not tested.
+  channel_id: enpass-c68beb058e
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

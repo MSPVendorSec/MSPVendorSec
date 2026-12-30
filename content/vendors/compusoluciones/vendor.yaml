@@ -1,0 +1,15 @@
+name: CompuSoluciones
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Mexico
+  source: https://news.microsoft.com/source/latam/company-news-es/microsoft-mexico-suma-nuevos-mayoristas-a-su-ecosistema-de-socios-de-negocio/
+  checked: '2026-12-29'
+  note: Microsoft named the incumbent distributor in 2020; verify current authorization.
+aliases:
+- Compu Soluciones
+discovery:
+- source_id: csp-815fce41abba
+  listed_name: CompuSoluciones
+  discovered_on: '2026-12-29'

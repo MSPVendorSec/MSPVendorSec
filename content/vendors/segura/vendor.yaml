@@ -1,0 +1,17 @@
+name: Segura
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: pam
+  status: documented
+  products: Segura / senhasegura PAM
+  source: https://segura.security/about/
+  checked: '2026-12-29'
+  note: Former senhasegura identity.
+product_hint: Segura / senhasegura PAM
+aliases:
+- senhasegura
+discovery:
+- source_id: pw-2330e0b70d
+  listed_name: Segura / senhasegura PAM
+  discovered_on: '2026-12-29'

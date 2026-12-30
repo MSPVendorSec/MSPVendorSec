@@ -1,0 +1,15 @@
+name: Padloc
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Padloc
+  source: https://github.com/padloc/padloc
+  checked: '2026-12-29'
+  note: Open-source project; active maintenance not independently established.
+product_hint: Padloc
+discovery:
+- source_id: pw-b100cfe37f
+  listed_name: Padloc
+  discovered_on: '2026-12-29'

@@ -86,12 +86,22 @@ export function valid(name, value, file) {
   if (name === 'incident') {
     assert(value.checked >= value.date, file + ' review predates event')
     unique(value.sources.map(s=>s.url),file)
-    if (value.integration_only) {
-      assert(value.integration_only.every(id=>Object.hasOwn(value.affects,id)) &&
-        value.integration_only.length < Object.keys(value.affects).length,
-        file+' integration_only must name a proper subset of affects')
+    const indirect = [...(value.integration_only ?? []), ...(value.misuse_only ?? [])]
+    if (indirect.length) {
+      unique(indirect, file+' indirect roles')
+      assert(indirect.every(id=>Object.hasOwn(value.affects,id)) &&
+        indirect.length < Object.keys(value.affects).length,
+        file+' integration_only and misuse_only together must name a proper subset of affects')
+      assert(!value.misuse_only || value.kind!=='misuse', file+' misuse_only requires a different primary kind')
     }
   }
+}
+
+// The index counts the primary event once. Only the linked vendor's role can change.
+export function vendorRole(event,id) {
+  if (event.integration_only?.includes(id)) return 'integration'
+  if (event.misuse_only?.includes(id)) return 'misuse'
+  return event.kind
 }
 
 // The MSP specialist flag requires a researched fit. Do not treat a parent company's
@@ -127,10 +137,25 @@ export function readDirectory() {
     const file = folder+'/vendor.yaml'
     const v = yaml(file)
     assert(!JSON.stringify(v).includes('FILL_ME'),file+' contains an unfinished placeholder')
-    keys(v,['name','category','aliases','provisional','product_hint','reach','channels','discovery'],file)
+    keys(v,['name','category','aliases','provisional','product_hint','reach','channels','discovery','csp_provider','password_manager'],file)
     assert(v.name?.trim() && v.category?.trim(), file + ' needs a name and category')
     checkValues(v,file)
     if (v.reach) valid('reach',v.reach,file)
+    if (v.csp_provider) {
+      const csp=v.csp_provider
+      keys(csp,['status','regions','source','checked','note'],file)
+      assert(['documented','historical_unverified'].includes(csp.status),file+' invalid CSP evidence status')
+      assert([csp.regions,csp.source,csp.checked,csp.note].every(x=>typeof x==='string'&&x.trim()),file+' incomplete CSP evidence')
+      assert(csp.source.startsWith('https://'),file+' incomplete CSP source')
+    }
+    if (v.password_manager) {
+      const pw=v.password_manager
+      keys(pw,['kind','status','products','source','checked','note'],file)
+      assert(['password_manager','msp_vault','pam','secrets_manager','browser_os','stateless'].includes(pw.kind),file+' invalid password manager kind')
+      assert(['documented','historical','lifecycle_unverified'].includes(pw.status),file+' invalid password manager status')
+      assert([pw.products,pw.source,pw.checked,pw.note].every(x=>typeof x==='string'&&x.trim()),file+' incomplete password manager evidence')
+      assert(pw.source.startsWith('https://'),file+' missing official evidence')
+    }
     const channels=v.channels ?? []
     for (const c of channels) {
       keys(c,['channel_id','label','url','scope','method','note','recipient','machine_feed_url','review_date','notification_delivery_tested','evidence_type','method_verification'],file)
@@ -150,7 +175,7 @@ export function readDirectory() {
       aliases, products:v.product_hint ?? '', channels,
       checked:channels.map(c=>c.review_date).sort().at(-1) ?? null,
       route_status:channels.length?'routes_catalogued':'needs_review', discovery_sources:listings,
-      page_url:'/vendors/'+id+'/', ...(v.reach && {reach:v.reach})
+      page_url:'/vendors/'+id+'/', ...(v.reach && {reach:v.reach}), ...(v.csp_provider && {csp_provider:v.csp_provider}), ...(v.password_manager && {password_manager:v.password_manager})
     }
   })
   unique(vendors.map(v=>v.vendor_id),'vendor IDs')

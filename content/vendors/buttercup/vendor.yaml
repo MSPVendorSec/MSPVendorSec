@@ -1,0 +1,15 @@
+name: Buttercup
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: historical
+  products: Buttercup
+  source: https://github.com/buttercup/buttercup-desktop/discussions/1395
+  checked: '2026-12-29'
+  note: Project announced closure in 2025; historical migration and installed legacy coverage only.
+product_hint: Buttercup
+discovery:
+- source_id: pw-bc6db5d20c
+  listed_name: Buttercup
+  discovered_on: '2026-12-29'

@@ -1,0 +1,44 @@
+name: Dicker Data
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Australia, New Zealand
+  source: https://www.dickerdata.com.au/microsoft/partner-zone/onboarding
+  checked: '2026-12-29'
+  note: Provider onboarding explicitly names Dicker Data as an indirect CSP provider.
+aliases:
+- Dicker Data Ltd
+- Dicker Data Limited
+- Dicker Data Australia
+- Dicker Data New Zealand
+discovery:
+- source_id: csp-28b234c052fc
+  listed_name: Dicker Data
+  discovered_on: '2026-12-29'
+  identity_reference: https://www.dickerdata.com.au/about-us
+channels:
+- label: Cyber Security Incident Update
+  url: https://www.dickerdata.com.au/blog/cyber-security-incident-update
+  scope: Security bulletin / incident
+  method: Public notice
+  note: Dicker Data disclosed a CSP incident on 19–20 December; future dedicated security subscription unverified.
+  channel_id: dicker-data-7392e8b4f9
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- label: GDAP and Azure permissions update
+  url: https://www.dickerdata.com.au/blog/key-updates-to-gdap-and-azure-permissions
+  scope: Security bulletin / incident
+  method: Public notice
+  note: Official subsequent delegated-access changes. This is a dated notice, not a recurring feed.
+  channel_id: dicker-data-1ec8027265
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

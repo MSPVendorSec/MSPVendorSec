@@ -2,7 +2,35 @@ name: ManageEngine
 category: RMM / PSA
 provisional: true
 discovery:
-  - source_id: mspvendors-az
-    listed_name: ManageEngine
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/manageengine/
+- source_id: mspvendors-az
+  listed_name: ManageEngine
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/manageengine/
+- source_id: pw-ff2ea55d03
+  listed_name: ManageEngine Password Manager Pro
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: pam
+  status: documented
+  products: ManageEngine Password Manager Pro
+  source: https://www.manageengine.com/products/passwordmanagerpro/release-details.html
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: ManageEngine Password Manager Pro
+aliases:
+- ManageEngine Password Manager Pro
+- Password Manager Pro
+channels:
+- label: Release and project news
+  url: https://www.manageengine.com/products/passwordmanagerpro/release-notes.html
+  scope: Trust / support
+  method: Public release notes
+  note: General version or release information. Check for security-relevant updates; distinct from a dedicated
+    advisory feed.
+  channel_id: manageengine-727bf88638
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

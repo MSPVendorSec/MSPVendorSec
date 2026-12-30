@@ -1,0 +1,17 @@
+name: Arrow ECS
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: North America, EMEA
+  source: https://www.arrow.com/globalecs/na/vendors/microsoft/
+  checked: '2026-12-29'
+  note: Provider identifies itself as an indirect provider; ArrowSphere.
+aliases:
+- Arrow Electronics
+- Arrow Enterprise Computing Solutions
+- ArrowSphere
+discovery:
+- source_id: csp-40575f2b3305
+  listed_name: Arrow ECS
+  discovered_on: '2026-12-29'

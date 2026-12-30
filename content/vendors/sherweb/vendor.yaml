@@ -9,25 +9,35 @@ reach:
   source: https://www.sherweb.com/about/newsroom/microwarehouse-becomes-sherweb
   checked: 2026-12-29
 discovery:
-  - source_id: kaseya
-    listed_name: Sherweb
-    discovered_on: 2026-12-29
-    listed_website: https://www.sherweb.com/
-  - source_id: mspvendors-az
-    listed_name: Sherweb
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/sherweb/
+- source_id: kaseya
+  listed_name: Sherweb
+  discovered_on: 2026-12-29
+  listed_website: https://www.sherweb.com/
+- source_id: mspvendors-az
+  listed_name: Sherweb
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/sherweb/
+- source_id: csp-751dc3e93411
+  listed_name: Sherweb
+  discovered_on: '2026-12-29'
 channels:
-  - channel_id: sherweb-status
-    label: Service status
-    url: https://status.sherweb.com/
-    scope: Service status
-    method: Public page
-    note: Look up the affected hosted service, region and incident updates. A service incident may have
-      an operational cause.
-    recipient: null
-    machine_feed_url: null
-    review_date: 2026-12-29
-    notification_delivery_tested: false
-    evidence_type: public_primary_source
-    method_verification: documented
+- channel_id: sherweb-status
+  label: Service status
+  url: https://status.sherweb.com/
+  scope: Service status
+  method: Public page
+  note: Look up the affected hosted service, region and incident updates. A service incident may have an operational
+    cause.
+  recipient: null
+  machine_feed_url: null
+  review_date: 2026-12-29
+  notification_delivery_tested: false
+  evidence_type: public_primary_source
+  method_verification: documented
+csp_provider:
+  status: historical_unverified
+  regions: North America
+  source: https://www.sherweb.com/blog/sherweb-perspectives/partner-program-perspectives/tips-for-navigating-microsoft-ecosystem/
+  checked: '2026-12-29'
+  note: First-party 2021 article identifies Sherweb as CSP indirect provider. Refresh current regional authorization.
+aliases: []

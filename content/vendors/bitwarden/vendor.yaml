@@ -1,16 +1,41 @@
 name: Bitwarden
 category: Documentation / PAM
-product_hint: Password manager
+product_hint: Password manager; Bitwarden
 channels:
-  - label: Service status
-    url: https://status.bitwarden.com/
-    scope: Service status
-    method: Status page
-    note: General status; subscription channels not verified.
-    channel_id: bitwarden-240fcd967f
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: partially_verified
+- label: Service status
+  url: https://status.bitwarden.com/
+  scope: Service status
+  method: Status page
+  note: General status; subscription channels not verified.
+  channel_id: bitwarden-240fcd967f
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: partially_verified
+- label: Checkmarx supply chain incident notice
+  url: https://community.bitwarden.com/t/bitwarden-statement-on-checkmarx-supply-chain-incident/96127
+  scope: Security bulletin / incident
+  method: Public community notice
+  note: Dated official notice; ongoing dedicated notification subscription unverified.
+  channel_id: bitwarden-a24a9f6660
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Bitwarden
+  source: https://bitwarden.com/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+aliases:
+- Bitwarden Password Manager
+discovery:
+- source_id: pw-9a577f363b
+  listed_name: Bitwarden
+  discovered_on: '2026-12-29'

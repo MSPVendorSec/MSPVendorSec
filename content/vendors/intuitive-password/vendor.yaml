@@ -1,0 +1,15 @@
+name: Intuitive Password
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Intuitive Password
+  source: https://www.intuitivepassword.com/en/Home/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Intuitive Password
+discovery:
+- source_id: pw-4235d83eb3
+  listed_name: Intuitive Password
+  discovered_on: '2026-12-29'

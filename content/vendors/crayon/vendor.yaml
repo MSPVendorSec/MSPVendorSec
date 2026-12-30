@@ -1,0 +1,17 @@
+name: Crayon
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: India, Europe, Australia and New Zealand (historical brands)
+  source: https://www.softwareone.com/en-us/channel-partner/articles/2025/05/05/what-csp-requirements-mean-for-your-business
+  checked: '2026-12-29'
+  note: Crayon CSP indirect transition capability is now presented by SoftwareOne. Retain the historic brand
+    separately for access and notice lookups; legal tenant relationship must be checked.
+aliases:
+- Crayon Software Experts
+- Crayon Australia
+discovery:
+- source_id: csp-2fc9eff6a23a
+  listed_name: Crayon
+  discovered_on: '2026-12-29'

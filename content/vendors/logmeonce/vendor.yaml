@@ -1,0 +1,15 @@
+name: LogMeOnce
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: LogMeOnce
+  source: https://logmeonce.com/password-manager/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: LogMeOnce
+discovery:
+- source_id: pw-59d35a47cd
+  listed_name: LogMeOnce
+  discovered_on: '2026-12-29'

@@ -1,0 +1,15 @@
+name: LessPass
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: stateless
+  status: documented
+  products: LessPass
+  source: https://github.com/lesspass/lesspass
+  checked: '2026-12-29'
+  note: Stateless password derivation, not a stored vault.
+product_hint: LessPass
+discovery:
+- source_id: pw-713550695f
+  listed_name: LessPass
+  discovered_on: '2026-12-29'

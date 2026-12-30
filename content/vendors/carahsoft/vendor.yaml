@@ -1,0 +1,15 @@
+name: Carahsoft
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: United States
+  source: https://www.carahsoft.com/microsoft/partners/carahsoft-partner-support
+  checked: '2026-12-29'
+  note: Official Microsoft partner support page explicitly names authorized indirect CSP provider.
+aliases:
+- Carahsoft Technology
+discovery:
+- source_id: csp-2bae5aa25467
+  listed_name: Carahsoft
+  discovered_on: '2026-12-29'

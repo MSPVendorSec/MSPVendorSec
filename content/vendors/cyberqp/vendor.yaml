@@ -1,7 +1,8 @@
 name: CyberQP
 category: Identity / privileged access
 aliases:
-  - Quickpass
+- Quickpass
+- CyberQP Password Manager
 reach:
   value: 1000
   qualifier: plus
@@ -11,20 +12,30 @@ reach:
   source: https://go.cyberqp.com/CyberQPLovesMSPs
   checked: 2026-12-29
 discovery:
-  - source_id: mspvendors-az
-    listed_name: CyberQP
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/cyberqp/
+- source_id: mspvendors-az
+  listed_name: CyberQP
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/cyberqp/
+- source_id: pw-b87aa2a8aa
+  listed_name: CyberQP Password Manager
+  discovered_on: '2026-12-29'
 channels:
-  - channel_id: cyberqp-status
-    label: CyberQP · Service status
-    url: https://status.cyberqp.com/history
-    scope: Service status
-    method: Public page
-    note: Check this page for service disruptions and recovery updates.
-    recipient: null
-    machine_feed_url: null
-    review_date: 2026-12-29
-    notification_delivery_tested: false
-    evidence_type: public_primary_source
-    method_verification: documented
+- channel_id: cyberqp-status
+  label: CyberQP · Service status
+  url: https://status.cyberqp.com/history
+  scope: Service status
+  method: Public page
+  note: Check this page for service disruptions and recovery updates.
+  recipient: null
+  machine_feed_url: null
+  review_date: 2026-12-29
+  notification_delivery_tested: false
+  evidence_type: public_primary_source
+  method_verification: documented
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: CyberQP Password Manager
+  source: https://cyberqp.com/wp-content/uploads/2023/04/CyberQP-Password-Manager.pdf
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.

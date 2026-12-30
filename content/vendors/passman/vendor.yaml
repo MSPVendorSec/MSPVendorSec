@@ -1,0 +1,15 @@
+name: Passman
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Passman
+  source: https://github.com/nextcloud/passman
+  checked: '2026-12-29'
+  note: Nextcloud password application distinct from Nextcloud Passwords; maintenance not established.
+product_hint: Passman
+discovery:
+- source_id: pw-c1f632f539
+  listed_name: Passman
+  discovered_on: '2026-12-29'

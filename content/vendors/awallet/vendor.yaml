@@ -1,0 +1,17 @@
+name: aWallet
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: aWallet
+  source: https://www.awallet.org/download
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: aWallet
+aliases:
+- aWallet Password Manager
+discovery:
+- source_id: pw-ddcf25fec9
+  listed_name: aWallet
+  discovered_on: '2026-12-29'

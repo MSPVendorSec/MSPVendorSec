@@ -1,0 +1,15 @@
+name: Hypervault
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: Hypervault
+  source: https://hypervault.com/features/password-manager/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Hypervault
+discovery:
+- source_id: pw-229f9b0ba3
+  listed_name: Hypervault
+  discovered_on: '2026-12-29'

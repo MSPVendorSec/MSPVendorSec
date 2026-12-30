@@ -1,0 +1,16 @@
+name: Resello
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Netherlands, Germany, EMEA
+  source: https://www.pax8.com/en-eu/news-post/pax8-acquires-resello-to-expand-international-reach/
+  checked: '2026-12-29'
+  note: Pax8 acquisition announcement names Resello as an authorized indirect provider in 2021. Retain historical
+    identity for access records.
+aliases:
+- Resello B.V.
+discovery:
+- source_id: csp-3167767e1190
+  listed_name: Resello
+  discovered_on: '2026-12-29'

@@ -2,14 +2,28 @@ name: Netwrix
 category: Documentation / PAM
 provisional: true
 discovery:
-  - source_id: pax8-discount
-    listed_name: Netwrix
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: Netwrix
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-netwrix.png
-  - source_id: mspvendors-az
-    listed_name: Netwrix
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/netwrix/
+- source_id: pax8-discount
+  listed_name: Netwrix
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: Netwrix
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-netwrix.png
+- source_id: mspvendors-az
+  listed_name: Netwrix
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/netwrix/
+- source_id: pw-3a52f4004b
+  listed_name: Netwrix Password Secure / legacy Netwrix Password Manager
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: pam
+  status: documented
+  products: Netwrix Password Secure / legacy Netwrix Password Manager
+  source: https://netwrix.com/en/products/password-secure/
+  checked: '2026-12-29'
+  note: Older Netwrix Password Manager is discontinued; verify exact product and version.
+product_hint: Netwrix Password Secure / legacy Netwrix Password Manager
+aliases:
+- Netwrix Password Secure
+- Netwrix Password Manager

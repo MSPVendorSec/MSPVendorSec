@@ -2,7 +2,20 @@ name: ESET
 category: Security / EDR
 provisional: true
 discovery:
-  - source_id: kaseya
-    listed_name: ESET
-    discovered_on: 2026-12-29
-    listed_website: https://www.eset.com/
+- source_id: kaseya
+  listed_name: ESET
+  discovered_on: 2026-12-29
+  listed_website: https://www.eset.com/
+- source_id: pw-6798d0b5ab
+  listed_name: ESET Password Manager
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: password_manager
+  status: historical
+  products: ESET Password Manager
+  source: https://help.eset.com/password_manager/3/en-US/discontinuing.html
+  checked: '2026-12-29'
+  note: Product discontinuation documented; vendor itself remains active.
+product_hint: ESET Password Manager
+aliases:
+- ESET Password Manager

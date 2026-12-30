@@ -1,0 +1,15 @@
+name: gopass
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: gopass
+  source: https://github.com/gopasspw/gopass
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: gopass
+discovery:
+- source_id: pw-3f442a5f3b
+  listed_name: gopass
+  discovered_on: '2026-12-29'

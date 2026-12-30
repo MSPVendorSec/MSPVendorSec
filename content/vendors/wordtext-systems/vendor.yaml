@@ -1,0 +1,16 @@
+name: Wordtext Systems
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Philippines
+  source: https://www.wordtext.com.ph/microsoft-cloud-solutions-provider/
+  checked: '2026-12-29'
+  note: Official CSP offering for cloud resellers through marketplace.
+aliases:
+- Wordtext Systems Inc.
+- WSI
+discovery:
+- source_id: csp-8d45b1f54a97
+  listed_name: Wordtext Systems
+  discovered_on: '2026-12-29'

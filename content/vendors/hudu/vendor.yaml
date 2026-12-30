@@ -9,46 +9,58 @@ reach:
   source: https://www.hudu.com/resources
   checked: 2026-12-29
 channels:
-  - label: Security update example
-    url: https://community.hudu.com/release-notes-9lbk0yii/post/hudu-version-2-50-3-important-security-update-fILSQ4b3cnltHet
-    scope: Security bulletin / incident
-    method: Community release notes
-    note: Vendor published an important security update in its release notes. Subscription method not
-      verified.
-    channel_id: hudu-601b905e2b
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: partially_verified
-  - label: Downstream integration security notice
-    url: https://community.hudu.com/discussions/post/mspbots-security-incident-what-hudu-customers-should-do-now-OoE3U75jzVbArEg
-    scope: Security bulletin / incident
-    method: Public community notice
-    note: Hudu publishes downstream guidance for the MSPbots incident. This is not evidence of a
-      separate Hudu breach.
-    recipient: null
-    channel_id: hudu-b529a38cd0
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
-  - channel_id: hudu-security
-    label: Security and compliance
-    url: https://www.hudu.com/security-compliance
-    scope: Trust / support
-    method: Public page
-    note: Security information and access to Hudu’s compliance resources.
-    recipient: null
-    machine_feed_url: null
-    review_date: 2026-12-29
-    notification_delivery_tested: false
-    evidence_type: public_primary_source
-    method_verification: documented
+- label: Security update example
+  url: https://community.hudu.com/release-notes-9lbk0yii/post/hudu-version-2-50-3-important-security-update-fILSQ4b3cnltHet
+  scope: Security bulletin / incident
+  method: Community release notes
+  note: Vendor published an important security update in its release notes. Subscription method not verified.
+  channel_id: hudu-601b905e2b
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: partially_verified
+- label: Downstream integration security notice
+  url: https://community.hudu.com/discussions/post/mspbots-security-incident-what-hudu-customers-should-do-now-OoE3U75jzVbArEg
+  scope: Security bulletin / incident
+  method: Public community notice
+  note: Hudu publishes downstream guidance for the MSPbots incident. This is not evidence of a separate Hudu
+    breach.
+  recipient: null
+  channel_id: hudu-b529a38cd0
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
+- channel_id: hudu-security
+  label: Security and compliance
+  url: https://www.hudu.com/security-compliance
+  scope: Trust / support
+  method: Public page
+  note: Security information and access to Hudu’s compliance resources.
+  recipient: null
+  machine_feed_url: null
+  review_date: 2026-12-29
+  notification_delivery_tested: false
+  evidence_type: public_primary_source
+  method_verification: documented
 discovery:
-  - source_id: pax8-sponsors
-    listed_name: Hudu
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-hudu.png
+- source_id: pax8-sponsors
+  listed_name: Hudu
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/03/beyond-logo-hudu.png
+- source_id: pw-78dd9f77a0
+  listed_name: Hudu password vault
+  discovered_on: '2026-12-29'
+password_manager:
+  kind: msp_vault
+  status: documented
+  products: Hudu password vault
+  source: https://www.hudu.com/product/features/passwords
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+aliases:
+- Hudu Passwords
+- Hudu Password Vault

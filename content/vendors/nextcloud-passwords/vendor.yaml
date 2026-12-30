@@ -1,0 +1,15 @@
+name: Nextcloud Passwords
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Nextcloud Passwords
+  source: https://apps.nextcloud.com/apps/passwords/
+  checked: '2026-12-29'
+  note: Nextcloud app, independently scoped from server and other apps.
+product_hint: Nextcloud Passwords
+discovery:
+- source_id: pw-8050995e12
+  listed_name: Nextcloud Passwords
+  discovered_on: '2026-12-29'

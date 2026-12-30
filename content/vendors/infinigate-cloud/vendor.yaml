@@ -1,0 +1,16 @@
+name: Infinigate Cloud
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: United Kingdom, Ireland
+  source: https://infinigate.cloud/microsoft
+  checked: '2026-12-29'
+  note: Official Microsoft distribution page; former Vuzion cloud distributor.
+aliases:
+- Vuzion
+- Infinigate Cloud UK Limited
+discovery:
+- source_id: csp-c22ea6a55921
+  listed_name: Infinigate Cloud
+  discovered_on: '2026-12-29'

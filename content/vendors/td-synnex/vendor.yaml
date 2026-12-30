@@ -2,11 +2,36 @@ name: TD SYNNEX
 category: Distribution
 provisional: true
 discovery:
-  - source_id: channelcon
-    listed_name: TD Synnex
-    discovered_on: 2026-12-29
-    listed_website: https://www.tdsynnex.com/na/us/
-  - source_id: mspvendors-az
-    listed_name: TD Synnex
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/tdsynnex/
+- source_id: channelcon
+  listed_name: TD Synnex
+  discovered_on: 2026-12-29
+  listed_website: https://www.tdsynnex.com/na/us/
+- source_id: mspvendors-az
+  listed_name: TD Synnex
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/tdsynnex/
+- source_id: csp-9f7ba0f82f1c
+  listed_name: TD SYNNEX
+  discovered_on: '2026-12-29'
+  identity_reference: https://info.techdatacloud.com.au/main/about-us
+csp_provider:
+  status: documented
+  regions: North America, EMEA, Asia-Pacific
+  source: https://www.tdsynnex.com/na/us/microsoftcloud/
+  checked: '2026-12-29'
+  note: Microsoft Cloud authorized distributor programme. Tech Data is part of TD SYNNEX; distinct from Synnex
+    Australia. Tech Data ANZ confirms it is part of TD SYNNEX, including its Advanced Solutions operation. Regional descriptions resolve to this group identity, not an individual verified CSP contract.
+aliases:
+- Tech Data
+- SYNNEX Corporation
+- TD Synnex Corporation
+- TD SYNNEX Australia
+- TD SYNNEX New Zealand
+- TD SYNNEX ANZ
+- Tech Data Australia
+- Tech Data New Zealand
+- Tech Data ANZ
+- Tech Data Advanced Solutions
+- Tech Data Advanced Solutions (ANZ) Limited
+- Tech Data Advanced Solutions Australia
+- Tech Data Advanced Solutions New Zealand

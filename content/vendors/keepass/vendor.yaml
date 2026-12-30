@@ -1,0 +1,30 @@
+name: KeePass
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: KeePass
+  source: https://keepass.info/help/base/security.html
+  checked: '2026-12-29'
+  note: Independent project; KeePass-compatible clients are listed separately.
+product_hint: KeePass
+aliases:
+- KeePass Password Safe
+discovery:
+- source_id: pw-5a8abbc324
+  listed_name: KeePass
+  discovered_on: '2026-12-29'
+channels:
+- label: Security or trust information
+  url: https://keepass.info/help/base/security.html
+  scope: Trust / support
+  method: Public page
+  note: Vendor/project security information, not a verified recurring security bulletin or notification subscription.
+  channel_id: keepass-743a727e23
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

@@ -1,0 +1,15 @@
+name: Clipperz
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Clipperz
+  source: https://clipperz.is/secure/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Clipperz
+discovery:
+- source_id: pw-f7f7708ea1
+  listed_name: Clipperz
+  discovered_on: '2026-12-29'

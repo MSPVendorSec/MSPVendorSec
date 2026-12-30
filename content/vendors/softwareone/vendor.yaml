@@ -2,7 +2,18 @@ name: SoftwareOne
 category: Distribution
 provisional: true
 discovery:
-  - source_id: channelcon
-    listed_name: SoftwareOne
-    discovered_on: 2026-12-29
-    listed_website: https://www.softwareone.com/en-us
+- source_id: channelcon
+  listed_name: SoftwareOne
+  discovered_on: 2026-12-29
+  listed_website: https://www.softwareone.com/en-us
+- source_id: csp-e2c61ead78f2
+  listed_name: SoftwareOne
+  discovered_on: '2026-12-29'
+csp_provider:
+  status: documented
+  regions: Global, Europe
+  source: https://www.softwareone.com/en-ie/channel-partner/articles/2026/05/21/microsoft-partner-offboarding-explained
+  checked: '2026-12-29'
+  note: Current channel programme supports indirect reseller transition; formerly Crayon programme.
+aliases:
+- Software ONE

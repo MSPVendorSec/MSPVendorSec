@@ -1,0 +1,17 @@
+name: Ascendo DataVault
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: Ascendo DataVault
+  source: https://ascendo.co/windows-password-manager.php
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Ascendo DataVault
+aliases:
+- Ascendo DataVault Password Manager
+discovery:
+- source_id: pw-eff7eb7098
+  listed_name: Ascendo DataVault
+  discovered_on: '2026-12-29'

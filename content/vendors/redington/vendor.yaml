@@ -1,0 +1,16 @@
+name: Redington
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: India, Middle East, Africa
+  source: https://redingtongroup.com/wp-content/themes/redington/assets/pdf/Corporate_Presentation_Q1FY27.pdf
+  checked: '2026-12-29'
+  note: 2026 corporate presentation reports Microsoft Frontier Distributor designation.
+aliases:
+- Redington Limited
+- Redington India
+discovery:
+- source_id: csp-06f891934d47
+  listed_name: Redington
+  discovered_on: '2026-12-29'

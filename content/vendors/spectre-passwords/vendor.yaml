@@ -1,0 +1,18 @@
+name: Spectre
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: stateless
+  status: documented
+  products: Spectre
+  source: https://spectre.app/blog/2021-10-31-spectre-ios-launch/
+  checked: '2026-12-29'
+  note: Stateless password derivation instead of a stored vault; not Spectre vulnerability.
+product_hint: Spectre
+aliases:
+- Spectre Passwords
+- Master Password
+discovery:
+- source_id: pw-dea3e4fe76
+  listed_name: Spectre
+  discovered_on: '2026-12-29'

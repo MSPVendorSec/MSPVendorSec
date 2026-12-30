@@ -1,0 +1,15 @@
+name: KeePass2Android
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: KeePass2Android
+  source: https://github.com/PhilippC/keepass2android
+  checked: '2026-12-29'
+  note: KeePass-compatible Android client.
+product_hint: KeePass2Android
+discovery:
+- source_id: pw-860e406062
+  listed_name: KeePass2Android
+  discovered_on: '2026-12-29'

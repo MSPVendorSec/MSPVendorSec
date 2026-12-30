@@ -1,0 +1,31 @@
+name: Click Studios
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Passwordstate
+  source: https://www.clickstudios.com.au/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Passwordstate
+aliases:
+- Passwordstate
+- Click Studios Passwordstate
+discovery:
+- source_id: pw-b973b793b9
+  listed_name: Passwordstate
+  discovered_on: '2026-12-29'
+channels:
+- label: Security advisories
+  url: https://www.clickstudios.com.au/advisories/
+  scope: Security bulletin / incident
+  method: Public page
+  note: Public official security advisories or vulnerability updates. Recurring notification delivery unverified.
+  channel_id: click-studios-879e27270b
+  recipient: null
+  review_date: '2026-12-29'
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented

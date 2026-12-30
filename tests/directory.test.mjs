@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import app from '../dist/server/index.js'
-import {read, readDirectory, assemble, prioritise, priorityUnits, valid, parseYaml, splitMarkdown, checkLinks, selectEvents, severities, hostingTypes, hostingOptions} from '../scripts/catalogue.mjs'
+import {read, readDirectory, assemble, prioritise, priorityUnits, vendorRole, valid, parseYaml, splitMarkdown, checkLinks, selectEvents, severities, hostingTypes, hostingOptions} from '../scripts/catalogue.mjs'
 import {draft} from '../scripts/new.mjs'
 import {csvCell,incidentCsv} from '../scripts/exports.mjs'
 import {vendorPage,esc} from '../templates/pages.mjs'
@@ -133,6 +133,46 @@ test('a parent, mixed count or specialist with a larger number cannot displace a
   const v=(vendor_id,value,unit='msps',focus='platform')=>({vendor_id,reach:{value,unit,focus}})
   const r=prioritise([v('b',3),v('a',3),v('c',5,'msps','marketplace'),v('d',9,'customers'),v('e',10,'msps','group'),v('f',11,'msps','specialist')])
   assert.deepEqual(r.map(x=>x.vendor_id),['c','a','b'])
+})
+
+test('a shared incident keeps one primary role and distinct indirect vendor roles',()=>{
+  const sample={...model.events[0],kind:'exploitation',affects:{server:'intrusion',tool:'agent',link:'connection'},
+    misuse_only:['tool'],integration_only:['link']}
+  valid('incident',sample,'example.md')
+  assert.equal(vendorRole(sample,'server'),'exploitation')
+  assert.equal(vendorRole(sample,'tool'),'misuse')
+  assert.equal(vendorRole(sample,'link'),'integration')
+  for (const patch of [
+    {misuse_only:['other']},{misuse_only:['tool','tool']},{misuse_only:[]},
+    {misuse_only:['link']},{misuse_only:['tool','server']},{kind:'misuse'}
+  ]) assert.throws(()=>valid('incident',{...sample,...patch},'example.md'),/example\.md/)
+})
+
+test('mixed incidents retain their primary event on the chart and identify tool misuse across exports',async()=>{
+  const index=await (await get('/incidents/')).text()
+  const csv=await (await get('/incidents.csv')).text()
+  const offline=read('preview/MSP-vendor-profiles.html')
+  assert(csv.split('\r\n')[0].endsWith(',misuse_only'))
+  for (const event of model.events.filter(e=>e.misuse_only)) {
+    const record=csv.split('\r\n').find(line=>line.startsWith(event.id+','))
+    assert(record?.endsWith(','+event.misuse_only.join(' | ')),event.id)
+    const entries=index.split('<article class="index-entry"').slice(1)
+      .map(part=>part.split('</article>')[0]).filter(row=>row.includes('/#'+event.id+'"'))
+    const active=Object.keys(event.affects).filter(id=>full.has(id))
+    assert.equal(entries.length,1,event.id)
+    assert(entries[0].includes('omit_all_all'))
+    for (const id of active) {
+      const tool=event.misuse_only.includes(id)
+      const page=await (await get('/vendors/'+id+'/')).text()
+      const md=await (await get('/vendors/'+id+'.md')).text()
+      const web=page.split('id="'+event.id+'"')[1].split('</article>')[0]
+      const portable=offline.split('id="'+id+'-'+event.id+'"')[1].split('</article>')[0]
+      for(const view of [web,portable])assert.equal(view.includes('>Misuse or impersonation</span>'),tool)
+      assert.equal(md.includes(event.id+' · '+event.date_basis+' date · misuse ·'),tool)
+      const anchor='href="/vendors/'+id+'/#'+event.id+'">'+esc(full.get(id).vendor)+'</a>'
+      assert.equal(entries[0].includes(anchor+' <small>(tool misuse)</small>'),tool)
+    }
+  }
 })
 
 test('bad facts, unreferenced incidents and malformed YAML fail before publishing',()=>{
@@ -383,4 +423,81 @@ test('MSP counts take precedence over the broader measures without mixing units'
   const input=[item('staff','employees',5000),item('orgs','customers',1200),item('b','partners',90),
     item('a','partners',90),item('msp','msps',10),item('social','community',99999)]
   assert.deepEqual(prioritise(input).map(v=>v.vendor_id),['msp','a','b','orgs','staff'])
+})
+
+test('CSP distributor evidence is searchable and Synnex identities remain distinct', async()=>{
+  const csp=vendors.filter(v=>v.csp_provider)
+  assert(csp.length>=45)
+  const result=await json('/api/v1/vendors?q=Microsoft%20CSP%20distributor&limit=100')
+  for(const v of csp) {
+    assert(result.vendors.some(e=>e.vendor_id===v.vendor_id),v.vendor_id)
+    assert(v.csp_provider.source.startsWith('https://'))
+  }
+  const au=(await json('/api/v1/vendors/synnex-australia')).vendor
+  const td=(await json('/api/v1/vendors/td-synnex')).vendor
+  const nz=(await json('/api/v1/vendors/synnex-new-zealand')).vendor
+  assert.equal(au.csp_provider.status,'documented')
+  assert.equal(td.csp_provider.status,'documented')
+  assert(au.channels.some(c=>c.url.includes('synnex.com.au')))
+  assert(!td.channels.some(c=>c.url.includes('synnex.com.au')))
+  const response=await app.fetch(new Request(root+'/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'match_vendor_stack',arguments:{vendors:['Synnex','Synnex Australia','TD SYNNEX','Synnex New Zealand']}}})}))
+  const data=JSON.parse((await response.json()).result.content[0].text)
+  assert.equal(data.matches[0].status,'candidate')
+  for(const [i,v] of [[1,au],[2,td],[3,nz]]) {
+    assert.equal(data.matches[i].status,'exact')
+    assert.equal(data.matches[i].matches[0].vendor_id,v.vendor_id)
+  }
+  assert.equal((await json('/api/v1/vendors/telstra')).vendor.csp_provider.status,'historical_unverified')
+})
+
+test('verified ANZ aliases cannot match the unrelated Synnex supplier', async()=>{
+  const confirmed={
+    'TD SYNNEX Australia':'td-synnex',
+    'TD SYNNEX New Zealand':'td-synnex',
+    'Tech Data Australia':'td-synnex',
+    'Tech Data Advanced Solutions':'td-synnex',
+    'Tech Data Advanced Solutions (ANZ) Limited':'td-synnex',
+    'Dicker Data Australia':'dicker-data',
+    'Synnex Australia':'synnex-australia',
+    'Synnex New Zealand':'synnex-new-zealand'
+  }
+  const uncertain=['TD SYNNEX Australia unknown subsidiary','Tech Data Queensland unknown entity','Synnex']
+  const response=await app.fetch(new Request(root+'/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'match_vendor_stack',arguments:{vendors:[...Object.keys(confirmed),...uncertain]}}})}))
+  const data=JSON.parse((await response.json()).result.content[0].text)
+  for(const m of data.matches) {
+    if(confirmed[m.input]) {
+      assert.equal(m.status,'exact',m.input)
+      assert.deepEqual(m.matches.map(v=>v.vendor_id),[confirmed[m.input]],m.input)
+      const found=await json('/api/v1/vendors?q='+encodeURIComponent(m.input))
+      assert.deepEqual(found.vendors.map(v=>v.vendor_id),[confirmed[m.input]],m.input)
+    } else {
+      assert.notEqual(m.status,'exact',m.input)
+      if(m.input!=='Synnex') assert(m.matches.every(v=>v.vendor_id==='td-synnex'),m.input)
+      else assert.deepEqual(m.matches.map(v=>v.vendor_id).sort(),['synnex-australia','synnex-new-zealand','td-synnex'])
+    }
+  }
+})
+
+test('password management inventory is searchable and product identities remain distinct', async()=>{
+  const cohort=vendors.filter(v=>v.password_manager)
+  assert(cohort.length>=97)
+  const result=await json('/api/v1/vendors?q=password%20manager&limit=100')
+  const found=[...result.vendors]
+  let offset=result.next_offset
+  while(offset!==null){
+    const more=await json('/api/v1/vendors?q=password%20manager&limit=100&offset='+offset)
+    found.push(...more.vendors);offset=more.next_offset
+  }
+  for(const v of cohort){
+    assert(found.some(x=>x.vendor_id===v.vendor_id),v.vendor_id)
+    assert(v.password_manager.source.startsWith('https://'))
+    assert(v.discovery_sources.some(s=>s.source_kind==='official_product_identity'))
+  }
+  const names={'KeePass':'keepass','KeePassXC':'keepassxc','KeePassX':'keepassx','KeePassDX':'keepassdx','Bitwarden':'bitwarden','Vaultwarden':'vaultwarden','TeamPassword':'teampassword','Team Password Manager':'team-password-manager','Password Safe':'password-safe','BeyondTrust Password Safe':'beyondtrust','KeeperPAM':'keeper-security','Keeper Enterprise Plus':'keeper-security','Keeper Compliance':'keeper-security','Keeper Compliance Reporting':'keeper-security','Keeper Connection Manager':'keeper-security','Keeper Secrets Manager':'keeper-security','KeeperMSP':'keeper-security','Keeper MSP':'keeper-security','N-able Passportal':'n-able','MyGlue':'it-glue','Apple Passwords':'apple','Google Password Manager':'google','Passwordstate':'click-studios','NordPass':'nordpass','ManageEngine Password Manager Pro':'manageengine'}
+  const response=await app.fetch(new Request(root+'/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'match_vendor_stack',arguments:{vendors:Object.keys(names)}}})}))
+  const data=JSON.parse((await response.json()).result.content[0].text)
+  for(const m of data.matches){assert.equal(m.status,'exact',m.input);assert.deepEqual(m.matches.map(v=>v.vendor_id),[names[m.input]],m.input)}
+  for(const id of ['buttercup','passcamp','dropbox']) assert.equal((await json('/api/v1/vendors/'+id)).vendor.password_manager.status,'historical')
+  assert.equal((await json('/api/v1/vendors/keepassdx')).vendor.route_status,'needs_review')
+  assert((await json('/api/v1/vendors/passbolt')).vendor.channels.some(c=>c.scope==='Security bulletin / incident'))
 })

@@ -1,0 +1,16 @@
+name: Synnex New Zealand
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: New Zealand
+  source: https://www.synnex.com.au/en/Public/Menu/media-centre/media-releases/synnex-group-strengthens-microsoft-practice-with-four-microsoft-specializations-to-accelerate-partner-growth/
+  checked: '2026-12-29'
+  note: 2026 announcement identifies local Synnex ANZ practice. Distinct listing, no implication that operations
+    or incidents are shared automatically.
+aliases:
+- Synnex NZ
+discovery:
+- source_id: csp-6ab32fd7fc68
+  listed_name: Synnex New Zealand
+  discovered_on: '2026-12-29'

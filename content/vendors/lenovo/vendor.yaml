@@ -2,11 +2,22 @@ name: Lenovo
 category: Network / cloud
 provisional: true
 discovery:
-  - source_id: channelcon
-    listed_name: Lenovo
-    discovered_on: 2026-12-29
-    listed_website: https://www.lenovo.com/us/en/solutions/
-  - source_id: pax8-sponsors
-    listed_name: Lenovo
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-lenovo.png
+- source_id: channelcon
+  listed_name: Lenovo
+  discovered_on: 2026-12-29
+  listed_website: https://www.lenovo.com/us/en/solutions/
+- source_id: pax8-sponsors
+  listed_name: Lenovo
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-lenovo.png
+- source_id: csp-835831f85b55
+  listed_name: Lenovo
+  discovered_on: '2026-12-29'
+csp_provider:
+  status: documented
+  regions: Australia, global
+  source: https://www.lenovo.com/au/en/servers-storage/software/cloud-marketplace/
+  checked: '2026-12-29'
+  note: Explicit direct and indirect CSP provider through Lenovo Cloud Marketplace.
+aliases:
+- Lenovo Cloud Marketplace

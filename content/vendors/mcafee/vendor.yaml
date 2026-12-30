@@ -1,0 +1,18 @@
+name: McAfee
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: True Key
+  source: https://www.mcafee.com/support/s/article/000001709?language=en_US
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: True Key
+aliases:
+- True Key
+- McAfee True Key
+discovery:
+- source_id: pw-bef4733c5b
+  listed_name: True Key
+  discovered_on: '2026-12-29'

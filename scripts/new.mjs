@@ -31,7 +31,7 @@ export function draft(args,{vendors,discovery,config,rankings}){
       hosting:'FILL_ME',hosting_note:'FILL_ME',title:'FILL_ME',
       affects:Object.fromEntries(ids.map(id=>[id,'FILL_ME'])),checked,sources:source()
     },'FILL_ME. Summarise what happened, who was affected and what remains uncertain.')
-      .replace('affects:',ids.length>1?'# Optional integration_only lists IDs linked only through a connection.\naffects:':'affects:')
+      .replace('affects:',ids.length>1?'# Optional integration_only and misuse_only list IDs with those roles only.\naffects:':'affects:')
       .replace('date_basis: FILL_ME','date_basis: FILL_ME # event or notice')
       .replace('kind: FILL_ME','kind: FILL_ME # vendor, exposure, exploitation, third-party, misuse or availability')
       .replace('status: FILL_ME','status: FILL_ME # confirmed, reported or investigating')

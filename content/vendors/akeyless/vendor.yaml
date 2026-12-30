@@ -1,0 +1,17 @@
+name: Akeyless
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: secrets_manager
+  status: documented
+  products: Akeyless Vault
+  source: https://docs.akeyless.io/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Akeyless Vault
+aliases:
+- Akeyless Vault
+discovery:
+- source_id: pw-5b58726a9f
+  listed_name: Akeyless Vault
+  discovered_on: '2026-12-29'

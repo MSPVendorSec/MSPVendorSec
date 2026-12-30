@@ -1,0 +1,17 @@
+name: SplashID
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: SplashID
+  source: https://splashdata.com/splashid/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: SplashID
+aliases:
+- SplashData SplashID
+discovery:
+- source_id: pw-87e72890fa
+  listed_name: SplashID
+  discovered_on: '2026-12-29'

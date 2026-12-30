@@ -2,9 +2,19 @@ name: Insight Enterprises
 category: Distribution
 provisional: true
 aliases:
-  - Insight Enterprises Inc.
+- Insight Enterprises Inc.
+- Insight
 discovery:
-  - source_id: mspvendors-az
-    listed_name: Insight Enterprises Inc.
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/insight/
+- source_id: mspvendors-az
+  listed_name: Insight Enterprises Inc.
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/insight/
+- source_id: csp-35556414c0d8
+  listed_name: Insight Enterprises
+  discovered_on: '2026-12-29'
+csp_provider:
+  status: documented
+  regions: Europe, North America
+  source: https://uk.insight.com/en_GB/content-and-resources/cloud-care-hub/articles/cloud-care-update-august-2025.html
+  checked: '2026-12-29'
+  note: 2025 statement confirms it continues as a distributor in Europe.

@@ -2,7 +2,19 @@ name: Ingram Micro
 category: Distribution
 provisional: true
 discovery:
-  - source_id: mspvendors-az
-    listed_name: Ingram Micro
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/ingrammicro/
+- source_id: mspvendors-az
+  listed_name: Ingram Micro
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/ingrammicro/
+- source_id: csp-0e8df11ee1c3
+  listed_name: Ingram Micro
+  discovered_on: '2026-12-29'
+csp_provider:
+  status: documented
+  regions: North America, global
+  source: https://na.ingrammicro.com/en-us/vendors/microsoft/microsoft-cloud/microsoft-csp
+  checked: '2026-12-29'
+  note: Current CSP programme invites indirect resellers.
+aliases:
+- Ingram Micro Cloud
+- Xvantage

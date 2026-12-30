@@ -1,0 +1,18 @@
+name: IronVest
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: IronVest / former Blur password management
+  source: https://ironvest.com/app/blur-sign-up
+  checked: '2026-12-29'
+  note: Legacy branding and migration may differ; confirm installed product.
+product_hint: IronVest / former Blur password management
+aliases:
+- IronVest Blur
+- Blur Password Manager
+discovery:
+- source_id: pw-aad8e6a0fc
+  listed_name: IronVest / former Blur password management
+  discovered_on: '2026-12-29'

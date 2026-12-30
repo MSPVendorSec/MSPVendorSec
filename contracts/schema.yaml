@@ -45,6 +45,32 @@ properties:
           type: array
           items:
             type: string
+        csp_provider:
+          type: object
+          additionalProperties: false
+          required: [status, regions, source, checked, note]
+          properties:
+            status:
+              enum: [documented, historical_unverified]
+              description: Publicly documented programme evidence or historical lead; neither verifies live Partner Center authorization.
+            regions: {type: string}
+            source: {type: string, format: uri}
+            checked: {type: string, format: date}
+            note: {type: string}
+        password_manager:
+          type: object
+          additionalProperties: false
+          required: [kind, status, products, source, checked, note]
+          properties:
+            kind:
+              enum: [password_manager, msp_vault, pam, secrets_manager, browser_os, stateless]
+            status:
+              enum: [documented, historical, lifecycle_unverified]
+              description: Official identity or lifecycle evidence, not independent verification of a currently supported product or a notification subscription.
+            products: {type: string}
+            source: {type: string, format: uri}
+            checked: {type: string, format: date}
+            note: {type: string}
         checked:
           type:
             - string
@@ -143,6 +169,8 @@ properties:
                 enum:
                   - event_discovery
                   - third_party_directory
+                  - csp_provider_evidence
+                  - official_product_identity
               profile_url:
                 type: string
                 format: uri

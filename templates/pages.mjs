@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it'
 import {incidentChart, reachBar, reachScale} from './charts.mjs'
 import {hostingTag, portfolioTag, portfolioFilters, incidentFilters, matchKeys} from './filters.mjs'
-import {severities} from '../scripts/catalogue.mjs'
+import {severities, vendorRole} from '../scripts/catalogue.mjs'
 
 const md = new MarkdownIt({html:false, linkify:false, typographer:false})
 // Record summaries are prose. Links live in the structured evidence fields.
@@ -18,6 +18,7 @@ const link = (url,label) => `<a href="${esc(url)}">${esc(label)}</a>`
 const references = links => `<div class="references">${links.map(s=>link(s.url,s.label)).join('')}</div>`
 const productList = p => p.products.flatMap(g=>g.names)
 const kinds = {
+  integration:'Integration only',
   vendor:'Vendor systems', availability:'Service attack', exposure:'Data exposure',
   exploitation:'Exploitation observed', 'third-party':'Third party', misuse:'Misuse or impersonation'
 }
@@ -106,7 +107,7 @@ export function eventIndex(model,names,offline=false) {
       ${byYear.get(year).map(e=>`<article class="index-entry" data-severity="${e.severity}" data-hosting="${e.hosting}" data-match="${matchKeys([e])}">
         <div class="event-date">${badge(e.severity)}<time datetime="${e.date}">${date(e.date)}</time><span>${e.date_basis==='event'?'Event date':'Notice date'}</span></div>
         <div><h3>${esc(e.title)}</h3>
-        <p class="index-vendors">${Object.keys(e.affects).filter(id=>names.has(id)).map(id=>link(offline?'#'+id+'-'+e.id:'/vendors/'+id+'/#'+e.id,names.get(id))+(e.integration_only?.includes(id)?' <small>(integration)</small>':'')).join(' · ')}</p></div>
+        <p class="index-vendors">${Object.keys(e.affects).filter(id=>names.has(id)).map(id=>link(offline?'#'+id+'-'+e.id:'/vendors/'+id+'/#'+e.id,names.get(id))+(e.integration_only?.includes(id)?' <small>(integration)</small>':e.misuse_only?.includes(id)?' <small>(tool misuse)</small>':'')).join(' · ')}</p></div>
         <div class="index-label">${hostingTag(e.hosting)}<span class="kind">${kinds[e.kind]}</span><span>${status[e.status]}</span></div>
         </article>`).join('')}
     </section>`).join('')}
@@ -146,7 +147,7 @@ function timeline(v, names, offline) {
   const p=v.profile
   const history=p.incidents
   const connected=history.filter(e=>e.integration_only?.includes(v.vendor_id)).length
-  const misuse=history.filter(e=>e.kind==='misuse'&&!e.integration_only?.includes(v.vendor_id)).length
+  const misuse=history.filter(e=>vendorRole(e,v.vendor_id)==='misuse').length
   const context=[
     misuse&&`${misuse} ${misuse===1?'report concerns':'reports concern'} tool misuse or impersonation`,
     connected&&`${connected} ${connected===1?'report concerns':'reports concern'} an integration only`
@@ -165,7 +166,7 @@ function timeline(v, names, offline) {
       const also=Object.keys(e.affects).filter(id=>id!==v.vendor_id&&names.has(id))
       return `<article id="${e.id}" class="event">
         <div class="event-date"><time datetime="${e.date}">${date(e.date)}</time><span>${e.date_basis==='notice'?'Notice date':'Event date'}</span></div>
-        <div class="event-body"><div class="labels">${badge(e.severity)}${hostingTag(e.hosting)}<span class="kind">${e.integration_only?.includes(v.vendor_id)?'Integration only':kinds[e.kind]}</span><span>${status[e.status]}</span><span>Checked ${date(e.checked)}</span></div>
+        <div class="event-body"><div class="labels">${badge(e.severity)}${hostingTag(e.hosting)}<span class="kind">${kinds[vendorRole(e,v.vendor_id)]}</span><span>${status[e.status]}</span><span>Checked ${date(e.checked)}</span></div>
           <h3>${esc(e.title)}</h3><div class="affected">${scope(v,e)}</div>
           ${prose.render(e.summary)}
           <p class="hosting-note"><strong>Affected hosting</strong> · ${esc(e.hosting_note)}</p>
@@ -208,6 +209,8 @@ export function vendorContent(v,names,config,offline=false) {
       <h1>${esc(v.vendor)}</h1>
       ${p?prose.render(p.summary):`<p>${esc(v.category)}${v.category_provisional?' · provisional category':''}</p>`}
       ${p&&v.aliases.length?`<p class="fineprint">Related names · ${v.aliases.map(esc).join(' · ')}</p>`:''}
+      ${v.password_manager?`<p class="fineprint"><strong>Password management · ${esc(v.password_manager.kind.replaceAll('_',' '))} · ${esc(v.password_manager.status.replaceAll('_',' '))}</strong> · ${esc(v.password_manager.products)}. ${esc(v.password_manager.note)} ${link(v.password_manager.source,'Product evidence')} · Checked ${date(v.password_manager.checked)}. Product identity is separate from notification delivery.</p>`:''}
+      ${v.csp_provider?`<p class="fineprint"><strong>Microsoft CSP distributor · ${v.csp_provider.status==='documented'?'Public programme evidence':'Historical / verification required'}</strong> · ${esc(v.csp_provider.regions)}. ${esc(v.csp_provider.note)} ${link(v.csp_provider.source,'Evidence')} · Checked ${date(v.csp_provider.checked)}. Current authorization is not verified.</p>`:''}
     </div>
     ${p?`<nav class="jumps" aria-label="Profile sections"><a href="#products">Products</a><a href="#history">Security history</a><a href="#notices">Notification channels</a></nav>
       ${company(v,config)}<div class="detail-layout"><div>${products(p)}${timeline(v,names,offline)}</div>

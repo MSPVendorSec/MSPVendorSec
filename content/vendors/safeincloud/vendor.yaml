@@ -1,0 +1,17 @@
+name: SafeInCloud
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: SafeInCloud
+  source: https://www.safe-in-cloud.com/en/about-safe/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: SafeInCloud
+aliases:
+- SafeInCloud Password Manager
+discovery:
+- source_id: pw-b74b00b128
+  listed_name: SafeInCloud
+  discovered_on: '2026-12-29'

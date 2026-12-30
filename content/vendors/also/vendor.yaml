@@ -1,0 +1,16 @@
+name: ALSO
+category: Distribution
+provisional: false
+csp_provider:
+  status: documented
+  regions: Europe
+  source: https://www.also.com/ec/cms5/en_1010/1010_central/ms-portal/find-a-partner/
+  checked: '2026-12-29'
+  note: Official portal invites indirect Microsoft partners into ALSO Cloud Marketplace.
+aliases:
+- ALSO Holding
+- ALSO Cloud Marketplace
+discovery:
+- source_id: csp-e64a3f247e3d
+  listed_name: ALSO
+  discovered_on: '2026-12-29'

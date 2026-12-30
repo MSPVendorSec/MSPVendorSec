@@ -1,0 +1,17 @@
+name: Cyclonis
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Cyclonis Password Manager
+  source: https://www.cyclonis.com/products/password-manager/encryption/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Cyclonis Password Manager
+aliases:
+- Cyclonis Password Manager
+discovery:
+- source_id: pw-ba8d25b0ec
+  listed_name: Cyclonis Password Manager
+  discovered_on: '2026-12-29'

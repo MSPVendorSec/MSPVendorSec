@@ -1,0 +1,17 @@
+name: Dropbox
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: historical
+  products: Dropbox Passwords
+  source: https://help.dropbox.com/installs/dropbox-passwords-discontinuation
+  checked: '2026-12-29'
+  note: Password-manager product discontinued; Dropbox itself remains a separate ongoing platform.
+product_hint: Dropbox Passwords
+aliases:
+- Dropbox Passwords
+discovery:
+- source_id: pw-119ba62963
+  listed_name: Dropbox Passwords
+  discovered_on: '2026-12-29'

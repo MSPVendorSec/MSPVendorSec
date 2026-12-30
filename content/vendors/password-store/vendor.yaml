@@ -1,0 +1,17 @@
+name: Password Store
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: documented
+  products: Password Store
+  source: https://www.passwordstore.org/
+  checked: '2026-12-29'
+  note: Command-line password store; avoid ambiguous bare pass alias.
+product_hint: Password Store
+aliases:
+- The Standard Unix Password Manager
+discovery:
+- source_id: pw-745f243dc8
+  listed_name: Password Store
+  discovered_on: '2026-12-29'

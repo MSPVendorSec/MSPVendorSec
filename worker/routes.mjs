@@ -6,6 +6,8 @@ const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Li
 const respond=(body,code=200,type='application/json; charset=utf-8',extra={})=>new Response(body,{status:code,headers:{...headers,'Content-Type':type,...extra}});
 const json=(obj,code=200)=>respond(JSON.stringify(obj),code);
 const norm=x=>String(x??'').trim().toLowerCase();
+const supplierIdentityScope=q=>/^(?:td[ -]+synnex|tech[ -]+data)(?:[ -]|$)/.test(q)?'td-synnex':/^synnex (?:australia|au)(?:[ -]|$)/.test(q)?'synnex-australia':/^synnex (?:new zealand|nz)(?:[ -]|$)/.test(q)?'synnex-new-zealand':null;
+
 const plainObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const known=(input,keys)=>{if(!plainObj(input)||Object.keys(input).some(k=>!keys.includes(k))) throw new Error('Invalid arguments.');return input;};
 const textArg=(value,name,max=160)=>{if(value===undefined||value===null)return '';if(typeof value!=='string'||value.length>max)throw new Error(name+' must be text under '+max+' characters.');return value.trim()};
@@ -19,11 +21,13 @@ const search=(input={})=>{
  if(scope&&!['security bulletin / incident','service status','trust / support'].includes(scope))throw new Error('Unknown notification scope.');
  const hosting=o.hosting
  if(hosting!==undefined&&!['cloud','self-hosted','both'].includes(hosting))throw new Error('Invalid hosting filter.')
+ const identityScope=supplierIdentityScope(q);
  const matches=directory.vendors.flatMap(v=>{
+  if(identityScope&&v.vendor_id!==identityScope)return [];
   if(hosting && !(hosting==='both'?v.profile?.hosting.length===2:v.profile?.hosting.includes(hosting)))return [];
   if(category&&norm(v.category)!==category)return [];if(verification&&v.route_status!==verification)return [];
   let channels=v.channels.filter(c=>!scope||norm(c.scope)===scope);
-  let vm=norm([v.vendor,v.vendor_id,v.products,v.category,...v.aliases].join(' ')).includes(q);
+  let vm=[v.vendor,v.vendor_id,v.products,v.category,...v.aliases,...(v.csp_provider?['Microsoft CSP distributor indirect provider Tier 2 T2',v.csp_provider.status,v.csp_provider.regions]:[]),...(v.password_manager?['Password manager password vault credential vault',v.password_manager.kind,v.password_manager.status,v.password_manager.products]:[])].some(value=>norm(value).includes(q));
   if(q&&!vm)channels=channels.filter(c=>norm([c.label,c.url,c.scope,c.method,c.note,c.recipient].join(' ')).includes(q));
   if(v.route_status==='needs_review')return !scope&&(!q||vm)?[{...v,channels:[]}]:[];return channels.length?[{...v,channels}]:[];
  }).sort((a,b)=>a.vendor.localeCompare(b.vendor));
@@ -35,7 +39,9 @@ function matchStack(names){
   const n=norm(name);
   const direct=directory.vendors.filter(v=>norm(v.vendor)===n||norm(v.vendor_id)===n);
   const exact=direct.length?direct:directory.vendors.filter(v=>v.aliases.some(k=>norm(k)===n));
-  const candidates=exact.length?exact:directory.vendors.filter(v=>norm([v.vendor,v.vendor_id,v.products,...v.aliases].join(' ')).includes(n)).slice(0,8);
+  // Match within a field, not across adjacent alias/name fields. Explicit TD/Tech Data descriptions cannot fall back to the unrelated Synnex distributor.
+  const identityScope=supplierIdentityScope(n);
+  const candidates=exact.length?exact:directory.vendors.filter(v=>(!identityScope||v.vendor_id===identityScope)&&[v.vendor,v.vendor_id,v.products,...v.aliases].some(value=>norm(value).includes(n))).slice(0,8);
   return {input:name,status:exact.length===1?'exact':candidates.length?'candidate':'unknown',matches:candidates,explanation:exact.length===1?'Exact directory name or alias. Confirm the product and applicable route; needs_review or empty channels means no reviewed route yet.':candidates.length?'Possible matches only; verify before monitoring.':'No matching vendor. Do not infer that no notification route exists.'};
  });
 }

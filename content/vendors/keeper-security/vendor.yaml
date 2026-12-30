@@ -1,47 +1,79 @@
 name: Keeper Security
 category: Documentation / PAM
 aliases:
-  - Keeper
-  - Keeper PAM
-product_hint: Password manager / privileged access
+- Keeper
+- Keeper PAM
+- KeeperPAM
+- Keeper Password Manager
+- Keeper Enterprise
+- Keeper Enterprise Plus
+- Keeper Compliance
+- Keeper Compliance Reporting
+- Keeper Connection Manager
+- Keeper Secrets Manager
+- KeeperMSP
+- Keeper MSP
+product_hint: Password management (Enterprise and Enterprise Plus plan names); KeeperPAM, Connection Manager, Secrets Manager, Compliance Reporting and KeeperMSP
 channels:
-  - label: Security updates
-    url: https://trust.keeper.io/updates
-    scope: Security bulletin / incident
-    method: Subscribe (method not checked)
-    note: Trust updates include security notices and a subscription control.
-    channel_id: keeper-security-955ce10ec0
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: partially_verified
-  - label: Service status
-    url: https://keepersecurity.statuspage.io/
-    scope: Service status
-    method: Email; Slack; RSS; Atom
-    note: General status subscriptions.
-    channel_id: keeper-security-1517a18a62
-    recipient: null
-    review_date: 2026-12-29
-    evidence_type: public_primary_source
-    notification_delivery_tested: false
-    machine_feed_url: null
-    method_verification: documented
+- label: Security updates
+  url: https://trust.keeper.io/updates
+  scope: Security bulletin / incident
+  method: Subscribe (method not checked)
+  note: Trust updates include security notices and a subscription control.
+  channel_id: keeper-security-955ce10ec0
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: partially_verified
+- label: Service status
+  url: https://keepersecurity.statuspage.io/
+  scope: Service status
+  method: Email; Slack; RSS; Atom
+  note: General status subscriptions.
+  channel_id: keeper-security-1517a18a62
+  recipient: null
+  review_date: 2026-12-29
+  evidence_type: public_primary_source
+  notification_delivery_tested: false
+  machine_feed_url: null
+  method_verification: documented
 discovery:
-  - source_id: channelcon
-    listed_name: Keeper
-    discovered_on: 2026-12-29
-    listed_website: https://keepersecurity.com
-  - source_id: pax8-discount
-    listed_name: Keeper Security
-    discovered_on: 2026-12-29
-  - source_id: pax8-sponsors
-    listed_name: Keeper Security
-    discovered_on: 2026-12-29
-    logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-keeper-security.png
-  - source_id: mspvendors-az
-    listed_name: Keeper Security
-    discovered_on: 2026-12-29
-    profile_url: https://mspvendors.com/vendor/keepersecurity/
+- source_id: channelcon
+  listed_name: Keeper
+  discovered_on: 2026-12-29
+  listed_website: https://keepersecurity.com
+- source_id: pax8-discount
+  listed_name: Keeper Security
+  discovered_on: 2026-12-29
+- source_id: pax8-sponsors
+  listed_name: Keeper Security
+  discovered_on: 2026-12-29
+  logo_file: https://www.pax8beyond.com/wp-content/uploads/2026/04/beyond-logo-keeper-security.png
+- source_id: mspvendors-az
+  listed_name: Keeper Security
+  discovered_on: 2026-12-29
+  profile_url: https://mspvendors.com/vendor/keepersecurity/
+- source_id: pw-c753b70515
+  listed_name: Keeper Password Manager, KeeperPAM
+  discovered_on: '2026-12-29'
+- source_id: keeper-identity-suite
+  listed_name: Keeper Connection Manager, Keeper Secrets Manager
+  discovered_on: '2026-12-30'
+- source_id: keeper-identity-msp
+  listed_name: KeeperMSP, Keeper MSP
+  discovered_on: '2026-12-30'
+- source_id: keeper-identity-msp-plans
+  listed_name: Keeper Enterprise, Keeper Enterprise Plus
+  discovered_on: '2026-12-30'
+- source_id: keeper-identity-compliance
+  listed_name: Compliance Reports / Compliance Reporting add-on
+  discovered_on: '2026-12-30'
+password_manager:
+  kind: pam
+  status: documented
+  products: Keeper Password Manager (Enterprise and Enterprise Plus plan names), KeeperPAM, Keeper Connection Manager, Keeper Secrets Manager, Keeper Compliance Reporting, KeeperMSP
+  source: https://www.keepersecurity.com/security.html
+  checked: '2026-12-30'
+  note: 'These are separate product families, plan names, or add-ons under one vendor. Enterprise Plus is documented in historical MSP materials; current plan availability is unverified. Keeper Compliance resolves to the documented Compliance Reporting add-on for vendor lookup only. An exact match does not establish product-specific exposure or a tested notification subscription.'

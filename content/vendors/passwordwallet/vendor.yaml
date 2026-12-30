@@ -1,0 +1,17 @@
+name: PasswordWallet
+category: Documentation / PAM
+provisional: false
+password_manager:
+  kind: password_manager
+  status: lifecycle_unverified
+  products: PasswordWallet
+  source: https://www.selznick.com/products/passwordwallet/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: PasswordWallet
+aliases:
+- Selznick PasswordWallet
+discovery:
+- source_id: pw-7c6341fa51
+  listed_name: PasswordWallet
+  discovered_on: '2026-12-29'

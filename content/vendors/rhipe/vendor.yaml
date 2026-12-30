@@ -1,0 +1,16 @@
+name: rhipe
+category: Distribution
+provisional: true
+csp_provider:
+  status: historical_unverified
+  regions: Australia, New Zealand, APAC
+  source: https://clicklive.rhipe.com/AU-Net-new-Incentive-FY24.html
+  checked: '2026-12-29'
+  note: FY24 provider material identifies rhipe as an Australian indirect provider. Legacy Crayon group brand;
+    current legal relationship requires verification.
+aliases:
+- rhipe Australia
+discovery:
+- source_id: csp-9de9e6dfcf86
+  listed_name: rhipe
+  discovered_on: '2026-12-29'

@@ -1,0 +1,17 @@
+name: Samsung
+category: Network / cloud
+provisional: false
+password_manager:
+  kind: browser_os
+  status: documented
+  products: Samsung Pass
+  source: https://www.samsung.com/au/support/apps-services/what-does-samsung-pass-offer/
+  checked: '2026-12-29'
+  note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
+product_hint: Samsung Pass
+aliases:
+- Samsung Pass
+discovery:
+- source_id: pw-1c9b386ae4
+  listed_name: Samsung Pass
+  discovered_on: '2026-12-29'
