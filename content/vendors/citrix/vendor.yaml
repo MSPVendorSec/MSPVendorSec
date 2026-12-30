@@ -1,6 +1,5 @@
 name: Citrix
 category: Endpoint management
-product_hint: Citrix Endpoint Management cloud service
 aliases:
   - Citrix Endpoint Management
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Citrix
     discovered_on: 2026-12-30
     identity_reference: https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/
-channels: []
+channels:
+  - label: Citrix Cloud status
+    url: https://status.cloud.com/
+    scope: Service status
+    method: Status dashboard
+    note: Service updates and scheduled maintenance for Citrix Cloud, including Endpoint Management. A healthy dashboard cannot establish the security of a NetScaler appliance.
+    channel_id: citrix-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

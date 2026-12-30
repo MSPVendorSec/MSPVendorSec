@@ -23,7 +23,7 @@ export function researchPage(model,guide,prompt,js) {
         <label for="research-vendor">Vendor</label>
         <input type="text" id="research-vendor" list="vendor-names" placeholder="Search or enter a vendor" maxlength="100" autocomplete="off">
         <datalist id="vendor-names">${vendors.map(v=>`<option value="${esc(v.vendor)}" data-id="${v.vendor_id}"></option>`).join('')}</datalist>
-        <p class="research-existing" id="vendor-context"><a href="/incidents/#incident-stubs">Explore ${stubs.length} incident stubs</a></p>
+        <p class="research-existing" id="vendor-context">${stubs.length?`<a href="/incidents/#incident-stubs">Explore ${stubs.length} incident ${stubs.length===1?'stub':'stubs'}</a>`:'<a href="/#directory">Browse the directory for a vendor to research</a>'}</p>
         <label for="research-prompt" class="visually-hidden">Research prompt</label>
         <textarea id="research-prompt" readonly rows="5" data-pattern="${esc(prompt)}" data-origin="${esc(model.config.origin)}">${esc(prompt.replace('{{vendor}}','[vendor name]').replace('{{existing}}','Look up its existing directory entry.'))}</textarea>
         <div class="copy-actions"><button type="button" class="btn primary" id="copy-research">Copy prompt</button><a href="/llm.txt">Read llm.txt</a><span role="status" id="copy-result"></span></div>

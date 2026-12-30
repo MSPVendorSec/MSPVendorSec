@@ -2,7 +2,6 @@ name: Cisco
 category: Network / cloud
 aliases:
   - Cisco Systems, Inc.
-product_hint: Cisco, Meraki, Duo
 channels:
   - label: Security notifications
     url: https://sec.cloudapps.cisco.com/security/center/navigation.x?i=122

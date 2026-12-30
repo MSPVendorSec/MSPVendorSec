@@ -1,11 +1,23 @@
 name: Vercel
 category: Application platform
-product_hint: Next.js
 aliases:
   - Next.js
+  - ZEIT
 discovery:
   - source_id: msp-incidents-alerts
     listed_name: Vercel
     discovered_on: 2026-12-30
     identity_reference: https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw
-channels: []
+channels:
+  - label: Vercel security bulletins
+    url: https://vercel.com/kb/bulletin
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: Vercel publishes platform incident updates and framework advisories. Check whether the guidance covers self-hosted deployments.
+    channel_id: vercel-bulletins
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

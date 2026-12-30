@@ -45,14 +45,14 @@ export function comparison(model) {
   const manifest = yaml(file)
   valid('comparison',manifest,file)
   const vendors = manifest.vendors.map(id=>{
-    const vendor = model.top.find(v=>v.vendor_id===id)
+    const vendor = model.profiles.find(v=>v.vendor_id===id)
     assert(vendor,file+' needs an active profile for '+id)
     const path = 'content/vendors/'+id+'/response.md'
     return reviewFor(vendor,splitMarkdown(read(path),path),path)
   })
   return {title:manifest.title,version:model.config.version,
     updated:vendors.map(v=>v.checked).sort().at(-1),
-    method:'Selected public cases from different years and deployments. A notice date may differ from discovery. Severity describes the primary event, including when a vendor’s only role was an integration. Missing evidence leaves an open question. These cases do not establish a comparative security ranking.',
+    method:'Selected public cases from different years and deployments. A notice date may differ from discovery. Severity describes the primary event. A linked vendor may have experienced only a supplier disruption, integration impact or tool misuse. Missing evidence leaves an open question. These cases do not establish a comparative security ranking.',
     vendors}
 }
 

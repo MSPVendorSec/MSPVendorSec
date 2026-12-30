@@ -1,6 +1,5 @@
 name: Fortinet
 category: Network / cloud
-product_hint: FortiGate, FortiOS, FortiClient
 channels:
   - label: PSIRT advisories
     url: https://fortiguard.fortinet.com/psirt

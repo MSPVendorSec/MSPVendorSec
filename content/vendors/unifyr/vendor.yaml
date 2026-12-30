@@ -1,9 +1,23 @@
 name: Unifyr
 category: Partner management
-product_hint: Unifyr partner portals
+aliases:
+  - Zift Solutions
+  - ZiftONE
 discovery:
   - source_id: msp-incidents-summaries
     listed_name: Unifyr
     discovered_on: 2026-12-30
     identity_reference: https://status.unifyr.com/incidents/vvyl9b0fczth
-channels: []
+channels:
+  - label: Unifyr platform status
+    url: https://status.unifyr.com/
+    scope: Service status
+    method: Status page and email updates
+    note: Check regional restoration updates and individual partner portal availability separately.
+    channel_id: unifyr-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

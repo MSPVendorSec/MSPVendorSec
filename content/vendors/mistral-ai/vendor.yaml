@@ -1,6 +1,5 @@
 name: Mistral AI
 category: AI tools
-product_hint: Vibe cloud workspaces
 aliases:
   - Mistral Vibe
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Mistral AI
     discovered_on: 2026-12-30
     identity_reference: https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/
-channels: []
+channels:
+  - label: Mistral AI service status
+    url: https://status.mistral.ai/
+    scope: Service status
+    method: Status dashboard
+    note: Availability by service and region, including API disruptions. Check individual product notices for security guidance.
+    channel_id: mistral-ai-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

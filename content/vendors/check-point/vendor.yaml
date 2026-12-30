@@ -1,6 +1,18 @@
 name: Check Point
-category: Security / EDR
-provisional: true
+category: Network security
+channels:
+  - label: Check Point IPS advisories
+    url: https://advisories.checkpoint.com/security-advisories-subscription/
+    scope: Trust / support
+    method: Email advisory options
+    note: The IPS newsletter covers protection updates for threats. It does not cover every vulnerability in Check Point products.
+    channel_id: check-point-ips-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
 aliases:
   - Check Point Software
 discovery:

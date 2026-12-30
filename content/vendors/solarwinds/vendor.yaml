@@ -1,6 +1,5 @@
 name: SolarWinds
 category: IT operations
-product_hint: SolarWinds Incident Response
 aliases:
   - Squadcast
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: SolarWinds
     discovered_on: 2026-12-30
     identity_reference: https://www.solarwinds.com/trust-center/security-advisories/solarwinds-incident-response-december-2026-security-incident
-channels: []
+channels:
+  - label: SolarWinds security advisories
+    url: https://www.solarwinds.com/trust-center/security-advisories
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: Security notices and software fixes across the SolarWinds portfolio. Match the precise product before acting.
+    channel_id: solarwinds-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

@@ -23,3 +23,5 @@ sources:
 ---
 
 Unifyr said it had suspended the platform on 23 December to investigate a security incident. The date here marks the later report about Hornetsecurity. FrenchBreaches reported that Hornetsecurity notified partners. The portal was disabled for checks. Partners were advised to change their passwords when access returned and review other uses of those passwords. The cited notice did not establish access to customer mailboxes.
+
+At 03:25 EST on 30 December, Unifyr reported that the EU platform was available again. It expected the US region to follow and warned that individual portals and functions could still be unavailable.

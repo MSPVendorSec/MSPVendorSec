@@ -1,9 +1,20 @@
 name: Ringotel
 category: Communications
-product_hint: Ringotel cloud communications
 discovery:
   - source_id: msp-incidents-summaries
     listed_name: Ringotel
     discovered_on: 2026-12-30
     identity_reference: https://ringotelshell.statuspage.io/incidents/yy3z2qxl1zpc
-channels: []
+channels:
+  - label: Ringotel status
+    url: https://ringotelshell.statuspage.io/
+    scope: Service status
+    method: Status page and email updates
+    note: Service incidents and regional availability. Check which region serves each customer.
+    channel_id: ringotel-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

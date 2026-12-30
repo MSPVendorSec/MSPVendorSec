@@ -1,6 +1,18 @@
 name: Juniper Networks
 category: Network / cloud
-provisional: true
+channels:
+  - label: Session Smart security notices
+    url: https://www.juniper.net/documentation/us/en/software/session-smart-router/docs/about_security_policy/
+    scope: Security bulletin / incident
+    method: Mailing list guidance
+    note: Juniper documents a product-specific security mailing list for Session Smart. Check coverage separately for Junos.
+    channel_id: juniper-networks-session-smart
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
 aliases:
   - Junipernetworks
 discovery:

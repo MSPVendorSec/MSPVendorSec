@@ -1,9 +1,20 @@
 name: PointClickCare
 category: Healthcare software
-product_hint: Senior Care EHR
 discovery:
   - source_id: msp-incidents-summaries
     listed_name: PointClickCare
     discovered_on: 2026-12-30
     identity_reference: https://status.io/pages/incident/5294ba94eb31165352000040/6b2e45621c9a31195ed83157
-channels: []
+channels:
+  - label: PointClickCare SaaS status
+    url: https://status.pointclickcare.com/
+    scope: Service status
+    method: Status dashboard
+    note: Hosted service incidents by component. Some partner services have their own status sites.
+    channel_id: pointclickcare-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

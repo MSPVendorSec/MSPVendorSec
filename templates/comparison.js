@@ -1,74 +1,100 @@
-// The server renders all evidence. Only public vendor and case IDs enter a shared link.
+// The server renders the research. Read only known vendor and case IDs from shared links.
 {
-  const root = document.querySelector('#review')
-  const get = selector => root.querySelector(selector)
-  const controls = get('.compare-controls')
-  const [left,right] = root.querySelectorAll('.pair-picker select')
-  const picks = [...root.querySelectorAll('[data-pick]')]
-  const ids = picks.map(el=>el.dataset.pick)
-  const rows = [...root.querySelectorAll('.response-matrix tr'),get('.review-prompts')]
-  const narrow = matchMedia('(max-width: 900px)')
-  const initial = new URLSearchParams(location.search)
-  let focus = ids.find(id=>id===initial.get('focus'))
-  let pair = ids.includes(initial.get('left')) && ids.includes(initial.get('right')) &&
-    initial.get('left')!==initial.get('right')
-  function order() {
-    return focus ? [focus,...ids.filter(id=>id!==focus)] : ids
-  }
-  left.value = pair ? initial.get('left') : order()[0]
-  right.value = pair ? initial.get('right') : order()[1]
-  for (const el of picks) {
-    const id = initial.get(el.dataset.pick)
-    if ([...el.options].some(o=>o.value===id)) el.value=id
-    el.addEventListener('change',()=>{showCase(el); updateLink()})
-  }
+  const root=document.querySelector('#review')
+  const get=selector=>root.querySelector(selector)
+  const all=selector=>[...root.querySelectorAll(selector)]
+  const narrow=matchMedia('(max-width: 900px)')
+  const controls=get('.compare-controls')
+  const slots=all('[data-slot]')
+  const modes=all('[data-count]')
+  const picks=new Map(all('[data-pick]').map(el=>[el.dataset.pick,el]))
+  const ids=[...picks.keys()]
+  const defaults=ids.slice(0,slots.length)
+  const rows=[...all('.response-matrix tr'),get('.review-prompts')].map(row=>({
+    row, cells:new Map([...row.children].filter(el=>el.dataset.column||el.dataset.prompt)
+      .map(el=>[el.dataset.column||el.dataset.prompt,el]))
+  }))
+  const initial=new URLSearchParams(location.search)
+  const focus=initial.get('focus')
+  const requested=slots.map(el=>initial.get(el.dataset.slot))
+  while(requested.length && requested.at(-1)===null) requested.pop()
+  const explicit=requested.length>=2 && new Set(requested).size===requested.length &&
+    requested.every(id=>picks.has(id))
+  const start=explicit?requested:picks.has(focus)?[focus]:[]
+  // Keep unused choices when switching layouts and make every column distinct.
+  let order=[...new Set([...start,...defaults])].slice(0,slots.length)
+  let count=explicit?requested.length:null
+  let offset=0
+  const width=()=>count??(narrow.matches?2:slots.length)
   function showCase(el) {
-    const id = el.dataset.pick
-    for (const part of root.querySelectorAll('[data-column="'+id+'"] [data-case]')) {
-      part.hidden = part.dataset.case!==el.value
+    for (const {cells} of rows) {
+      for (const part of cells.get(el.dataset.pick).querySelectorAll('[data-case]')) {
+        part.hidden=part.dataset.case!==el.value
+      }
     }
   }
+  for (const [key,el] of picks) {
+    const value=initial.get(key)
+    if ([...el.options].some(o=>o.value===value)) el.value=value
+    else el.selectedIndex=0
+    showCase(el)
+    el.addEventListener('change',()=>{showCase(el); updateLink()})
+  }
   function updateLink() {
-    const query = new URLSearchParams()
-    if (pair || narrow.matches) {
-      query.set('left',left.value)
-      query.set('right',right.value)
-    } else if (focus) query.set('focus',focus)
-    for (const el of picks) if (el.selectedIndex>0) query.set(el.dataset.pick,el.value)
-    const url = location.pathname+(query.size?'?'+query:'')+location.hash
+    const query=new URLSearchParams()
+    const chosen=order.slice(0,width())
+    const original=chosen.every((id,i)=>id===defaults[i])
+    const changedCase=chosen.some(id=>picks.get(id).selectedIndex>0)
+    if (!original || count!==null || changedCase) {
+      chosen.forEach((id,i)=>query.set(slots[i].dataset.slot,id))
+      for (const id of chosen) {
+        const el=picks.get(id)
+        if (el.selectedIndex>0) query.set(id,el.value)
+      }
+    }
+    const url=location.pathname+(query.size?'?'+query:'')+location.hash
     if (url!==location.pathname+location.search+location.hash) history.replaceState(null,'',url)
     get('#share-review').textContent='Copy link'
     get('#review-status').textContent=''
   }
   function render() {
-    const two = pair || narrow.matches
-    const shown = two ? [left.value,right.value] : order()
-    for (const [el,other] of [[left,right],[right,left]]) {
-      for (const opt of el.options) opt.disabled=opt.value===other.value
+    const size=width()
+    if(!narrow.matches || size===2) offset=0
+    const shown=order.slice(offset,narrow.matches?offset+2:size)
+    get('.mode-switch').hidden=narrow.matches || slots.length===2
+    for (const el of modes) el.setAttribute('aria-pressed',String(Number(el.dataset.count)===size))
+    const more=get('#switch-pair')
+    more.hidden=!narrow.matches || size<=2
+    more.textContent=offset?'Show first two':'Show last two'
+    for(const el of slots) get('#vendor-pickers').append(el)
+    for(const {row,cells} of rows) {
+      for(const [id,cell] of cells) cell.hidden=!shown.includes(id)
+      for(const id of shown) row.append(cells.get(id))
     }
-    get('.pair-picker').hidden = !two
-    get('.mode-switch').hidden = narrow.matches || ids.length===2
-    get('#show-all').setAttribute('aria-pressed',String(!two))
-    get('#show-pair').setAttribute('aria-pressed',String(two))
-    for (const row of rows) {
-      const items = [...row.children].filter(c=>c.dataset.column || c.dataset.prompt)
-      const cells = new Map(items.map(el=>[el.dataset.column || el.dataset.prompt,el]))
-      for (const [id,cell] of cells) cell.hidden=!shown.includes(id)
-      for (const id of shown) row.append(cells.get(id))
+    for(const [i,id] of shown.entries()) {
+      const el=slots[offset+i]
+      el.value=id
+      for(const opt of el.options) opt.disabled=opt.value!==id && order.slice(0,size).includes(opt.value)
+      rows[0].cells.get(id).querySelector('.vendor-picker').append(el)
     }
-    root.style.setProperty('--columns',String(shown.length))
-    for (const el of picks) showCase(el)
     updateLink()
   }
-  for (const el of [left,right]) el.addEventListener('change',()=>{pair=true; render()})
-  get('#show-pair').addEventListener('click',()=>{pair=true; render()})
-  get('#show-all').addEventListener('click',()=>{pair=false; render()})
+  for(const [i,el] of slots.entries()) el.addEventListener('change',()=>{
+    const other=order.indexOf(el.value)
+    if(other!==-1) order[other]=order[i]
+    order[i]=el.value
+    count=width()
+    render()
+    el.focus({preventScroll:true})
+    get('#review-status').textContent='Now comparing '+order.slice(0,count).map(id=>picks.get(id).dataset.name).join(', ')
+  })
+  for(const el of modes) el.addEventListener('click',()=>{count=Number(el.dataset.count); render()})
+  get('#switch-pair').addEventListener('click',()=>{offset=offset?0:width()-2; render()})
   get('#reset-review').addEventListener('click',()=>{
-    focus=null
-    pair=false
-    left.value=ids[0]
-    right.value=ids[1]
-    for (const el of picks) el.selectedIndex=0
+    order=[...defaults]
+    count=null
+    offset=0
+    for(const el of picks.values()) { el.selectedIndex=0; showCase(el) }
     render()
     get('#review-status').textContent='Comparison reset'
   })

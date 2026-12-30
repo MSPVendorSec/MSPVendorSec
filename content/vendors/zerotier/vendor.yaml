@@ -1,9 +1,20 @@
 name: ZeroTier
 category: Network / cloud
-product_hint: ZeroTier hosted network controllers
 discovery:
   - source_id: msp-incidents-summaries
     listed_name: ZeroTier
     discovered_on: 2026-12-30
     identity_reference: https://status.zerotier.com/posts/details/PEAUZTB
-channels: []
+channels:
+  - label: ZeroTier system status
+    url: https://status.zerotier.com/
+    scope: Service status
+    method: Status dashboard
+    note: Platform and network service updates. The status site requires JavaScript. Check whether the notice concerns hosted controllers.
+    channel_id: zerotier-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

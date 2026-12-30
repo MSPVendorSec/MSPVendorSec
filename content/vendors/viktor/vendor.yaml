@@ -1,9 +1,20 @@
 name: Viktor
 category: Integration / automation
-product_hint: Pipedream-backed integrations
 discovery:
   - source_id: msp-incidents-alerts
     listed_name: Viktor
     discovered_on: 2026-12-30
     identity_reference: https://status.getviktor.com/incident/1145632
-channels: []
+channels:
+  - label: Viktor service status
+    url: https://status.getviktor.com/
+    scope: Service status
+    method: Status page and email updates
+    note: Availability and incident updates for Viktor. Third-party connections can recover on a different schedule.
+    channel_id: viktor-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

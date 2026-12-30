@@ -43,6 +43,9 @@ profile:
   additionalProperties: false
   required: [entity, primary_use, since, base, age_basis, checked, company_sources, hosting_note, hosting_sources, products, incident_review, summary]
   properties:
+    selection:
+      const: incident
+      description: Publish a reviewed incident vendor independently of its position in the MSP reach cohort.
     entity: { $ref: '#/$defs/text' }
     primary_use: { $ref: '#/$defs/text' }
     staff:
@@ -110,6 +113,9 @@ incident:
     integration_only:
       description: Vendor IDs linked solely through an integration with the affected service.
       $ref: '#/$defs/vendor_ids'
+    third_party_only:
+      description: Vendor IDs with indirect supplier or former parent impact in another vendor's incident.
+      $ref: '#/$defs/vendor_ids'
     misuse_only:
       description: Vendor IDs whose tools or names were misused during a different primary incident.
       $ref: '#/$defs/vendor_ids'
@@ -132,7 +138,6 @@ comparison:
     vendors:
       type: array
       minItems: 2
-      maxItems: 4
       uniqueItems: true
       items: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
 responseReview:

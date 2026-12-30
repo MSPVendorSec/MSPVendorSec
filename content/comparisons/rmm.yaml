@@ -4,3 +4,35 @@ vendors:
   - kaseya
   - ninjaone
   - n-able
+  - 1password
+  - adobe
+  - ansible
+  - barracuda
+  - cacti
+  - check-point
+  - cisco
+  - citrix
+  - dicker-data
+  - fortinet
+  - freshworks
+  - google
+  - ivanti
+  - juniper-networks
+  - microsoft
+  - mistral-ai
+  - palo-alto-networks
+  - pipedream
+  - pointclickcare
+  - ringotel
+  - solarwinds
+  - sonicwall
+  - synnex-australia
+  - synology
+  - teammate-technology
+  - trend-micro
+  - unifyr
+  - veeam
+  - vercel
+  - viktor
+  - vmware
+  - zerotier

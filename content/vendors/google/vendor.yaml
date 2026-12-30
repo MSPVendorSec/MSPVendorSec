@@ -1,6 +1,18 @@
 name: Google
 category: Network / cloud
-provisional: true
+channels:
+  - label: Google Cloud security bulletins
+    url: https://docs.cloud.google.com/support/bulletins
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: Security bulletins for Google Cloud services. Check Chrome release announcements separately for browser updates.
+    channel_id: google-cloud-bulletins
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
 discovery:
 - source_id: pax8-awards
   listed_name: Google
@@ -19,7 +31,6 @@ password_manager:
   source: https://support.google.com/chrome/answer/6208650
   checked: '2026-12-29'
   note: Official product identity evidence. This is not evidence of a currently tested notification subscription.
-product_hint: Google Password Manager / Chrome Password Manager
 aliases:
 - Google Password Manager
 - Chrome Password Manager

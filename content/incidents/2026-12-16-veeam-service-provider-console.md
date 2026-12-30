@@ -18,6 +18,8 @@ sources:
     url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073
   - label: Product security advisory
     url: https://www.veeam.com/kb4893
+  - label: Canadian Centre for Cyber Security, 17 Dec 2026
+    url: https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777
   - label: Field Effect on the Canadian warning
     url: https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities
 ---

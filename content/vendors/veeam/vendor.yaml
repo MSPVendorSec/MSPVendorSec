@@ -1,6 +1,5 @@
 name: Veeam
 category: Backup / recovery
-product_hint: Backup & Replication, SaaS backup
 reach:
   value: 12000
   qualifier: plus

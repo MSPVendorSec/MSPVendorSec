@@ -19,20 +19,34 @@ const json=async path=>(await get(path)).json()
 test('response cases, labels, citations and supplier questions agree across public views',async()=>{
   const report=await json('/compare.json')
   assert.deepEqual(report,comparison(model))
-  assert.deepEqual(report.vendors.map(v=>v.vendor_id),['connectwise','kaseya','ninjaone','n-able'])
+  const ids=report.vendors.map(v=>v.vendor_id)
+  assert.deepEqual(ids.slice(0,4),['connectwise','kaseya','ninjaone','n-able'])
+  assert.equal(new Set(ids).size,ids.length)
+  const researched=model.profiles.filter(v=>v.profile.selection==='incident')
+  assert(researched.length>=32)
+  for(const v of researched){
+    const review=report.vendors.find(r=>r.vendor_id===v.vendor_id)
+    assert(review && !v.incident_stub,v.vendor_id)
+    assert.deepEqual(review.cases.map(c=>c.event).filter(Boolean).sort(),v.profile.incidents.map(e=>e.id).sort(),v.vendor_id)
+  }
   const [home,page,md,checklist]=await Promise.all(['/','/compare/','/compare.md','/review-questions.md'].map(html))
   const seen=new Set()
   for(const v of report.vendors){
     const profile=vendors.get(v.vendor_id)
     assert(home.includes('/compare/?focus='+v.vendor_id))
-    assert((await html(profile.page_url)).includes('/compare/?focus='+v.vendor_id))
+    const vendorPage=await html(profile.page_url)
+    const vendorMd=await html('/vendors/'+v.vendor_id+'.md')
+    assert(vendorPage.includes('/compare/?focus='+v.vendor_id))
+    assert(vendorPage.includes(esc(v.question))&&vendorPage.includes(esc(v.request)))
+    assert(vendorMd.includes('## Incident response'))
     assert(page.includes('data-pick="'+v.vendor_id+'"'))
     for(const val of [v.question,v.request]){
       assert(page.includes(esc(val)))
       assert(md.includes(val))
       assert(checklist.includes(val))
     }
-    assert(v.cases.length>=2)
+    assert(v.cases.length>=(ids.slice(0,4).includes(v.vendor_id)?2:1))
+    assert((await html('/vendors/'+v.vendor_id+'.md')).includes('/compare/?focus='+v.vendor_id))
     for(const item of v.cases) {
       assert(page.includes('data-case="'+item.id+'"'))
       for(const key of Object.keys(fields)){
@@ -52,6 +66,9 @@ test('response cases, labels, citations and supplier questions agree across publ
         assert(page.includes('class="severity sev-'+event.severity+'"'))
         assert.equal(item.date,event.date)
         assert.equal(item.history_url,profile.page_url+'#'+event.id)
+        const target='/compare/?focus='+v.vendor_id+'&'+v.vendor_id+'='+item.event
+        assert(vendorPage.includes('href="'+esc(target)+'"'))
+        assert(vendorMd.includes(target))
         assert(page.includes(item.history_url))
         assert(md.includes(item.history_url))
         seen.add(item.event)
@@ -66,6 +83,32 @@ test('response cases, labels, citations and supplier questions agree across publ
   }
   assert(seen.size>=8)
   assert(report.vendors.some(v=>v.cases.some(c=>c.role==='precaution')))
+})
+
+test('the response draft reuses dated incident IDs, public citations and rejects incomplete reviews',()=>{
+  const input=readDirectory()
+  const preview=draft(['response','veeam'],input)
+  assert.equal(preview.file,'content/vendors/veeam/response.md')
+  const record=splitMarkdown(preview.content,preview.file)
+  const vendor=vendors.get('veeam')
+  assert.deepEqual(record.cases.map(c=>c.event),vendor.profile.incidents.map(e=>e.id))
+  for(const [i,item] of record.cases.entries())assert.deepEqual(item.sources,vendor.profile.incidents[i].sources)
+  assert.throws(()=>reviewFor(vendor,record,preview.file),/unfinished/)
+  assert.throws(()=>draft(['response','../unknown'],input),/lowercase/)
+  assert.throws(()=>draft(['response','missing-vendor'],input),/known vendor/)
+  assert(!input.vendors.some(v=>v.profile))
+})
+
+test('profile and incident links never present an empty stub queue',async()=>{
+  const stubs=model.directory.vendors.filter(v=>v.incident_stub)
+  for(const path of ['/','/incidents/','/research/']){
+    const page=await html(path)
+    assert.equal(page.includes('#incident-stubs'),Boolean(stubs.length))
+    assert(!page.includes('Explore 0 incident stubs'))
+  }
+  const social=await html('/vendors/n-able/')
+  assert(social.includes('indirect impact through another company'))
+  assert((await html('/vendors/solarwinds/')).includes('Compare this response'))
 })
 
 test('a comparison cannot borrow another vendor’s incident, repeat a case or omit evidence',()=>{
@@ -178,7 +221,7 @@ test('research workflow is read-only and the machine guide shares its source wit
   assert(!page.includes('<form')&&!/<script[^>]+src=/.test(page))
   for(const line of guide.split('\n').filter(l=>l.startsWith('## '))) assert(page.includes(esc(line.slice(3))))
   for(const v of vendors.values()) assert(page.includes('data-id="'+v.vendor_id+'"'))
-  assert((await html('/llms.txt')).includes('/research/llm.txt'))
+  assert((await html('/llms.txt')).includes(model.config.origin+'/llm.txt'))
   assert((await html('/')).includes('/research/'))
 })
 

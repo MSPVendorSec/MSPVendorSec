@@ -1,6 +1,5 @@
 name: Cacti
 category: Network monitoring
-product_hint: Cacti Core
 aliases:
   - Cacti Project
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Cacti
     discovered_on: 2026-12-30
     identity_reference: https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g
-channels: []
+channels:
+  - label: Cacti security advisories
+    url: https://github.com/Cacti/cacti/security/advisories/
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: The project publishes advisories for the Cacti repository. Review separately installed plugins as well.
+    channel_id: cacti-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

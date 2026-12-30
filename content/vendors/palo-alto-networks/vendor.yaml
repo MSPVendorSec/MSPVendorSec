@@ -1,6 +1,5 @@
 name: Palo Alto Networks
 category: Network security
-product_hint: PAN-OS
 aliases:
   - PAN-OS
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Palo Alto Networks
     discovered_on: 2026-12-30
     identity_reference: https://security.paloaltonetworks.com/CVE-2026-0342
-channels: []
+channels:
+  - label: Palo Alto Networks security advisories
+    url: https://security.paloaltonetworks.com/
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: Product advisories cover affected versions, fixes and updates. Use the specific product and release to check applicability.
+    channel_id: palo-alto-networks-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

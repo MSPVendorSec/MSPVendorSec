@@ -1,9 +1,20 @@
 name: Pipedream
 category: Integration / automation
-product_hint: Connect and Workflows
 discovery:
   - source_id: msp-incidents-summaries
     listed_name: Pipedream
     discovered_on: 2026-12-30
     identity_reference: https://status.pipedream.com/incidents/b0z0nrj3gdk9
-channels: []
+channels:
+  - label: Pipedream status
+    url: https://status.pipedream.com/
+    scope: Service status
+    method: Status page and email updates
+    note: Service incidents, restoration updates and maintenance. Check whether the notice covers Connect, Workflows or both.
+    channel_id: pipedream-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

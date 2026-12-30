@@ -1,6 +1,5 @@
 name: Ivanti
 category: Service management
-product_hint: Ivanti IT Service Management
 aliases:
   - Ivanti ITSM
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Ivanti
     discovered_on: 2026-12-30
     identity_reference: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
-channels: []
+channels:
+  - label: Ivanti security notifications
+    url: https://hub.ivanti.com/s/article/How-to-Subscribe-to-Ivanti-Notifications?language=en_US
+    scope: Security bulletin / incident
+    method: Email notification guidance
+    note: Ivanti describes email notifications through product forums. Select the forums relevant to each installation.
+    channel_id: ivanti-notification-guide
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

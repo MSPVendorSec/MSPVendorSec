@@ -1,6 +1,18 @@
 name: Trend Micro
 category: Security / EDR
-provisional: true
+channels:
+  - label: Trend Micro vulnerability response
+    url: https://success.trendmicro.com/en-US/vulnerability-response/
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: The vendor’s public response centre lists security bulletins and product versions. Regional notices may appear separately.
+    channel_id: trend-micro-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
 discovery:
 - source_id: pax8-discount
   listed_name: Trend Micro
@@ -19,7 +31,6 @@ password_manager:
   source: https://helpcenter.trendlife.com/en-us/article/tmka-20502
   checked: '2026-12-29'
   note: Legacy Password Manager ended; distinguish successor and associated product.
-product_hint: Trend Micro ID Protection / legacy Password Manager
 aliases:
 - Trend Micro Password Manager
 - Trend Micro ID Protection

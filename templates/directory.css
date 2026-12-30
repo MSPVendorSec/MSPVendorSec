@@ -145,6 +145,8 @@ h3{font-size:1.125rem;letter-spacing:-.018em}
 .lead h1,.profile-intro h1{margin:.42rem 0 .65rem}
 .lead .sub,.profile-intro>p:not(.eyebrow){font-size:1.08rem;line-height:1.56;max-width:43rem;color:var(--muted)}
 .lead .btn{color:var(--link);padding-inline:1rem}
+.profile-group h3{font-size:1.08rem;margin:1.25rem 0 .68rem;color:var(--ink);scroll-margin-top:6rem}
+.profile-group+.fineprint{margin-bottom:1.8rem}
 .rank-table{border:1px solid var(--line);border-radius:.72rem;overflow:hidden;background:white;font-variant-numeric:tabular-nums}
 .ranking{position:relative;display:grid;grid-template-columns:minmax(7.2rem,.78fr) minmax(10rem,1.22fr) 10rem minmax(10rem,1.33fr) 4.8rem;gap:1.15rem;align-items:center;padding:.75rem 1.25rem}
 .rank-head{background:var(--faint);font-size:.9rem;color:#3f5d52;font-weight:650}

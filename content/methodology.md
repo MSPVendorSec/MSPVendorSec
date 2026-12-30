@@ -10,7 +10,7 @@ For [CISA catalog entries](https://www.cisa.gov/known-exploited-vulnerabilities-
 
 ## How we compare incident responses
 
-We select public cases involving remote management products and their suppliers. The first case for each vendor involves the management tool or remote support service. Other cases show how the vendor handled a different product, third-party connection or precaution. The selection is illustrative. It cannot establish which vendor is safest.
+The comparison opens with four remote management vendors. Choose a different vendor or incident in each column to compare other services. Cases may involve a provider’s systems, exploitation of customer deployments, supplier impact or misuse of a tool. These distinctions matter when comparing what each vendor could control. The selection cannot establish which vendor is safest.
 
 Compare what the vendor disclosed, how it contained the problem, what the customer needed to do to recover and what evidence followed. We give dates for specific milestones when available. Discovery, a public notice, a private customer warning and service restoration can occur at different times. A promised report leaves an open question until we can verify the findings. A restored service can still require action in each client environment.
 
@@ -43,7 +43,9 @@ The vendor filter shows available options across reviewed products. The incident
 
 ## How we choose profiles
 
-We screen the directory for evidence that a company serves MSPs directly. The shortlist covers tools for managing multiple clients, cloud marketplaces, and specialist services that MSPs deliver or use to run their business. These include managed security, wholesale communications, backup, documentation and billing. A general reseller programme alone is insufficient. We group related brands where one profile covers their products. Brand entries can still have their own notification channels.
+The directory has two groups of full profiles. The first prioritises MSP-focused vendors by reach. The second lists additional vendors alphabetically when a documented incident warrants a review for MSPs. An incident review can cover a supplier or a general-purpose product used by MSPs. This group has no reach rank and does not change the order of the first group.
+
+For the first group we screen the directory for evidence that a company serves MSPs directly. The shortlist covers tools for managing multiple clients, cloud marketplaces, and specialist services that MSPs deliver or use to run their business. These include managed security, wholesale communications, backup, documentation and billing. A general reseller programme alone is insufficient. We group related brands where one profile covers their products. Brand entries can still have their own notification channels.
 
 We prioritise **MSP organisation counts**. A figure may come from a vendor, an attributed estimate or observed adoption of open-source software. It can refer to a particular region, a product, an earlier period or unpaid users. Check the scope and source before comparing two companies. Providers can use more than one platform.
 

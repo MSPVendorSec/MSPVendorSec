@@ -1,6 +1,5 @@
 name: Freshworks
 category: Service desk
-product_hint: Freshdesk
 aliases:
   - Freshdesk
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Freshworks
     discovered_on: 2026-12-30
     identity_reference: https://support.freshdesk.com/support/solutions/articles/50000014592-freshdesk-security-notification-faq
-channels: []
+channels:
+  - label: Freshworks service status
+    url: https://status.freshworks.com/
+    scope: Service status
+    method: Status dashboard
+    note: Check the status of the relevant product and region. The public dashboard requires JavaScript.
+    channel_id: freshworks-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

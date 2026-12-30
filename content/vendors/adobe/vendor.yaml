@@ -1,6 +1,5 @@
 name: Adobe
 category: Content management
-product_hint: Adobe Experience Manager
 aliases:
   - Adobe Experience Manager
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Adobe
     discovered_on: 2026-12-30
     identity_reference: https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html
-channels: []
+channels:
+  - label: Adobe security bulletins
+    url: https://helpx.adobe.com/security.html
+    scope: Security bulletin / incident
+    method: Advisory list and notification guidance
+    note: Product security updates and subscription information for Adobe products. Check the product and version in each bulletin.
+    channel_id: adobe-bulletins
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

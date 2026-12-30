@@ -91,12 +91,13 @@ export function valid(name, value, file) {
   if (name === 'incident') {
     assert(value.checked >= value.date, file + ' review predates event')
     unique(value.sources.map(s=>s.url),file)
-    const indirect = [...(value.integration_only ?? []), ...(value.misuse_only ?? [])]
+    const indirect = [...(value.integration_only ?? []), ...(value.misuse_only ?? []), ...(value.third_party_only ?? [])]
     if (indirect.length) {
       unique(indirect, file+' indirect roles')
       assert(indirect.every(id=>Object.hasOwn(value.affects,id)) &&
         indirect.length < Object.keys(value.affects).length,
-        file+' integration_only and misuse_only together must name a proper subset of affects')
+        file+' indirect roles together must name a proper subset of affects')
+      assert(!value.third_party_only || value.kind!=='third-party', file+' third_party_only requires a different primary kind')
       assert(!value.misuse_only || value.kind!=='misuse', file+' misuse_only requires a different primary kind')
     }
   }
@@ -106,6 +107,7 @@ export function valid(name, value, file) {
 export function vendorRole(event,id) {
   if (event.integration_only?.includes(id)) return 'integration'
   if (event.misuse_only?.includes(id)) return 'misuse'
+  if (event.third_party_only?.includes(id)) return 'third-party'
   return event.kind
 }
 
@@ -209,7 +211,7 @@ export function selectEvents(records, known, active) {
 export function assemble({config,discovery,vendors,rankings}) {
   const top = rankings.slice(0,config.profile_limit)
   assert(top.length===config.profile_limit,'Too few eligible vendors. Check reach or profile_limit')
-  const profiles = new Map(top.map(v=>[v.vendor_id,v]))
+  const additional = []
   const researched = new Set()
   const year=+config.review_date.slice(0,4)
   for (const v of vendors) {
@@ -223,18 +225,21 @@ export function assemble({config,discovery,vendors,rankings}) {
     const p=splitMarkdown(read(file),file)
     valid('profile',p,file)
     researched.add(v.vendor_id)
-    if (!rank) continue
+    // Incident reviews can earn a full page without a reach estimate or a place in the ranked cohort.
+    if (!rank && p.selection!=='incident') continue
+    if (!rank) additional.push(v)
     assert(p.since<=year,file+' company starts after directory date')
-    v.profile={...p,hosting:hostingOptions(p.products),rank,age_years:year-p.since,age_as_of_year:year,incidents:[]}
+    v.profile={...p,hosting:hostingOptions(p.products),rank:rank||null,age_years:year-p.since,age_as_of_year:year,incidents:[]}
     v.products=p.products.flatMap(g=>g.names).join(', ')
   }
+  const profiles = [...top,...additional.sort((a,b)=>a.vendor.localeCompare(b.vendor,'en',{sensitivity:'base'}))]
   // Keep each brand's notice channels intact. Only an unambiguous profile
   // alias can point a second directory listing to a shared history.
   const normalise=s=>s.trim().toLowerCase()
   for (const v of vendors) {
     if (v.profile) continue
     const keys=[normalise(v.vendor),normalise(v.vendor_id)]
-    const related=top.filter(p=>p.aliases.some(a=>keys.includes(normalise(a))))
+    const related=profiles.filter(p=>p.aliases.some(a=>keys.includes(normalise(a))))
     if (related.length===1) v.related_profile_id=related[0].vendor_id
   }
   const records=list('content/incidents').map(name=>{
@@ -249,7 +254,7 @@ export function assemble({config,discovery,vendors,rankings}) {
   // A first incident needs only a public vendor identity. Preserve the
   // existing retention rule for profiles that have fallen out of the cohort.
   const known=new Map(vendors.map(v=>[v.vendor_id,v]))
-  const inactive=[...researched].filter(id=>!profiles.has(id))
+  const inactive=[...researched].filter(id=>!known.get(id).profile)
   const active=new Set([...known.keys()].filter(id=>!inactive.includes(id)))
   const events=selectEvents(records,known,active)
   if(inactive.length)console.warn('Outside this build: '+inactive.join(', ')+'. Retained '+(records.length-events.length)+' other events in source.')
@@ -258,18 +263,21 @@ export function assemble({config,discovery,vendors,rankings}) {
     if (v.profile) v.profile.incidents.push(event)
     else if (active.has(id)) (v.incident_stub ??= {incidents:[]}).incidents.push(event)
   }
+  for (const v of profiles) if(v.profile.selection==='incident') {
+    assert(v.profile.incidents.length, v.vendor_id+' needs a published incident for its incident profile')
+  }
   const updated = [config.review_date,...events.map(e=>e.checked),...vendors.flatMap(v=>[v.checked,v.reach?.checked,v.profile?.checked,v.profile?.incident_review.checked])].filter(Boolean).sort().at(-1)
   const directory = {
     version:config.version, review_date:config.review_date, updated, coverage:config.coverage,
     vendors, schema_url:'/schema.json', discovery_sources:discovery,
-    profile_count:top.length, incident_count:events.length
+    profile_count:profiles.length, incident_count:events.length
   }
   const schema=yaml('contracts/schema.yaml')
   schema.$defs=structuredClone(defs)
   const def=schema.$defs.profile
   Object.assign(def.properties, {
     hosting:{type:'array',uniqueItems:true,items:{enum:['cloud','self-hosted']}},
-    rank:{type:'integer',minimum:1}, age_years:{type:'integer',minimum:0},
+    rank:{type:['integer','null'],minimum:1,description:'MSP selection rank, or null for a review outside that cohort.'}, age_years:{type:'integer',minimum:0},
     age_as_of_year:{type:'integer'}, incidents:{type:'array',items:{$ref:'#/$defs/incident'}}
   })
   def.required.push('hosting','rank','age_years','age_as_of_year','incidents')
@@ -281,5 +289,5 @@ export function assemble({config,discovery,vendors,rankings}) {
   Object.assign(schema.properties,{updated:{$ref:'#/$defs/date'},profile_count:{type:'integer'},incident_count:{type:'integer'}})
   const check=ajv.compile(schema)
   assert(check(directory),ajv.errorsText(check.errors))
-  return {directory,top,rankings,events,schema,config}
+  return {directory,top,profiles,rankings,events,schema,config}
 }

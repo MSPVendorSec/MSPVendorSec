@@ -25,11 +25,22 @@ const search=listed.result.tools.find(t=>t.name==='search_vendor_sources')
 assert.deepEqual(search.inputSchema.properties.hosting.enum,hostingChoices)
 for(const hosting of hostingChoices){
   const expected=d.vendors.filter(v=>hosting==='both'?v.profile?.hosting.length===2:v.profile?.hosting.includes(hosting)).map(v=>v.vendor_id).sort()
-  const rest=await (await get('/api/v1/vendors?hosting='+hosting+'&limit=100')).json()
-  const mcp=await call('search_vendor_sources',{hosting,limit:100})
-  for(const response of [rest,mcp]){
-    assert.equal(response.total_matching_vendors,expected.length)
-    assert.deepEqual(response.vendors.map(v=>v.vendor_id).sort(),expected)
+  const limit=50
+  for(const page of [
+    async offset=>(await get('/api/v1/vendors?hosting='+hosting+'&limit='+limit+'&offset='+offset)).json(),
+    offset=>call('search_vendor_sources',{hosting,limit,offset})
+  ]){
+    const found=[]
+    let offset=0
+    do{
+      const result=await page(offset)
+      assert.equal(result.total_matching_vendors,expected.length)
+      assert.equal(result.offset,found.length)
+      found.push(...result.vendors.map(v=>v.vendor_id))
+      assert(result.next_offset===null || result.next_offset>offset && result.next_offset<expected.length)
+      offset=result.next_offset
+    }while(offset!==null)
+    assert.deepEqual(found.sort(),expected)
   }
 }
 for(const filter of ['hosting=cloud&hosting=self-hosted','hosting=','hosting=unknown','hosting=saas'])assert.equal((await get('/api/v1/vendors?'+filter)).status,400)

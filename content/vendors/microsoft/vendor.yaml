@@ -10,7 +10,6 @@ aliases:
 - Microsoft Password Manager
 - Microsoft Edge Password Manager
 - Edge Password Manager
-product_hint: Microsoft 365, Entra, Intune, Azure, Defender; Microsoft / Edge Password Manager
 channels:
 - label: MSRC Security Update Guide
   url: https://msrc.microsoft.com/update-guide

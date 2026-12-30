@@ -11,14 +11,26 @@ const get=(path,method='GET')=>app.fetch(new Request(root+path,{method}))
 const json=async path=>(await get(path)).json()
 const model=assemble(readDirectory())
 const {vendors}=model.directory
-const full=new Map(model.top.map(v=>[v.vendor_id,v]))
+const full=new Map(model.profiles.map(v=>[v.vendor_id,v]))
 
 test('read-only search, matching, prompts and REST contracts', async()=>{await import('../scripts/test-agent-routes.mjs')})
 test('directory client in a DOM double',async()=>{await import('../scripts/test-directory-ui.mjs')})
 
 test('generated snapshot, comparison order and unique event export agree with content',async()=>{
   assert.deepEqual(await json('/vendors.json'),model.directory)
-  assert.deepEqual((await json('/profiles.json')).vendors,model.top)
+  assert.deepEqual((await json('/profiles.json')).vendors,model.profiles)
+  assert.equal(model.directory.profile_count,full.size)
+  assert.equal(full.size,model.profiles.length)
+  assert.deepEqual(model.profiles.slice(0,model.config.profile_limit),model.top)
+  const extras=model.profiles.slice(model.top.length)
+  assert(extras.length>=32)
+  for (const v of extras) {
+    assert.equal(v.profile.rank,null)
+    assert.equal(v.profile.selection,'incident')
+    assert(v.profile.incidents.length && !v.incident_stub)
+    assert.deepEqual(v.profile.incidents,model.events.filter(e=>Object.hasOwn(e.affects,v.vendor_id)))
+    assert.equal(v.profile.age_years,v.profile.age_as_of_year-v.profile.since)
+  }
   const {incidents}=await json('/incidents.json')
   assert.deepEqual(incidents,model.events)
   assert.equal(incidents.length,new Set(incidents.map(e=>e.id)).size)
@@ -36,6 +48,11 @@ test('generated snapshot, comparison order and unique event export agree with co
   }
   const prominent=await (await get('/')).text()
   const table=prominent.split('class="rank-table"')[1]
+  const extraTable=prominent.split('class="rank-table"')[2]
+  for (const v of extras) {
+    assert(!table.includes('href="'+v.page_url+'"'))
+    assert(extraTable.includes('href="'+v.page_url+'"'))
+  }
   let previous=-1
   for(const v of model.top){
     const pos=table.indexOf('href="'+v.page_url+'"')
@@ -137,7 +154,7 @@ test('offline guide has all featured profiles, citations and valid local targets
   assert.equal(ids.length,new Set(ids).size)
   for(const [,hash] of page.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(hash),hash)
   for(const v of vendors.filter(v=>v.profile||v.incident_stub)) assert(ids.includes(v.vendor_id))
-  assert.equal((page.match(/class="profile"/g)||[]).length,model.config.profile_limit)
+  assert.equal((page.match(/class="profile"/g)||[]).length,model.profiles.length)
 })
 
 test('a parent, mixed count or specialist with a larger number cannot displace a qualifying company',()=>{
@@ -153,6 +170,13 @@ test('a shared incident keeps one primary role and distinct indirect vendor role
   assert.equal(vendorRole(sample,'server'),'exploitation')
   assert.equal(vendorRole(sample,'tool'),'misuse')
   assert.equal(vendorRole(sample,'link'),'integration')
+  const indirect={...sample,third_party_only:['tool']}
+  assert.throws(()=>valid('incident',indirect,'collision.md'),/collision\.md/)
+  const shared=model.events.find(e=>e.id==='2020-12-solarwinds-msp-information')
+  assert.equal(vendorRole(shared,'solarwinds'),'vendor')
+  assert.equal(vendorRole(shared,'n-able'),'third-party')
+  assert.equal(model.events.filter(e=>e.id===shared.id).length,1)
+  assert(incidentCsv([shared]).trimEnd().endsWith(',,n-able'))
   for (const patch of [
     {misuse_only:['other']},{misuse_only:['tool','tool']},{misuse_only:[]},
     {misuse_only:['link']},{misuse_only:['tool','server']},{kind:'misuse'}
@@ -163,10 +187,10 @@ test('mixed incidents retain their primary event on the chart and identify tool 
   const index=await (await get('/incidents/')).text()
   const csv=await (await get('/incidents.csv')).text()
   const offline=read('preview/MSP-vendor-profiles.html')
-  assert(csv.split('\r\n')[0].endsWith(',misuse_only'))
+  assert(csv.split('\r\n')[0].endsWith(',misuse_only,third_party_only'))
   for (const event of model.events.filter(e=>e.misuse_only)) {
     const record=csv.split('\r\n').find(line=>line.startsWith(event.id+','))
-    assert(record?.endsWith(','+event.misuse_only.join(' | ')),event.id)
+    assert(record?.endsWith(','+event.misuse_only.join(' | ')+','+(event.third_party_only||[]).join(' | ')),event.id)
     const entries=index.split('<article class="index-entry"').slice(1)
       .map(part=>part.split('</article>')[0]).filter(row=>row.includes('/#'+event.id+'"'))
     const active=Object.keys(event.affects).filter(id=>full.has(id))
@@ -238,6 +262,9 @@ test('authoring helpers produce parseable, evidence-required drafts for valid ID
   const candidate=draft(['profile',a],options)
   const p=splitMarkdown(candidate.content,candidate.file)
   assert.equal(p.products[0].hosting,'FILL_ME')
+  assert.equal(p.selection,undefined)
+  const extra=draft(['profile','zerotier'],options)
+  assert.equal(splitMarkdown(extra.content,extra.file).selection,'incident')
   assert.equal(p.hosting_note,'FILL_ME')
   assert.equal(p.hosting_sources[0].url,'FILL_ME')
   assert.throws(()=>valid('profile',splitMarkdown(candidate.content,candidate.file),candidate.file),/unfinished/)
@@ -373,7 +400,7 @@ test('hosting evidence is required and portfolios reflect the reviewed product g
   assert.deepEqual(hostingOptions([{hosting:'self-hosted'},{hosting:'cloud'}]),['cloud','self-hosted'])
   assert.deepEqual(hostingOptions([{hosting:'unknown'},{hosting:'not-applicable'}]),[])
   const page=read('preview/MSP-vendor-profiles.html')
-  for(const v of model.top){
+  for(const v of model.profiles){
     const modes=new Set(v.profile.products.map(g=>g.hosting))
     const expected=['cloud','self-hosted'].filter(h=>modes.has('both')||modes.has(h))
     assert.deepEqual(v.profile.hosting,expected)
@@ -382,7 +409,7 @@ test('hosting evidence is required and portfolios reflect the reviewed product g
   }
   const csv=await (await get('/vendors.csv')).text()
   assert(csv.split('\r\n')[0].endsWith(',hosting_options'))
-  for(const v of model.top)assert(csv.split('\r\n').some(line=>line.startsWith(v.vendor_id+',')&&line.endsWith(','+v.profile.hosting.join(' | '))),v.vendor)
+  for(const v of model.profiles)assert(csv.split('\r\n').some(line=>line.startsWith(v.vendor_id+',')&&line.endsWith(','+v.profile.hosting.join(' | '))),v.vendor)
 })
 
 test('combined hosting and severity choices agree across HTML, counts, API and schema',async()=>{
@@ -426,7 +453,7 @@ test('combined hosting and severity choices agree across HTML, counts, API and s
 })
 
 test('A–Z jump links contain all profiles once and use the right page or local anchor',async()=>{
-  const ordered=[...model.top].sort((a,b)=>a.vendor.localeCompare(b.vendor,'en',{sensitivity:'base'}))
+  const ordered=[...model.profiles].sort((a,b)=>a.vendor.localeCompare(b.vendor,'en',{sensitivity:'base'}))
   for(const [html,offline] of [[await (await get('/')).text(),false],[read('preview/MSP-vendor-profiles.html'),true]]){
     const finder=html.split('class="profile-finder"')[1].split('</details>')[0]
     const links=[...finder.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])

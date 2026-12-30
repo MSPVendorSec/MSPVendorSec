@@ -1,6 +1,18 @@
 name: SonicWall
-category: Security / EDR
-provisional: true
+category: Network security
+channels:
+  - label: SonicWall PSIRT advisories
+    url: https://psirt.global.sonicwall.com/
+    scope: Security bulletin / incident
+    method: Public advisory list
+    note: Review affected product families, revisions and recommended updates in each advisory.
+    channel_id: sonicwall-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented
 discovery:
   - source_id: kaseya
     listed_name: SonicWall

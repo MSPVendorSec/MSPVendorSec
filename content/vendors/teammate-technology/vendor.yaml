@@ -1,6 +1,5 @@
 name: TeamMate Technology
 category: Communications
-product_hint: ConnecttoTeams API and provisioning portals
 aliases:
   - ConnecttoTeams
   - Teams Connector
@@ -9,4 +8,16 @@ discovery:
     listed_name: TeamMate Technology
     discovered_on: 2026-12-30
     identity_reference: https://status.connecttoteams.com/incidents/1p1qjgcr5z5p
-channels: []
+channels:
+  - label: Teams Connector status
+    url: https://status.connecttoteams.com/
+    scope: Service status
+    method: Status page and email updates
+    note: TeamMate posts updates on calling, messaging and provisioning components. Check which functions were affected.
+    channel_id: teammate-technology-status
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

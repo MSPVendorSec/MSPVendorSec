@@ -1,6 +1,5 @@
 name: Synology
 category: Storage / backup
-product_hint: DiskStation Manager and BeeStation OS
 aliases:
   - Synology DSM
 discovery:
@@ -8,4 +7,16 @@ discovery:
     listed_name: Synology
     discovered_on: 2026-12-30
     identity_reference: https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20
-channels: []
+channels:
+  - label: Synology product security advisories
+    url: https://www.synology.com/en-us/security/advisory
+    scope: Security bulletin / incident
+    method: Advisory list and RSS guidance
+    note: Synology lists product advisories with severity, status and revision dates and offers an RSS feed.
+    channel_id: synology-advisories
+    recipient: null
+    review_date: 2026-12-30
+    evidence_type: public_primary_source
+    notification_delivery_tested: false
+    machine_feed_url: null
+    method_verification: documented

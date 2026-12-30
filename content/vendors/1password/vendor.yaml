@@ -1,6 +1,5 @@
 name: 1Password
 category: Documentation / PAM
-product_hint: Password manager; 1Password
 channels:
 - label: Security incident update
   url: https://1password.com/blog/security-incident-root-cause-remediation-nov-2026

@@ -20,4 +20,4 @@ sources:
     url: https://status.getviktor.com/incident/1145632
 ---
 
-Pipedream traced access to its development environment on 2 December and to some workspaces the next day. It removed the access, revoked user keys and Connect client secrets, and restored Connect separately from Workflows. Viktor reported unavailable integrations and said Pipedream found no impact from the stolen keys on Viktor accounts.
+Pipedream traced unauthorised access to its development environment on 2 December and to some workspaces the next day. It revoked credentials and restored Connect on 10 December. On 11 December Viktor reported that most dependent integrations worked again, with exceptions for some applications and event triggers. It relayed Pipedream’s assessment that the stolen keys had not affected Viktor accounts. On 18 December Pipedream restored the export tool and announced early retirement of Workflows.
