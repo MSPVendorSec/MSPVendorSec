@@ -1,6 +1,7 @@
-version: "0.14"
+version: "0.15"
+origin: https://www.mspvendorsec.com
 review_date: 2026-12-29
 profile_limit: 100
 reach_scale_max: 50000
-coverage: Public vendor listings and notification routes with selected MSP profiles. Discovery shows
+coverage: Public vendor listings, notification routes, incident histories and selected MSP profiles. Incident stubs identify leads for further research. Discovery shows
   how a name was found. CSP distributor evidence includes regional and historical leads, not a complete live authorization roster. Password manager identity evidence includes MSP vaults, conventional password managers, browser and OS managers, stateless tools, adjacent PAM and secrets managers and clearly labelled historical products; it is not an exhaustive worldwide roster. Missing routes and incident records indicate limits in coverage.

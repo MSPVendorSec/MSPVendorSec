@@ -9,9 +9,11 @@ hosting_note: The attacks involved the plug-in running on customer-managed web h
 severity_reason: Successful exploitation could expose sensitive information held on the affected servers. The vendor did not establish how much information was taken.
 title: Attackers target access controls in the Acronis backup plug-in
 affects:
-  acronis: Acronis Backup plug-in for cPanel & WHM on Linux
-checked: 2026-12-29
+  acronis: Acronis Backup plug-in for cPanel & WHM on Linux · CVE-2026-87887
+checked: 2026-12-30
 sources:
+  - label: CISA exploitation record for CVE-2026-87887
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887
   - label: Acronis advisory SEC-12645
     url: https://security-advisory.acronis.com/advisories/SEC-12645
   - label: Canadian Centre for Cyber Security, AV26-1230

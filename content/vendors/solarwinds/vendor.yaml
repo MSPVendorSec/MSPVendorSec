@@ -1,0 +1,11 @@
+name: SolarWinds
+category: IT operations
+product_hint: SolarWinds Incident Response
+aliases:
+  - Squadcast
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: SolarWinds
+    discovered_on: 2026-12-30
+    identity_reference: https://www.solarwinds.com/trust-center/security-advisories/solarwinds-incident-response-december-2026-security-incident
+channels: []

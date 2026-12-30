@@ -1,0 +1,11 @@
+name: Synology
+category: Storage / backup
+product_hint: DiskStation Manager and BeeStation OS
+aliases:
+  - Synology DSM
+discovery:
+  - source_id: msp-incidents-alerts
+    listed_name: Synology
+    discovered_on: 2026-12-30
+    identity_reference: https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20
+channels: []

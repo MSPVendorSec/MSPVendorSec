@@ -12,8 +12,12 @@ hosting_note: Halo identified exploitation on self-hosted installations. It repo
 title: Halo confirms exploitation on unpatched self-hosted servers
 affects:
   halopsa: HaloPSA · self-hosted instances
-checked: 2026-12-29
+  cloudradial: Halo ticket synchronisation disrupted during the precautionary hosted shutdown
+integration_only: [cloudradial]
+checked: 2026-12-30
 sources:
+  - label: CloudRadial on affected ticket synchronisation
+    url: https://status.cloudradial.com/incident/1167918
   - label: Huntress observations, 28 December 2026
     url: https://www.huntress.com/blog/halo2shell-halopsa
   - label: Halo status updates, 27–28 December 2026

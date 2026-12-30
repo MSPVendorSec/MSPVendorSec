@@ -1,0 +1,11 @@
+name: Palo Alto Networks
+category: Network security
+product_hint: PAN-OS
+aliases:
+  - PAN-OS
+discovery:
+  - source_id: msp-incidents-alerts
+    listed_name: Palo Alto Networks
+    discovered_on: 2026-12-30
+    identity_reference: https://security.paloaltonetworks.com/CVE-2026-0342
+channels: []

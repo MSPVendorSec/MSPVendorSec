@@ -62,7 +62,9 @@ test('all HTML, Markdown, API and HEAD views resolve, cross-links agree and unkn
     const head=await get(v.page_url,'HEAD')
     assert.equal(head.status,200)
     assert.equal(await head.text(),'')
-    assert.equal(page.includes('id="history"'),!!v.profile)
+    assert.equal(page.includes('id="history"'),!!(v.profile||v.incident_stub))
+    assert(page.includes('/research/?vendor='+v.vendor_id))
+    assert(md.includes('/research/?vendor='+v.vendor_id))
     assert.equal(page.includes('id="products"'),!!v.profile)
     for(const c of v.channels) assert(md.includes(c.url))
     if(v.profile){
@@ -84,7 +86,16 @@ test('all HTML, Markdown, API and HEAD views resolve, cross-links agree and unkn
         assert(md.includes(v.profile.staff.source))
         assert(page.includes(v.profile.staff.size))
       }
-      for(const event of v.profile.incidents){
+    }
+    if(v.profile||v.incident_stub){
+      assert(!(v.profile&&v.incident_stub))
+      if(v.incident_stub){
+        assert(page.includes('Incident stub'))
+        assert(md.includes('Incident stub'))
+        assert(v.incident_stub.incidents.length>0)
+        assert.deepEqual(v.incident_stub.incidents,model.events.filter(e=>Object.hasOwn(e.affects,v.vendor_id)))
+      }
+      for(const event of (v.profile??v.incident_stub).incidents){
         assert(page.includes('id="'+event.id+'"'))
         const row=page.split('id="'+event.id+'"')[1].split('</article>')[0]
         const scope=event.affects[v.vendor_id]
@@ -101,7 +112,7 @@ test('all HTML, Markdown, API and HEAD views resolve, cross-links agree and unkn
         assert(md.includes('**Affected hosting · '))
         for(const source of event.sources) assert(md.includes(source.url))
       }
-      if(!v.profile.incidents.length) assert(page.includes('No qualifying public incident'))
+      if(v.profile&&!v.profile.incidents.length) assert(page.includes('No qualifying public incident'))
     } else if(v.related_profile_id){
       const group=full.get(v.related_profile_id)
       assert(group?.profile,v.vendor)
@@ -125,7 +136,7 @@ test('offline guide has all featured profiles, citations and valid local targets
   const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(ids.length,new Set(ids).size)
   for(const [,hash] of page.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(hash),hash)
-  for(const v of model.top) assert(ids.includes(v.vendor_id))
+  for(const v of vendors.filter(v=>v.profile||v.incident_stub)) assert(ids.includes(v.vendor_id))
   assert.equal((page.match(/class="profile"/g)||[]).length,model.config.profile_limit)
 })
 
@@ -209,7 +220,7 @@ test('one new file updates multiple histories without claiming a new general rev
   assert.deepEqual(selectEvents([event,privateHistory],all,active),[event])
   assert.deepEqual(selectEvents([event,privateHistory],all,all),[event,privateHistory])
   assert.equal(active.get(a).profile.incident_review.checked,'2001-01-01')
-  assert.throws(()=>selectEvents([privateHistory],active,active),/unprofiled/)
+  assert.throws(()=>selectEvents([privateHistory],active,active),/unknown vendor/)
 })
 
 test('authoring helpers produce parseable, evidence-required drafts for valid IDs only',()=>{
@@ -319,7 +330,12 @@ test('incident filtering combines impact, status and vendor without double count
       assert.deepEqual(scopedAndRated.incidents,v.profile.incidents.filter(x=>x.severity===e.severity&&x.status===e.status))
     }
   }
-  const listing=vendors.find(v=>!v.profile)
+  for(const v of vendors.filter(v=>v.incident_stub)){
+    const partial=await json(endpoint+'?vendor_id='+v.vendor_id)
+    assert.equal(partial.profile_reviewed,false)
+    assert.deepEqual(partial.incidents,v.incident_stub.incidents)
+  }
+  const listing=vendors.find(v=>!v.profile&&!v.incident_stub)
   if(listing){
     const unreviewed=await json(endpoint+'?vendor_id='+listing.vendor_id)
     assert.equal(unreviewed.profile_reviewed,false)

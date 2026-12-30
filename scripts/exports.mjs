@@ -54,19 +54,23 @@ export function vendorMarkdown(v,origin) {
       '',`Company and products checked ${p.checked}.`,'','## Security history','',
       `Reviewed ${p.incident_review.checked}. ${clean(p.incident_review.note)}`,'',refs(p.incident_review.sources))
     if (!p.incidents.length) lines.push('','No qualifying event found in the sources reviewed. Coverage may be incomplete.')
-    for (const e of p.incidents) {
-      lines.push('',`### ${e.date} · ${clean(e.title)}`,'',
-        `${e.id} · ${e.date_basis} date · ${e.integration_only?.includes(v.vendor_id)?'Integration only':vendorRole(e,v.vendor_id)} · ${e.status} · checked ${e.checked}`,
-        '',`**Severity · ${e.severity}** — ${clean(e.severity_reason)}`,
-        '',`**Affected hosting · ${hostingLabel(e.hosting)}** — ${clean(e.hosting_note)}`,
-        '',...Object.entries(e.affects).map(([id,name])=>`- ${cite(id,origin+'/vendors/'+id+'/')}${e.integration_only?.includes(id)?' (integration only)':e.misuse_only?.includes(id)?' (tool misuse)':''} · ${clean(name)}`),
-        '',e.summary,'',refs(e.sources))
-    }
+  } else if (v.incident_stub) {
+    lines.push('','## Security history','','Incident stub. These sourced records are a partial history. A full vendor review is still needed.')
+    if (v.products) lines.push('','Product context · '+clean(v.products))
   } else {
     if (v.related_profile_id) lines.push('','See the '+cite('related profile and incident history',origin+'/vendors/'+v.related_profile_id+'/')+'. Check each incident for the product involved.')
     else lines.push('','This entry has no detailed company or incident review.')
     if (v.products) lines.push('','Product or service context · '+clean(v.products))
   }
+  for (const e of (p??v.incident_stub)?.incidents??[]) {
+    lines.push('',`### ${e.date} · ${clean(e.title)}`,'',
+      `${e.id} · ${e.date_basis} date · ${e.integration_only?.includes(v.vendor_id)?'Integration only':vendorRole(e,v.vendor_id)} · ${e.status} · checked ${e.checked}`,
+      '',`**Severity · ${e.severity}** — ${clean(e.severity_reason)}`,
+      '',`**Affected hosting · ${hostingLabel(e.hosting)}** — ${clean(e.hosting_note)}`,
+      '',...Object.entries(e.affects).map(([id,name])=>`- ${cite(id,origin+'/vendors/'+id+'/')}${e.integration_only?.includes(id)?' (integration only)':e.misuse_only?.includes(id)?' (tool misuse)':''} · ${clean(name)}`),
+      '',e.summary,'',refs(e.sources))
+  }
+  lines.push('',cite('Contribute public research for '+v.vendor,origin+'/research/?vendor='+v.vendor_id))
   lines.push('','## Notification channels','')
   if (!v.channels.length) lines.push('No notification routes have been reviewed.')
   for (const c of v.channels) lines.push(
@@ -80,8 +84,13 @@ export function vendorMarkdown(v,origin) {
 export function agentIndex({config,top,directory,events}) {
   return `# MSP Security Notices
 
-${directory.vendors.length} vendors, ${top.length} detailed profiles and ${events.length} distinct documented events. Directory review ${config.review_date}. Latest record check ${directory.updated}. Some events concern integrations, tool misuse or affected deployments. Severity is an editorial assessment of the event. Status describes the evidence. The hosting tag on each incident concerns the environment involved. Product groups list available options. Empty results are coverage gaps.
+${directory.vendors.length} vendors, ${top.length} detailed profiles, ${directory.vendors.filter(v=>v.incident_stub).length} incident stubs and ${events.length} distinct documented events. Directory review ${config.review_date}. Latest record check ${directory.updated}. Some events concern integrations, tool misuse or affected deployments. Severity is an editorial assessment of the event. Status describes the evidence. The hosting tag on each incident concerns the environment involved. Product groups list available options. Empty results are coverage gaps.
 
+- [How to research a vendor](${config.origin}/research/llm.txt)
+- [Source review and alert dispositions](${config.origin}/coverage.json)
+- [Incident response comparison](${config.origin}/compare.md)
+- [Response evidence as JSON](${config.origin}/compare.json)
+- [Supplier review questions](${config.origin}/review-questions.md)
 - [Agent guide](${config.origin}/agent-guide.md)
 - [All vendor records](${config.origin}/vendors.json)
 - [MSP profile export](${config.origin}/profiles.json)

@@ -121,3 +121,47 @@ incident:
     checked: { $ref: '#/$defs/date' }
     sources: { $ref: '#/$defs/links' }
     summary: { $ref: '#/$defs/text' }
+
+# A comparison references the existing histories. Precautions never add incidents.
+comparison:
+  type: object
+  additionalProperties: false
+  required: [title, vendors]
+  properties:
+    title: { $ref: '#/$defs/text' }
+    vendors:
+      type: array
+      minItems: 2
+      maxItems: 4
+      uniqueItems: true
+      items: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
+responseReview:
+  type: object
+  additionalProperties: false
+  required: [summary, checked, question, request, cases]
+  properties:
+    summary: { $ref: '#/$defs/text' }
+    checked: { $ref: '#/$defs/date' }
+    question: { $ref: '#/$defs/text' }
+    request: { $ref: '#/$defs/text' }
+    cases:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required: [title, scope, disclosure, containment, recovery, follow_up, gap, sources]
+        oneOf:
+          - required: [event]
+          - required: [precaution_date]
+        properties:
+          event: { type: string, pattern: '^[0-9]{4}-[0-9]{2}-[a-z0-9-]+$' }
+          precaution_date: { $ref: '#/$defs/date' }
+          title: { $ref: '#/$defs/text' }
+          scope: { $ref: '#/$defs/text' }
+          disclosure: { $ref: '#/$defs/text' }
+          containment: { $ref: '#/$defs/text' }
+          recovery: { $ref: '#/$defs/text' }
+          follow_up: { $ref: '#/$defs/text' }
+          gap: { $ref: '#/$defs/text' }
+          sources: { $ref: '#/$defs/links' }

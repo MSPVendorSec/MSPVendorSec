@@ -1,3 +1,21 @@
+## Public information only
+
+Every published claim needs evidence readers can inspect without signing in. A public Zendesk help-centre article can document a vendor action. Private tickets, attachments, credentials, identifying customer material and restricted links are excluded. Check public access before proposing a correction in the [research guide](https://www.mspvendorsec.com/research/).
+
+An **incident stub** has a partial history supported by public sources. It can cover a linked service or misuse of a product. The rest of the company and incident review remains open. A **full profile** includes a broader review of company, product and incident evidence. Neither category guarantees complete coverage.
+
+We used [MSP Incidents](https://mspincidents.com/) to discover public leads and checked original advisories and reporting. The [dated source review](https://www.mspvendorsec.com/coverage/) maps each visible summary and alert to records or an exclusion reason. The site does not mirror a live feed. A report can cover more than one incident and several alerts can refer to one event.
+
+For [CISA catalog entries](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), the notice date can be when CISA recorded exploitation. The first attack may have happened much earlier. We group closely related issues addressed together and record distinct exploitation findings separately. An exploitation record describes a product or campaign. It is not a victim count. For sparse public evidence, the impact explanation separates the functionality at risk from losses actually reported.
+
+## How we compare incident responses
+
+We select public cases involving remote management products and their suppliers. The first case for each vendor involves the management tool or remote support service. Other cases show how the vendor handled a different product, third-party connection or precaution. The selection is illustrative. It cannot establish which vendor is safest.
+
+Compare what the vendor disclosed, how it contained the problem, what the customer needed to do to recover and what evidence followed. We give dates for specific milestones when available. Discovery, a public notice, a private customer warning and service restoration can occur at different times. A promised report leaves an open question until we can verify the findings. A restored service can still require action in each client environment.
+
+Every case links to public sources. The role describes the vendor’s involvement in that event. Misuse of an account or a precaution after a supplier incident cannot establish compromise of the vendor. Supplier precautions are excluded from incident totals. The review questions and evidence requests are our suggestions for buyers. Read the incident severity separately from the quality of the response.
+
 ## How we assess severity
 
 Each severity tag is our assessment of the **impact of one event** on the people and organisations involved. Read the vendor-specific scope alongside it. A critical incident at a service provider can involve a legitimate product without a breach of the software vendor.

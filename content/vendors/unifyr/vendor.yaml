@@ -1,0 +1,9 @@
+name: Unifyr
+category: Partner management
+product_hint: Unifyr partner portals
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Unifyr
+    discovered_on: 2026-12-30
+    identity_reference: https://status.unifyr.com/incidents/vvyl9b0fczth
+channels: []

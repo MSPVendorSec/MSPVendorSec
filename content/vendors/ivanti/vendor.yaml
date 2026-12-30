@@ -1,0 +1,11 @@
+name: Ivanti
+category: Service management
+product_hint: Ivanti IT Service Management
+aliases:
+  - Ivanti ITSM
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Ivanti
+    discovered_on: 2026-12-30
+    identity_reference: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+channels: []

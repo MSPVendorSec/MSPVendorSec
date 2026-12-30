@@ -1,0 +1,9 @@
+name: Viktor
+category: Integration / automation
+product_hint: Pipedream-backed integrations
+discovery:
+  - source_id: msp-incidents-alerts
+    listed_name: Viktor
+    discovered_on: 2026-12-30
+    identity_reference: https://status.getviktor.com/incident/1145632
+channels: []

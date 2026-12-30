@@ -1,0 +1,1369 @@
+# Frozen public review. Each link appears once. Use stable incident file IDs.
+checked: 2026-12-30
+source: https://mspincidents.com/
+expected: { summaries: 37, alerts: 250, kev: 32 }
+summaries:
+  - label: Auvik
+    source: https://mspincidents.com/incidents/auvik-2026-12
+    events: [2026-12-28-auvik-sign-in]
+  - label: HaloPSA
+    source: https://mspincidents.com/incidents/halopsa-2026-12
+    events: [2026-12-28-halo-self-hosted]
+  - label: Synnex Australia
+    source: https://mspincidents.com/incidents/synnex-australia-2026-12
+    events: [2026-12-27-synnex-australia-delegated-access]
+  - label: Rewst
+    source: https://mspincidents.com/incidents/rewst-2026-12
+    events: [2026-12-26-rewst-classic-us]
+  - label: Ansible Galaxy
+    source: https://mspincidents.com/incidents/ansible-galaxy-2026-12
+    events: [2026-12-26-ansible-galaxy]
+  - label: Simplesat
+    source: https://mspincidents.com/incidents/simplesat-2026-12
+    events: [2026-12-25-simplesat-connections]
+  - label: CloudRadial
+    source: https://mspincidents.com/incidents/cloudradial-2026-12
+    events: [2026-12-24-cloudradial-development, 2026-12-27-cloudradial-portal]
+  - label: MSPbots
+    source: https://mspincidents.com/incidents/mspbots-2026-12
+    events: [2026-12-25-mspbots-integrations]
+  - label: PaperCut
+    source: https://mspincidents.com/incidents/papercut-2026-12
+    events: [2026-12-24-papercut-ng-mf]
+  - label: Unifyr
+    source: https://mspincidents.com/incidents/unifyr-2026-12
+    events: [2026-12-28-hornetsecurity-unifyr]
+  - label: Freshdesk
+    source: https://mspincidents.com/incidents/freshdesk-2026-12
+    events: [2026-12-20-freshdesk-production]
+  - label: Dicker Data
+    source: https://mspincidents.com/incidents/dicker-data-2026-12
+    events: [2026-12-19-dicker-data-csp]
+  - label: ZeroTier
+    source: https://mspincidents.com/#zerotier-2026-12
+    events: [2026-12-18-zerotier-hosted-controllers]
+  - label: Ivanti ITSM
+    source: https://mspincidents.com/incidents/ivanti-itsm-2026-12
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - label: SonicWall SMA 1000
+    source: https://mspincidents.com/incidents/sonicwall-sma1000-2026-12
+    events: [2026-12-28-sonicwall-sma1000]
+  - label: Cacti
+    source: https://mspincidents.com/incidents/cacti-2026-11
+    events: [2026-11-29-cacti-monitoring]
+  - label: VMware vCenter
+    source: https://mspincidents.com/incidents/vmware-vcenter-2026-11
+    events: [2026-11-19-vcenter-november, 2026-12-15-vcenter-december]
+  - label: ConnectWise Australia
+    source: https://mspincidents.com/incidents/connectwise-australia-2026-12
+    events: [2026-12-26-australia-portal]
+  - label: PointClickCare
+    source: https://mspincidents.com/incidents/pointclickcare-2026-12
+    events: [2026-12-25-pointclickcare-senior-care]
+  - label: Zomentum
+    source: https://mspincidents.com/incidents/zomentum-2026-12
+    events: [2026-12-23-zomentum-integration-keys]
+  - label: Thread
+    source: https://mspincidents.com/incidents/thread-2026-12
+    events: [2026-12-20-thread-integration]
+  - label: Barracuda ESG
+    source: https://mspincidents.com/incidents/barracuda-esg-2026-12
+    events: [2026-11-10-barracuda-november, 2026-12-17-barracuda-december]
+  - label: Trend Micro
+    source: https://mspincidents.com/#trend-micro-2026-12
+    events: [2026-12-15-trend-micro-partner-portal]
+  - label: SolarWinds Incident Response
+    source: https://mspincidents.com/incidents/solarwinds-incident-response-2026-12
+    events: [2026-12-13-solarwinds-incident-response]
+  - label: TeamMate Technology
+    source: https://mspincidents.com/incidents/teammate-technology-2026-12
+    events: [2026-12-12-teammate-provisioning]
+  - label: Pipedream
+    source: https://mspincidents.com/incidents/pipedream-2026-12
+    events: [2026-12-02-pipedream-workspaces]
+  - label: Mistral Vibe
+    source: https://mspincidents.com/incidents/mistral-vibe-2026-11
+    events: [2026-11-03-mistral-vibe-sandboxes]
+  - label: FortiManager
+    source: https://mspincidents.com/incidents/fortinet-fortimanager-2026-12
+    events: [2026-12-10-fortimanager-access]
+  - label: Acronis Backup
+    source: https://mspincidents.com/incidents/acronis-backup-plugin-2026-12
+    events: [2026-12-04-acronis-cpanel-december]
+  - label: Veeam Service Provider Console
+    source: https://mspincidents.com/incidents/veeam-vspc-2026-12
+    events: [2026-12-16-veeam-service-provider-console]
+  - label: Ringotel
+    source: https://mspincidents.com/incidents/ringotel-2026-11
+    events: [2026-11-20-ringotel-regional-disruption]
+  - label: 1Password
+    source: https://mspincidents.com/incidents/1password-2026-11
+    events: [2026-11-19-1password-backend]
+  - label: N-able Mail Assure
+    source: https://mspincidents.com/incidents/n-able-mail-assure-2026-11
+    events: [2026-11-mail-assure-spamexperts]
+  - label: ScreenConnect
+    source: https://mspincidents.com/incidents/screenconnect-2026-11
+    events: [2026-11-11-screenconnect-extensions]
+  - label: N-able N-central
+    source: https://mspincidents.com/incidents/n-able-2026-11
+    events: [2026-11-n-central-and-integrations]
+  - label: MSP Process
+    source: https://mspincidents.com/incidents/msp-process-2026-11
+    events: [2026-11-07-msp-process-partner-access]
+  - label: ConnectWise Cloud Backup
+    source: https://mspincidents.com/incidents/connectwise-cloud-backup-2026-10
+    events: [2026-10-16-skykick-application-identities]
+
+# Alert dates are source publication or update dates, not occurrence dates.
+alerts:
+  - date: 2026-12-30
+    label: Auvik
+    type: status
+    source: https://mspincidents.com/alerts/a559e8091f44e7d04df288f9
+    events: [2026-12-28-auvik-sign-in]
+  - date: 2026-12-29
+    label: Citrix
+    type: blog
+    source: https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: PaperCut
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-29
+    label: HaloPSA, MSPbots
+    type: news
+    source: https://www.msspalert.com/brief/halopsa-and-mspbots-security-incidents-expose-managed-service-providers
+    events: [2026-12-28-halo-self-hosted, 2026-12-25-mspbots-integrations]
+  - date: 2026-12-29
+    label: Citrix
+    type: news
+    source: https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: PaperCut
+    type: blog
+    source: https://www.action1.com/blog/papercut-ng-and-mf-vulnerability-cve-2026-160619-cve-2026-160620/
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-29
+    label: Hornetsecurity / Vade, Unifyr
+    type: news
+    source: https://smtpedia.com/hornetsecurity-unifyr-partner-portal-security-incident-password-reset/
+    events: [2026-12-28-hornetsecurity-unifyr]
+  - date: 2026-12-29
+    label: Microsoft
+    type: news
+    source: https://www.thestack.technology/microsoft-tops-known-exploited-bugs-list-and-other-2026-kev-conclusions/
+    reason: commentary
+  - date: 2026-12-29
+    label: Citrix
+    type: news
+    source: https://therecord.media/citrix-cyberattack-breach-cloud
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: Ansible
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/
+    events: [2026-12-26-ansible-galaxy]
+  - date: 2026-12-29
+    label: HaloPSA
+    type: status
+    source: https://mspincidents.com/alerts/620341921959d8b8df18d6bb
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-29
+    label: Unifyr
+    type: status
+    source: https://mspincidents.com/alerts/c6c56dad88892cb246a205da
+    events: [2026-12-28-hornetsecurity-unifyr]
+  - date: 2026-12-29
+    label: Citrix
+    type: news
+    source: https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: HaloPSA
+    type: news
+    source: https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-29
+    label: SonicWall
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/
+    events: [2026-12-28-sonicwall-sma1000]
+  - date: 2026-12-29
+    label: PaperCut
+    type: news
+    source: https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-29
+    label: Ansible
+    type: news
+    source: https://securitybrief.com.au/story/lava-warns-on-ansible-galaxy-breach-after-zero-day
+    events: [2026-12-26-ansible-galaxy]
+  - date: 2026-12-29
+    label: Citrix
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: Zomentum
+    type: status
+    source: https://mspincidents.com/alerts/4c2976ac871045a834de376c
+    events: [2026-12-23-zomentum-integration-keys]
+  - date: 2026-12-29
+    label: Ansible
+    type: news
+    source: https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html
+    events: [2026-12-26-ansible-galaxy]
+  - date: 2026-12-29
+    label: PaperCut
+    type: news
+    source: https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-29
+    label: Citrix
+    type: news
+    source: https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html
+    events: [2026-12-24-citrix-endpoint-management]
+  - date: 2026-12-29
+    label: HaloPSA
+    type: news
+    source: https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-28
+    label: KaseyaOne, Simplesat
+    type: status
+    source: https://mspincidents.com/alerts/a8cb20b105adffdcc2691ee8
+    events: [2026-12-25-simplesat-connections]
+  - date: 2026-12-28
+    label: PaperCut
+    type: news
+    source: https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-28
+    label: Mistral AI
+    type: news
+    source: https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/
+    events: [2026-11-03-mistral-vibe-sandboxes]
+  - date: 2026-12-28
+    label: Mistral AI
+    type: news
+    source: https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html
+    events: [2026-11-03-mistral-vibe-sandboxes]
+  - date: 2026-12-28
+    label: Mistral AI
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/
+    events: [2026-11-03-mistral-vibe-sandboxes]
+  - date: 2026-12-28
+    label: Ivanti
+    type: status
+    source: https://mspincidents.com/alerts/adc83e375f84dd812556e2da
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-28
+    label: SonicWall
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-152654
+    events: [2026-12-28-sonicwall-sma1000]
+  - date: 2026-12-28
+    label: CloudRadial, Simplesat
+    type: status
+    source: https://mspincidents.com/alerts/43eeb558e9b26957b02a7135
+    events: [2026-12-25-simplesat-connections]
+  - date: 2026-12-28
+    label: KaseyaOne, Rewst
+    type: status
+    source: https://mspincidents.com/alerts/6a136ac3a821cb1f24509dc8
+    events: [2026-12-26-rewst-classic-us]
+  - date: 2026-12-28
+    label: HaloPSA
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-28
+    label: HaloPSA, MSPbots
+    type: news
+    source: https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/
+    events: [2026-12-28-halo-self-hosted, 2026-12-25-mspbots-integrations]
+  - date: 2026-12-28
+    label: Other MSP news
+    type: news
+    source: https://www.channelpronetwork.com/2026/12/28/unified-security-platform/
+    reason: commentary
+  - date: 2026-12-28
+    label: Ivanti
+    type: status
+    source: https://mspincidents.com/alerts/6ea0e86fb553baa7d7b6dbc2
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-28
+    label: HaloPSA
+    type: news
+    source: https://www.huntress.com/blog/halo2shell-halopsa
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-28
+    label: HaloPSA
+    type: news
+    source: https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-28
+    label: PointClickCare
+    type: status
+    source: https://mspincidents.com/alerts/e78bbcd103013b79f22bc33f
+    events: [2026-12-25-pointclickcare-senior-care]
+  - date: 2026-12-28
+    label: Rewst
+    type: blog
+    source: https://fieldeffect.com/blog/rewst-classic-us-security-incident
+    events: [2026-12-26-rewst-classic-us]
+  - date: 2026-12-28
+    label: CloudRadial
+    type: status
+    source: https://mspincidents.com/alerts/27ba842dfe6536d0ae9479fb
+    events: [2026-12-28-halo-self-hosted]
+  - date: 2026-12-27
+    label: CloudRadial
+    type: status
+    source: https://mspincidents.com/alerts/9d7b0ed5592d1caad10d7d12
+    events: [2026-12-27-cloudradial-portal]
+  - date: 2026-12-27
+    label: CloudRadial, Rewst
+    type: status
+    source: https://mspincidents.com/alerts/cb5efe94001ad03dacd98644
+    events: [2026-12-26-rewst-classic-us]
+  - date: 2026-12-26
+    label: Rewst
+    type: status
+    source: https://mspincidents.com/alerts/77c541b55b6fe8e0415b97d9
+    events: [2026-12-26-rewst-classic-us]
+  - date: 2026-12-26
+    label: KaseyaOne, MSPbots
+    type: status
+    source: https://mspincidents.com/alerts/339e3312d587693a939dbf65
+    events: [2026-12-25-mspbots-integrations]
+  - date: 2026-12-26
+    label: MSPbots
+    type: news
+    source: https://smtpedia.com/mspbots-breach-revoke-api-keys-microsoft-365-entra-apps/
+    events: [2026-12-25-mspbots-integrations]
+  - date: 2026-12-26
+    label: CloudRadial, Thread
+    type: status
+    source: https://mspincidents.com/alerts/406d6479eae86088c8bab8fe
+    events: [2026-12-20-thread-integration]
+  - date: 2026-12-25
+    label: CloudRadial, MSPbots
+    type: status
+    source: https://mspincidents.com/alerts/d41b9cdcce05631a1c35eb4b
+    events: [2026-12-25-mspbots-integrations]
+  - date: 2026-12-25
+    label: PaperCut
+    type: blog
+    source: https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities
+    events: [2026-12-24-papercut-ng-mf]
+  - date: 2026-12-25
+    label: CloudRadial
+    type: status
+    source: https://mspincidents.com/alerts/7ce47525e65851b5e7c30878
+    events: [2026-12-24-cloudradial-development]
+  - date: 2026-12-24
+    label: Microsoft
+    type: news
+    source: https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418
+    reason: advisory
+  - date: 2026-12-24
+    label: Microsoft
+    type: news
+    source: https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/
+    reason: advisory
+  - date: 2026-12-24
+    label: Microsoft
+    type: news
+    source: https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html
+    reason: advisory
+  - date: 2026-12-23
+    label: 1Password
+    type: blog
+    source: https://blacksmithinfosec.com/the-job-interview-that-breached-1password/
+    events: [2026-11-19-1password-backend]
+  - date: 2026-12-23
+    label: Ivanti
+    type: news
+    source: https://www.msspalert.com/brief/ivanti-suspends-cloud-services-following-ai-enabled-security-breach
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-23
+    label: Ivanti
+    type: news
+    source: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-23
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/5c31e32801438095392e06e1
+    reason: advisory
+  - date: 2026-12-23
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/3606e81ed784262a71962f79
+    reason: advisory
+  - date: 2026-12-22
+    label: Thread
+    type: status
+    source: https://mspincidents.com/alerts/846855423da3d7be20c9b07a
+    events: [2026-12-20-thread-integration]
+  - date: 2026-12-21
+    label: 1Password
+    type: news
+    source: https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews
+    events: [2026-11-19-1password-backend]
+  - date: 2026-12-21
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/a5b4ed85baa9cb62fd5a6f82
+    reason: advisory
+  - date: 2026-12-21
+    label: ConnectWise, Thread
+    type: advisory
+    source: https://mspincidents.com/alerts/66579a1173fb2a8d95aa52ea
+    events: [2026-12-20-thread-integration]
+  - date: 2026-12-21
+    label: Google
+    type: news
+    source: https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html
+    reason: demonstration
+  - date: 2026-12-21
+    label: Dicker Data
+    type: news
+    source: https://www.arnnet.com.au/article/4263580/dicker-datas-microsoft-csp-management-environments-breached.html
+    events: [2026-12-19-dicker-data-csp]
+  - date: 2026-12-21
+    label: Ivanti
+    type: status
+    source: https://mspincidents.com/alerts/6aa0903380daa567fe070b7a
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-21
+    label: Ivanti
+    type: status
+    source: https://mspincidents.com/alerts/6c1b61d48c0ad934dc6bc8cf
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-21
+    label: Ivanti
+    type: status
+    source: https://mspincidents.com/alerts/312cb6c38f129ac05639e370
+    events: [2026-12-21-ivanti-itsm-integrations]
+  - date: 2026-12-20
+    label: ConnectWise
+    type: advisory
+    source: https://mspincidents.com/alerts/eeb97374ed3cbcecf090b587
+    reason: advisory
+  - date: 2026-12-19
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/3384ff6cdef41cec3589867d
+    reason: advisory
+  - date: 2026-12-19
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/012ec31e5aa586b200a6bfb5
+    reason: advisory
+  - date: 2026-12-18
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/4d40889af0548a8dc1b1ac8e
+    reason: advisory
+  - date: 2026-12-18
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/fe7fe8fc7a1483eb747f5dc5
+    reason: advisory
+  - date: 2026-12-18
+    label: 1Password
+    type: news
+    source: https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662
+    events: [2026-11-19-1password-backend]
+  - date: 2026-12-18
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/5bdf42894e1ef3c46abaec55
+    reason: advisory
+  - date: 2026-12-18
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/abbecd663144c3068ce289dc
+    reason: advisory
+  - date: 2026-12-18
+    label: Pipedream
+    type: status
+    source: https://mspincidents.com/alerts/9b6adc3522e2e7b64f7f7c22
+    events: [2026-12-02-pipedream-workspaces]
+  - date: 2026-12-18
+    label: Acronis
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-152070
+    events: [2026-12-17-acronis-cpanel-pair]
+  - date: 2026-12-18
+    label: Acronis
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-152079
+    events: [2026-12-17-acronis-cpanel-pair]
+  - date: 2026-12-18
+    label: ConnectWise
+    type: advisory
+    source: https://mspincidents.com/alerts/44efb9637fd3c9937c0fdbca
+    reason: advisory
+  - date: 2026-12-18
+    label: HP
+    type: advisory
+    source: https://mspincidents.com/alerts/d6320f314847d6394a674216
+    reason: advisory
+  - date: 2026-12-17
+    label: Cisco
+    type: blog
+    source: https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web
+    events: [2026-12-16-cisco-firewall-vpn]
+  - date: 2026-12-17
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/92302ce8eb6143fa43239634
+    reason: advisory
+  - date: 2026-12-17
+    label: KaseyaOne, Google
+    type: status
+    source: https://mspincidents.com/alerts/d4c17b146a1311d04c3dcacf
+    reason: precaution
+  - date: 2026-12-17
+    label: KaseyaOne
+    type: status
+    source: https://mspincidents.com/alerts/3ee5e67dffa6c9292f0e8ca3
+    reason: precaution
+  - date: 2026-12-17
+    label: KaseyaOne, N-able
+    type: status
+    source: https://mspincidents.com/alerts/537fd294167dbbc18cd52fe7
+    events: [2026-11-n-central-and-integrations]
+  - date: 2026-12-17
+    label: Barracuda
+    type: blog
+    source: https://www.action1.com/blog/barracuda-email-security-gateway-vulnerability-cve-2026-151754/
+    events: [2026-12-17-barracuda-december]
+  - date: 2026-12-17
+    label: Cisco
+    type: blog
+    source: https://www.action1.com/blog/cisco-secure-firewall-asa-and-ftd-vulnerability-cve-2026-131524/
+    events: [2026-12-16-cisco-firewall-vpn]
+  - date: 2026-12-17
+    label: SonicWall
+    type: advisory
+    source: https://mspincidents.com/alerts/622a66d00ed3c7960a70c100
+    events: [2026-12-28-sonicwall-sma1000]
+  - date: 2026-12-17
+    label: Trend Micro
+    type: news
+    source: https://channelbuzz.ca/2026/12/the-buzz-google-cloud-widens-distributor-deals-for-smb-ai-trend-micro-confirms-partner-portal-breach-and-idc-says-price-hikes-absorb-40-of-2027-budget-growth-48624/
+    events: [2026-12-15-trend-micro-partner-portal]
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/03b40d9004f3589cb939a9ad
+    reason: advisory
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/48b420b43944fca44185e55e
+    reason: advisory
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/db4b92fba6ac97ca7c50fd10
+    reason: advisory
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/1d03bb6dbe76463908c34eae
+    reason: advisory
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/efa9bb3b4e1bc8166352b574
+    events: [2026-12-17-acronis-cpanel-pair]
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/ba5fd86962f6c240e2788399
+    reason: advisory
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/5b1d97ede9a17cd141660a6a
+    events: [2026-12-17-acronis-cpanel-pair]
+  - date: 2026-12-17
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/c63db62c1df064cd66a14532
+    reason: advisory
+  - date: 2026-12-17
+    label: Barracuda
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-151754
+    events: [2026-12-17-barracuda-december]
+  - date: 2026-12-16
+    label: Cisco
+    type: blog
+    source: https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd
+    events: [2026-12-16-cisco-firewall-vpn]
+  - date: 2026-12-16
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/047fec18d40c7a09258e8690
+    reason: advisory
+  - date: 2026-12-16
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/97603d14f97cb41cc2eb9de5
+    events: [2026-12-16-cisco-firewall-vpn]
+  - date: 2026-12-16
+    label: Google
+    type: blog
+    source: https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical
+    reason: advisory
+  - date: 2026-12-16
+    label: SonicWall
+    type: advisory
+    source: https://mspincidents.com/alerts/faebafda515baca8950b2e2a
+    reason: advisory
+  - date: 2026-12-16
+    label: Veeam
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-58072
+    events: [2026-12-16-veeam-service-provider-console]
+  - date: 2026-12-16
+    label: Veeam
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-58073
+    events: [2026-12-16-veeam-service-provider-console]
+  - date: 2026-12-16
+    label: Fortinet
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-142383
+    events: [2026-12-16-fortiweb-administration]
+  - date: 2026-12-16
+    label: Google
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2024-3157
+    events: [2026-12-16-chromium-compositing]
+  - date: 2026-12-16
+    label: Vercel
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2025-29927
+    events: [2026-12-16-nextjs-middleware]
+  - date: 2026-12-16
+    label: Adobe
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2025-54249
+    events: [2026-12-16-experience-manager-requests]
+  - date: 2026-12-16
+    label: Cisco
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-131524
+    events: [2026-12-16-cisco-firewall-vpn]
+  - date: 2026-12-16
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-145705
+    events: [2026-12-16-windows-http-memory]
+  - date: 2026-12-16
+    label: Comet Backup
+    type: advisory
+    source: https://mspincidents.com/alerts/1cba37224e2a8450b2a840c9
+    reason: advisory
+  - date: 2026-12-16
+    label: Comet Backup
+    type: advisory
+    source: https://mspincidents.com/alerts/d5a33190e15a149f0e100a85
+    reason: advisory
+  - date: 2026-12-15
+    label: VMware
+    type: news
+    source: https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858
+    events: [2026-12-15-vcenter-december]
+  - date: 2026-12-15
+    label: Microsoft
+    type: news
+    source: https://www.theregister.com/security/2026/12/15/nemesiis-worm-comes-alive-hunts-and-infects-unpatched-microsoft-iis-servers/5316807
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-15
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/ac77349f853676ef76319fcd
+    reason: advisory
+  - date: 2026-12-15
+    label: VMware
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-123903
+    events: [2026-12-15-vcenter-december]
+  - date: 2026-12-15
+    label: HP
+    type: advisory
+    source: https://mspincidents.com/alerts/67393987a07adc5f338365a1
+    reason: advisory
+  - date: 2026-12-14
+    label: Addigy
+    type: status
+    source: https://mspincidents.com/alerts/0c27fd79b00ace4f94093873
+    events: [2026-12-10-addigy-registration]
+  - date: 2026-12-14
+    label: Microsoft
+    type: news
+    source: https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-14
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/135bf3302509ffd24eaccea6
+    reason: advisory
+  - date: 2026-12-14
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/f1ee003a3e80a617000c5188
+    events: [2026-12-10-pan-os-sign-in]
+  - date: 2026-12-13
+    label: TeamMate Technology
+    type: status
+    source: https://mspincidents.com/alerts/790fe0e0ea3b1ff1a25f4cfc
+    events: [2026-12-12-teammate-provisioning]
+  - date: 2026-12-12
+    label: Sectigo
+    type: status
+    source: https://mspincidents.com/alerts/c0ecc79cc7c7f31083693842
+    reason: operations
+  - date: 2026-12-12
+    label: Sectigo
+    type: status
+    source: https://mspincidents.com/alerts/e08162b9cfc446b6e4ca7fe8
+    reason: operations
+  - date: 2026-12-12
+    label: Microsoft
+    type: news
+    source: https://fortiguard.fortinet.com/threat-signal-report/6713
+    events: [2026-12-10-iis-access]
+  - date: 2026-12-11
+    label: Microsoft
+    type: blog
+    source: https://www.action1.com/blog/another-iis-zero-day-under-attack-microsoft-releases-emergency-patch/
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-11
+    label: Viktor, Pipedream
+    type: status
+    source: https://mspincidents.com/alerts/300cd185d2eea7892a65ed4b
+    events: [2026-12-02-pipedream-workspaces]
+  - date: 2026-12-11
+    label: Microsoft
+    type: news
+    source: https://fortiguard.fortinet.com/threat-signal-report/6691
+    events: [2026-12-16-windows-http-memory, 2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-10
+    label: Citrix
+    type: advisory
+    source: https://mspincidents.com/alerts/0e484ce5e3d00a4024326549
+    reason: advisory
+  - date: 2026-12-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/54e6cd62317dbfd7641e322e
+    reason: advisory
+  - date: 2026-12-10
+    label: Fortinet
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-147577
+    events: [2026-12-10-fortimanager-access]
+  - date: 2026-12-10
+    label: Palo Alto Networks
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-0342
+    events: [2026-12-10-pan-os-sign-in]
+  - date: 2026-12-10
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-105519
+    events: [2026-12-10-iis-access]
+  - date: 2026-12-09
+    label: Microsoft
+    type: news
+    source: https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-09
+    label: Acronis, Microsoft
+    type: advisory
+    source: https://mspincidents.com/alerts/873d3c65c9f5d27957275501
+    events: [2026-12-16-windows-http-memory, 2026-12-09-aspnet-nemesiis, 2026-12-10-iis-access]
+  - date: 2026-12-09
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/21ad4ef0a5f4ef0ecbbbd8fe
+    reason: advisory
+  - date: 2026-12-09
+    label: Microsoft
+    type: blog
+    source: https://blog.qualys.com/category/vulnerabilities-threat-research
+    events: [2026-12-16-windows-http-memory, 2026-12-09-aspnet-nemesiis, 2026-12-10-iis-access]
+  - date: 2026-12-09
+    label: TeamViewer
+    type: blog
+    source: https://fieldeffect.com/blog/teamviewer-critical-rce-vulnerability-chain
+    reason: advisory
+  - date: 2026-12-09
+    label: TeamViewer
+    type: status
+    source: https://mspincidents.com/alerts/9387e462d1ad059c261f3260
+    reason: precaution
+  - date: 2026-12-09
+    label: ConnectWise
+    type: advisory
+    source: https://mspincidents.com/alerts/54fdf55c2e33664909f48968
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-09
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/7e29229a4845292d0e166a62
+    reason: advisory
+  - date: 2026-12-09
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/f673ca73f779a361e4ee8f80
+    events: [2026-12-09-cisco-email-gateway]
+  - date: 2026-12-09
+    label: Microsoft
+    type: blog
+    source: https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/b5bb278bf2a84e8330f8913d
+    events: [2026-12-16-fortiweb-administration]
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/84e6a1d96ed99efe55f444f3
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/189256f6727283d3a23fc49e
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/8b84ab7d98bb767a6b44e4c1
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/3516ef5c15c26a9d44757b90
+    events: [2026-12-10-fortimanager-access]
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/7d9074c3e4b7f744fa1a2c2d
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/d9f4e6ef3b3c9e454494f9d6
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/22955251007c0b4eeddc0a6c
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/645826a7b8b5321b0c96476f
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/0d18ad0942a563cbcb0d5642
+    reason: advisory
+  - date: 2026-12-09
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/23a77c0bd622bf4469b5c578
+    reason: advisory
+  - date: 2026-12-09
+    label: Microsoft
+    type: news
+    source: https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/
+    events: [2026-12-07-exchange-outlook-web]
+  - date: 2026-12-09
+    label: CrowdStrike
+    type: blog
+    source: https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-09
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-142748
+    events: [2026-12-09-aspnet-nemesiis]
+  - date: 2026-12-09
+    label: Cisco
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-131530
+    events: [2026-12-09-cisco-email-gateway]
+  - date: 2026-12-08
+    label: TeamViewer
+    type: blog
+    source: https://www.n-able.com/blog/patch-now-critical-teamviewer-vulnerability-highlights-the-importance-of-third-party-software-security
+    reason: advisory
+  - date: 2026-12-08
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/b8413f77551c6ef5adbf10f4
+    reason: advisory
+  - date: 2026-12-08
+    label: Ivanti
+    type: advisory
+    source: https://mspincidents.com/alerts/009ae8c1313db1c35b947802
+    reason: advisory
+  - date: 2026-12-08
+    label: Veeam, Webroot / OpenText
+    type: news
+    source: https://channelbuzz.ca/2026/12/the-buzz-opentext-sells-webroot-and-carbonite-business-exchange-zero-day-under-attack-and-veeam-console-flaws-exploited-48470/
+    events: [2026-12-16-veeam-service-provider-console, 2026-12-07-exchange-outlook-web]
+  - date: 2026-12-08
+    label: Sophos
+    type: advisory
+    source: https://mspincidents.com/alerts/120a478039d5ea6f4a99d13d
+    reason: advisory
+  - date: 2026-12-07
+    label: Citrix
+    type: advisory
+    source: https://mspincidents.com/alerts/0f4f1693806c1d245d10398c
+    reason: precaution
+  - date: 2026-12-07
+    label: Microsoft
+    type: blog
+    source: https://fieldeffect.com/blog/microsoft-exploitation-unpatched-exchange-server
+    events: [2026-12-07-exchange-outlook-web]
+  - date: 2026-12-07
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/d742432218390f2bc9aeb732
+    reason: advisory
+  - date: 2026-12-07
+    label: Acronis
+    type: news
+    source: https://channelbuzz.ca/2026/12/the-buzz-huntress-warns-of-persistent-microsoft-365-compromises-uk-introduces-managed-services-certification-and-acronis-backup-flaw-exploited-48446/
+    events: [2026-12-04-acronis-cpanel-december, 2026-11-microsoft-365-rogue-registrations]
+  - date: 2026-12-07
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-145693
+    events: [2026-12-07-exchange-outlook-web]
+  - date: 2026-12-07
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/8e77daea8e3482317f61f451
+    reason: advisory
+  - date: 2026-12-04
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/0911bd9acfcd4df63ad2a4a2
+    reason: advisory
+  - date: 2026-12-04
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-139934
+    events: [2026-12-04-azure-api-management]
+  - date: 2026-12-03
+    label: Veeam
+    type: blog
+    source: https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities
+    events: [2026-12-16-veeam-service-provider-console]
+  - date: 2026-12-03
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/50a00d20c022e5ee179dfeb6
+    reason: advisory
+  - date: 2026-12-03
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/f747cca57ac9d91d970c64f3
+    events: [2026-12-04-acronis-cpanel-december]
+  - date: 2026-12-03
+    label: Acronis
+    type: advisory
+    source: https://mspincidents.com/alerts/acfcc668a721a6a58aabbce9
+    reason: advisory
+  - date: 2026-12-03
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/8933e22b6a69225cd7fb160d
+    reason: advisory
+  - date: 2026-12-03
+    label: Acronis
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-87887
+    events: [2026-12-04-acronis-cpanel-december]
+  - date: 2026-12-02
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/6bb63513e5886988c97918c3
+    reason: advisory
+  - date: 2026-12-02
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/ee0401ce0faaa731da68250b
+    reason: advisory
+  - date: 2026-12-02
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/fca9be0048cce7affb03de27
+    reason: advisory
+  - date: 2026-12-01
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/71a3fb9d8031d201fcd541f8
+    reason: advisory
+  - date: 2026-12-01
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/637d633b07b55448618031fc
+    reason: advisory
+  - date: 2026-12-01
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/0af8a211543adf02220427b0
+    reason: advisory
+  - date: 2026-12-01
+    label: SonicWall
+    type: advisory
+    source: https://mspincidents.com/alerts/9c9994874d02e6ad6fb841e3
+    reason: advisory
+  - date: 2026-12-01
+    label: Sophos
+    type: advisory
+    source: https://mspincidents.com/alerts/fa5fd98dd607ec045c92495a
+    reason: advisory
+  - date: 2026-11-27
+    label: SonicWall
+    type: advisory
+    source: https://mspincidents.com/alerts/3421a085acaf67b153357d1a
+    reason: advisory
+  - date: 2026-11-27
+    label: Sophos
+    type: advisory
+    source: https://mspincidents.com/alerts/28a4efde30498ee22b4603a1
+    reason: advisory
+  - date: 2026-11-26
+    label: Ringotel
+    type: status
+    source: https://mspincidents.com/alerts/f3a1daa3b1ef7c83a85036af
+    events: [2026-11-20-ringotel-regional-disruption]
+  - date: 2026-11-26
+    label: HP
+    type: advisory
+    source: https://mspincidents.com/alerts/6828645ea5b8a97e94b2519f
+    reason: advisory
+  - date: 2026-11-25
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/4d6a0c5d09f9a547af885a6a
+    reason: advisory
+  - date: 2026-11-25
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/c596afe469d78c2fc47a04fc
+    reason: advisory
+  - date: 2026-11-25
+    label: ScalePad, ConnectWise
+    type: status
+    source: https://mspincidents.com/alerts/9d9cae61ffcada6aeec52708
+    events: [2026-10-16-skykick-application-identities]
+  - date: 2026-11-25
+    label: HPE Aruba & Juniper
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-103406
+    events: [2026-11-25-juniper-session-smart]
+  - date: 2026-11-24
+    label: Palo Alto Networks
+    type: advisory
+    source: https://mspincidents.com/alerts/2aa0919b74f4374fa3d8d5a6
+    reason: advisory
+  - date: 2026-11-23
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/ad0dc3aaf98434b4faaa70ef
+    events: [2026-11-20-cisco-expressway]
+  - date: 2026-11-23
+    label: N-able
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-134624
+    events: [2026-11-mail-assure-spamexperts]
+  - date: 2026-11-20
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/cbd6ccf8f55821ae689b67a8
+    reason: advisory
+  - date: 2026-11-20
+    label: Cisco
+    type: status
+    source: https://mspincidents.com/alerts/5b3d977356ec07cdb2ecbe47
+    reason: operations
+  - date: 2026-11-20
+    label: VMware
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-123890
+    events: [2026-11-19-vcenter-november]
+  - date: 2026-11-20
+    label: Cisco
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-76466
+    events: [2026-11-20-cisco-expressway]
+  - date: 2026-11-19
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/35d2c8034e56eacaac6e913d
+    reason: advisory
+  - date: 2026-11-19
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/1f1e998072487ca3d373a149
+    reason: advisory
+  - date: 2026-11-19
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/83d3c3a6e3fdbe8d845158d6
+    reason: advisory
+  - date: 2026-11-18
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/3f00663c543b80c6d4fc3f24
+    reason: advisory
+  - date: 2026-11-18
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/17815b26002a9fff1611e4c4
+    reason: advisory
+  - date: 2026-11-18
+    label: Synology
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2024-10441
+    events: [2026-11-18-synology-storage]
+  - date: 2026-11-16
+    label: ScreenConnect
+    type: news
+    source: https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+    events: [2026-11-12-screenconnect-technician-client]
+  - date: 2026-11-16
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/8a8bfcead6a426ffab1a3258
+    reason: advisory
+  - date: 2026-11-13
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/3f45f228d4982ff6f28cfa49
+    events: [2026-11-10-broadworks-configuration]
+  - date: 2026-11-13
+    label: Check Point (Avanan, SASE)
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-123039
+    events: [2026-11-13-check-point-gaia]
+  - date: 2026-11-12
+    label: Citrix
+    type: advisory
+    source: https://mspincidents.com/alerts/5afff8dff8f135b1de296e1b
+    reason: advisory
+  - date: 2026-11-12
+    label: Overe
+    type: status
+    source: https://mspincidents.com/alerts/408baa4daa627e9cde5c32a5
+    reason: operations
+  - date: 2026-11-11
+    label: ConnectWise, ScreenConnect
+    type: advisory
+    source: https://mspincidents.com/alerts/a4ca51d274d98e81a3eca38e
+    events: [2026-11-11-screenconnect-extensions]
+  - date: 2026-11-10
+    label: Ivanti
+    type: advisory
+    source: https://mspincidents.com/alerts/8107643eb6a8ff3f6aea7ed9
+    reason: advisory
+  - date: 2026-11-10
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/f0afd7c51f2568d13edce402
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/1c016dfaa40d73aff85b50bf
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/0d95750e199e1e447e20bb98
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/4061ad844e7745b2f101866b
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/66c5a0ce776aaa21ef4ec5ab
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/27f17f70873cf7708925f7f8
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/47b16f61ad12eba78a92c080
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/868913b8a4f668eb90397ef0
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/53ed7b323df2fdfc09c051fd
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/a79ca9e932ffceb85d1b53aa
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/d6a3a6c05758072449ac9ed9
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/09c54fb90a19c8104506cfb2
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/c9899075a71a0335a78206d6
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/bc8644adc7ee9536d34267cf
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/93a42a71fb4c2cefa0b469ce
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/6e0661dab212b01ece06ba88
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/e7ff2f63d8a7f92b6eae1eec
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/8eafc750ff83717d8388b1f8
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/063a7f983c9bb293cdd803cd
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/579b172b7874a8652022b988
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/6e14dc957deb8e6404bf3531
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/5e120dad84212ae8493b7d01
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/0f0e3d88851911e02db167cf
+    reason: advisory
+  - date: 2026-11-10
+    label: Fortinet
+    type: advisory
+    source: https://mspincidents.com/alerts/b82172811d3e6bba4455120d
+    reason: advisory
+  - date: 2026-11-10
+    label: Barracuda
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-111560
+    events: [2026-11-10-barracuda-november]
+  - date: 2026-11-10
+    label: Barracuda
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-116606
+    events: [2026-11-10-barracuda-november]
+  - date: 2026-11-10
+    label: Microsoft
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-124194
+    events: [2026-11-10-outlook-impersonation]
+  - date: 2026-11-10
+    label: Cisco
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-20320
+    events: [2026-11-10-broadworks-configuration]
+  - date: 2026-11-10
+    label: Google
+    type: kev
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-125350
+    events: [2026-11-10-chromium-xml]
+  - date: 2026-11-09
+    label: Cisco, Cisco Meraki
+    type: advisory
+    source: https://mspincidents.com/alerts/5c22a17ea8a63244d4d1d1b9
+    reason: advisory
+  - date: 2026-11-09
+    label: Citrix
+    type: advisory
+    source: https://mspincidents.com/alerts/cc786bbe5d8079f54945b3fc
+    reason: precaution
+  - date: 2026-11-07
+    label: HPE Aruba & Juniper
+    type: advisory
+    source: https://mspincidents.com/alerts/9e16b7e02e62d21389209961
+    reason: advisory
+  - date: 2026-11-06
+    label: Cisco
+    type: advisory
+    source: https://mspincidents.com/alerts/f9b6dc09c93944c113bc5fdc
+    reason: advisory
+  - date: 2026-11-06
+    label: SonicWall
+    type: advisory
+    source: https://mspincidents.com/alerts/355a5ebdadbadf39464c4083
+    reason: advisory
+  - date: 2026-11-06
+    label: Synology
+    type: advisory
+    source: https://mspincidents.com/alerts/5bccca8c40f55f483a047ff0
+    reason: advisory

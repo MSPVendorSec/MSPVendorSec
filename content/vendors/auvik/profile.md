@@ -49,10 +49,11 @@ products:
       - Auvik IT Management
     hosting: cloud
 incident_review:
-  checked: 2026-12-29
-  note: Auvik investigated possible exposure through a supplier’s support service. Its public updates
-    identified a limited internal scope and reported no malicious activity in the logs reviewed.
+  checked: 2026-12-30
+  note: The December 2026 sign-in incident led to a precautionary API key change. An earlier review concerned a supplier’s support service. Check which set of credentials a notice covers.
   sources:
+    - label: Auvik sign-in and API key updates
+      url: https://status.auvik.com/incidents/8b09162lcdh9
     - label: Security overview
       url: https://www.auvik.com/system-security/
     - label: Trust centre

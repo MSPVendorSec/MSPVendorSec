@@ -37,10 +37,11 @@ products:
       - Multi-tenant administration
     hosting: cloud
 incident_review:
-  checked: 2026-12-29
-  note: The reviewed security materials and status history did not establish an attack on the platform
-    or its customers. Routine service issues and Apple security releases fall outside this history.
+  checked: 2026-12-30
+  note: Addigy paused new registrations while investigating suspicious activity. It said previously enrolled devices remained under management. The extent of account access remains unclear.
   sources:
+    - label: Device enrolment investigation
+      url: https://status.addigy.com/incidents/bmlsw0sbwjfr
     - label: Security at Addigy
       url: https://addigy.com/security/
     - label: Incident history

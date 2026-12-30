@@ -1,0 +1,19 @@
+---
+date: 2026-12-19
+date_basis: event
+kind: vendor
+status: confirmed
+severity: high
+hosting: cloud
+hosting_note: Dicker Data identified the cloud environments used to administer partner Microsoft services.
+severity_reason: An intruder used delegated administration to create accounts, grant privileges and reset passwords in customer environments.
+title: Intruder uses Dicker Data’s CSP access to change Microsoft tenants
+affects:
+  dicker-data: Microsoft Cloud Solution Provider administration environments
+checked: 2026-12-30
+sources:
+  - label: Dicker Data incident update and partner instructions
+    url: https://www.dickerdata.com.au/blog/cyber-security-incident-update
+---
+
+Dicker Data says stolen credentials provided access on 19 and 20 December. It distinguished 62 targeted tenancies managed by 53 partners from the smaller set actually entered. It terminated sessions, removed unauthorised access and contacted affected partners. It reported no evidence of data theft and excluded its internal systems, billing service and website.

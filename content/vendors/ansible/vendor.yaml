@@ -1,0 +1,12 @@
+name: Ansible
+category: Automation
+product_hint: Ansible Galaxy
+aliases:
+  - Red Hat Ansible
+  - Ansible Galaxy
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Ansible
+    discovered_on: 2026-12-30
+    identity_reference: https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041
+channels: []

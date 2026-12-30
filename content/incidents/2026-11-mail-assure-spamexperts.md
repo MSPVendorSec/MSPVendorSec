@@ -11,9 +11,11 @@ hosting_note: N-able identified a single hosted mail server. The report does not
   deployment of the filtering software.
 title: Mail Assure and SpamExperts management services disrupted
 affects:
-  n-able: Mail Assure and SpamExperts
-checked: 2026-12-29
+  n-able: Mail Assure and SpamExperts · CVE-2026-134624
+checked: 2026-12-30
 sources:
+  - label: CISA exploitation record for CVE-2026-134624
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-134624
   - label: N-able update, 22 November 2026
     url: https://www.n-able.com/blog/mail-assure-incident-update
 ---

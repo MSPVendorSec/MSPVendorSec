@@ -28,6 +28,17 @@ export function publicLink(value, file) {
     reject(file, 'use an HTTPS source without embedded credentials')
   if (!host.includes('.') || isIP(host) || host.startsWith('[') || restrictedHost.test(host))
     reject(file, 'use a public source hostname')
+  // Public help articles are valid citations. Support workspaces, tickets
+  // and their attachments stay private, including on custom help domains.
+  let path = url.pathname
+  try {
+    for (let i=0; i<3 && /%[a-f0-9]{2}/i.test(path); i++) path = decodeURIComponent(path)
+  } catch { reject(file, 'invalid source path') }
+  path = path.replaceAll('\\', '/').replace(/\/+/g, '/')
+  if (/\/(?:agent\/(?:tickets|requests|users|organizations)|(?:api\/v\d+\/|hc\/(?:[^/]+\/)?)?(?:tickets|requests)\/\d+|attachments\/token|(?:hc\/)?(?:[a-z-]+\/)?article_attachments\/\d+)(?:\/|$)/i.test(path) ||
+      (/(^|\.)zendesk\.com$/i.test(host) && /^\/(?:agent|access|auth|attachments|api|hc\/(?:[^/]+\/)?(?:requests|attachments))(\/|$)/i.test(path))) {
+    reject(file, 'restricted support or attachment link')
+  }
   for (const params of [url.searchParams, new URLSearchParams(url.hash.slice(1))]) {
     for (const key of params.keys()) if (sensitiveParameter.test(key)) reject(file, 'credential or signed URL')
   }

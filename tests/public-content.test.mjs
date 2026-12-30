@@ -5,6 +5,13 @@ import app from '../dist/server/index.js'
 
 test('reject local addresses, private workspaces and signed links without logging the value', () => {
   for (const value of [
+    'https://public-example.zendesk.com/agent/tickets/654',
+    'https://public-example.zendesk.com/hc/en-us/requests/123',
+    'https://help.example.org//agent/tickets/321',
+    'https://help.example.org/agent%252Ftickets%252F42',
+    'https://help.example.org/api/v2/tickets/212',
+    'https://help.example.org/attachments/token/example',
+    'https://example.zendesk.com/attachments/file',
     'https://localhost/help', 'http://example.org', 'https://127.1/', 'https://[::1]/',
     'https://support.local./', 'https://portal.internal/help', 'https://private.sharepoint.com/files',
     'https://user:private@example.org/', 'https://example.org/report?sig=not-a-real-secret',
@@ -14,6 +21,7 @@ test('reject local addresses, private workspaces and signed links without loggin
       err.message.startsWith('fixture: public release blocked') && !err.message.includes(value))
     assert.throws(() => publicText('Source ' + value, 'fixture'), /public release blocked/)
   }
+  publicLink('https://public-example.zendesk.com/hc/en-us/articles/987-public-notice','fixture')
   publicLink('https://vendor.example.org/news?id=123#timeline','fixture')
   publicText('See https://vendor.example.org/en/Home/ for the public service status.', 'fixture')
 })

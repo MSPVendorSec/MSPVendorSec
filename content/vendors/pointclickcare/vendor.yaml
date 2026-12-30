@@ -1,0 +1,9 @@
+name: PointClickCare
+category: Healthcare software
+product_hint: Senior Care EHR
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: PointClickCare
+    discovered_on: 2026-12-30
+    identity_reference: https://status.io/pages/incident/5294ba94eb31165352000040/6b2e45621c9a31195ed83157
+channels: []

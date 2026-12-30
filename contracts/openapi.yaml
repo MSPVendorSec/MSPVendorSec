@@ -62,7 +62,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Vendor details and routes, with a sourced profile and related events where reviewed.
+          description: Vendor details and routes. A complete review uses profile.incidents. A partial history uses incident_stub.incidents.
         "404":
           description: Vendor not found
   /api/v1/meta:
@@ -77,6 +77,18 @@ paths:
       responses:
         "200":
           description: Reusable text prompt
+  /coverage.json:
+    get:
+      operationId: getSourceReview
+      responses:
+        '200':
+          description: Public source links, snapshot date, event IDs and exclusion reasons
+  /compare.json:
+    get:
+      operationId: getResponseComparison
+      responses:
+        '200':
+          description: Selected response case studies, public evidence and due diligence questions
   /profiles.json:
     get:
       operationId: listProfiles
@@ -103,7 +115,7 @@ paths:
           schema: {type: string}
       responses:
         "200":
-          description: Includes total_matching_incidents, incidents and profile_reviewed for a vendor filter.
+          description: Includes total_matching_incidents, incidents and profile_reviewed for a vendor filter. A partial history can contain incidents with profile_reviewed false.
         "400":
           description: Invalid, empty, unknown or duplicate parameter
         "404":

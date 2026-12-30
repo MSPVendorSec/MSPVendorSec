@@ -1,5 +1,5 @@
 const directory=JSON.parse(assets['/vendors.json']);
-const meta={version:directory.version,updated:directory.updated,profile_count:directory.profile_count,incident_count:directory.incident_count,review_date:directory.review_date,coverage:directory.coverage,vendor_count:directory.vendors.length,channel_count:directory.vendors.reduce((n,v)=>n+v.channels.length,0),vendors_with_routes:directory.vendors.filter(v=>v.route_status==='routes_catalogued').length,discovery_only_count:directory.vendors.filter(v=>v.route_status==='needs_review').length,discovery_source_count:directory.discovery_sources.length,schema_url:'/schema.json'};
+const meta={version:directory.version,updated:directory.updated,profile_count:directory.profile_count,incident_stub_count:directory.vendors.filter(v=>v.incident_stub).length,incident_count:directory.incident_count,review_date:directory.review_date,coverage:directory.coverage,vendor_count:directory.vendors.length,channel_count:directory.vendors.reduce((n,v)=>n+v.channels.length,0),vendors_with_routes:directory.vendors.filter(v=>v.route_status==='routes_catalogued').length,discovery_only_count:directory.vendors.filter(v=>v.route_status==='needs_review').length,discovery_source_count:directory.discovery_sources.length,schema_url:'/schema.json'};
 const types={'.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.json':'application/json; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/markdown; charset=utf-8'};
 const typeOf=p=>p.endsWith('/')?types['.html']:types[p.slice(p.lastIndexOf('.'))]||'application/octet-stream';
 const headers={...(sourceRevision?{'X-Directory-Revision':sourceRevision}:{}),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Link':'</llms.txt>; rel="describedby", </index.md>; rel="alternate"; type="text/markdown", </vendors.json>; rel="alternate"; type="application/json"'};
@@ -94,7 +94,7 @@ function filterIncidents(params) {
   const vendor=filters.vendor_id&&matchById(filters.vendor_id);
   if(filters.vendor_id&&!vendor)return json({error:'Vendor not found'},404);
   const incidents=incidentList.incidents.filter(e=>
-    (!vendor||vendor.profile&&Object.hasOwn(e.affects,vendor.vendor_id))&&
+    (!vendor||(vendor.profile||vendor.incident_stub)&&Object.hasOwn(e.affects,vendor.vendor_id))&&
     (!filters.hosting||filters.hosting===e.hosting||e.hosting==='both'&&['self-hosted','cloud'].includes(filters.hosting))&&
     (!filters.severity||filters.severity===e.severity)&&(!filters.status||filters.status===e.status));
   return json({...incidentList,incidents,total_matching_incidents:incidents.length,
@@ -118,10 +118,13 @@ export default {async fetch(req){
    const file=path==='/' ? '/index.html' : path;
    if (Object.hasOwn(assets,file)) {
      const vendor = /^\/vendors\/([a-z0-9-]+)\/$/.exec(file);
-     const links=vendor?{Link:'</vendors/'+vendor[1]+'.md>; rel="alternate"; type="text/markdown", </api/v1/vendors/'+vendor[1]+'>; rel="alternate"; type="application/json"'}:{};
+     const links=file==='/research/'?{Link:'</llm.txt>; rel="alternate"; type="text/plain"'}:
+       file==='/coverage/'?{Link:'</coverage.json>; rel="alternate"; type="application/json"'}:
+       file==='/compare/'?{Link:'</compare.md>; rel="alternate"; type="text/markdown", </compare.json>; rel="alternate"; type="application/json"'}:
+       vendor?{Link:'</vendors/'+vendor[1]+'.md>; rel="alternate"; type="text/markdown", </api/v1/vendors/'+vendor[1]+'>; rel="alternate"; type="application/json"'}:{};
      res=respond(assets[file],200,typeOf(file),links);
    } else if (!file.endsWith('/') && Object.hasOwn(assets,file+'/')) {
-     res=respond('',308,'text/plain; charset=utf-8',{Location:file+'/'});
+     res=respond('',308,'text/plain; charset=utf-8',{Location:file+'/'+url.search});
    } else res=respond('Not found',404,'text/plain; charset=utf-8');
  }
  }catch(e){res=json({error:e.message||'Invalid arguments'},400)}

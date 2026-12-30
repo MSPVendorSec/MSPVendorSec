@@ -24,7 +24,7 @@ export function draft(args,{vendors,discovery,config,rankings}){
     date(field,'incident')
     const ids=key.split(',')
     assert(new Set(ids).size===ids.length,'List each vendor once')
-    for(const id of ids)assert(safe(id)&&find(id),'Expected a profiled vendor ID. Check npm run rank for '+id)
+    for(const id of ids)assert(safe(id)&&vendors.some(v=>v.vendor_id===id),'Expected a known vendor ID. Check content/vendors for '+id)
     return {file:'content/incidents/'+field+'-'+last+'.md',content:md({
       date:field,date_basis:'FILL_ME',kind:'FILL_ME',status:'FILL_ME',
       severity:'FILL_ME',severity_reason:'FILL_ME',

@@ -2,14 +2,19 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="MSP vendor profiles with products, sourced security histories and official notification routes.">
-<title>MSP Security Notices</title>
+<meta name="description" content="Vendor security due diligence for MSPs. Compare incident responses, review product histories and find official notification channels.">
+<title>MSP VendorSec | Vendor security due diligence</title>
 <link rel="describedby" href="/llms.txt"><link rel="alternate" type="text/markdown" href="/index.md"><link rel="alternate" type="application/json" href="/vendors.json">
 <link rel="stylesheet" href="/directory.css">
 </head>
 <body>
 {{header}}
 <main class="wrap">
+{{introduction}}
+<section class="research-launch" aria-label="Community contributions">
+ <p><strong>Help fill the gaps.</strong> <a href="/incidents/#incident-stubs">{{stubs}} vendors have incident records awaiting a full review.</a> Contribute a public advisory, Zendesk help article or correction.</p>
+ <a class="btn" href="/research/">Research a vendor →</a>
+</section>
 {{ranking}}
 
 <section id="directory" aria-labelledby="directory-heading">
@@ -23,7 +28,7 @@
 </section>
 <section id="agents" class="agent" aria-labelledby="agent-heading">
  <div class="agent-row"><div><h2 id="agent-heading">Build a monitoring plan with your AI</h2><p>Copy the ready-to-use prompt into ChatGPT, Claude or another agent.</p></div><div class="agent-actions"><button id="copyPrompt" class="btn primary">Copy monitoring prompt</button><a class="btn" href="/llms.txt">Agent guide</a></div></div><div id="agentFeedback" role="status" class="statusline"></div>
- <details class="agent-detail"><summary>Customise the prompt and access data</summary><div class="detail-grid"><div><label for="stackInput">Your vendor stack (optional)</label><input type="text" id="stackInput" placeholder="ConnectWise, Keeper, AvePoint" autocomplete="off"><label for="agentPrompt">Prompt</label><textarea id="agentPrompt" readonly></textarea><a class="btn" href="/monitoring-prompt.txt" download>Download base prompt</a></div><div><p class="resource-detail">Read-only resources for humans, agents and integrations.</p><ul class="resources"><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">Full text</a></li><li><a href="/vendors.json">JSON snapshot</a></li><li><a href="/vendors.csv">CSV export</a></li><li><a href="/api/v1/vendors">REST API</a></li><li><a href="/openapi.json">OpenAPI</a></li><li><a href="/schema.json">JSON Schema</a></li><li><a href="/agent-guide.md">MCP tool guide</a></li><li><a href="/profiles.json">Profile data</a></li><li><a href="/incidents.json">Incident records</a></li></ul><p class="resource-detail">Vendor input stays in this page. Keep credentials and client secrets out. Copying this prompt leaves subscriptions and alerts unchanged.</p></div></div></details>
+ <details class="agent-detail"><summary>Customise the prompt and access data</summary><div class="detail-grid"><div><label for="stackInput">Your vendor stack (optional)</label><input type="text" id="stackInput" placeholder="ConnectWise, Keeper, AvePoint" autocomplete="off"><label for="agentPrompt">Prompt</label><textarea id="agentPrompt" readonly></textarea><a class="btn" href="/monitoring-prompt.txt" download>Download base prompt</a></div><div><p class="resource-detail">Read-only resources for humans, agents and integrations.</p><ul class="resources"><li><a href="/llm.txt">Research instructions</a></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">Full text</a></li><li><a href="/vendors.json">JSON snapshot</a></li><li><a href="/vendors.csv">CSV export</a></li><li><a href="/api/v1/vendors">REST API</a></li><li><a href="/openapi.json">OpenAPI</a></li><li><a href="/schema.json">JSON Schema</a></li><li><a href="/agent-guide.md">MCP tool guide</a></li><li><a href="/profiles.json">Profile data</a></li><li><a href="/incidents.json">Incident records</a></li></ul><p class="resource-detail">Vendor input stays in this page. Keep credentials and client secrets out. Copying this prompt leaves subscriptions and alerts unchanged.</p></div></div></details>
 </section>
 <footer class="foot"><p>Public listings identify names. Check recipients and delivery separately. Status pages can omit security notices.</p><div class="foot-links"><a href="/discovery-sources.json">Discovery sources</a><a href="/agent-guide.md">Data and limitations</a><button id="template" class="link-button">Copy correction template</button><span>Directory review {{date}}</span></div></footer>
 </main>
@@ -46,6 +51,7 @@ function getMatches(){const needle=q.value.trim().toLowerCase();const identitySc
 function shortScope(s){return s==='Security bulletin / incident'?'Security':s==='Service status'?'Status':'Trust / support'}
 function sourceEvidence(v){const d=el('details','evidence');d.append(el('summary','','Name discovery sources'));const ul=el('ul');for(const source of [...new Map(v.discovery_sources.map(x=>[x.source_id,x])).values()]){const li=el('li');li.append(link(source.event,source.profile_url||source.url));ul.append(li)}d.append(ul);return d}
 function row(v){const a=el('article','vendor');const info=el('div');const name=el('h3');const detail=el('a','',v.vendor);detail.href=v.page_url;name.append(detail);info.append(name,el('div','category',v.category+(v.category_provisional?' · provisional':'')));if(v.csp_provider)info.append(el('div','small','Microsoft CSP distributor · '+(v.csp_provider.status==='documented'?'Public evidence':'Historical / verify')+' · '+v.csp_provider.regions));if(v.password_manager)info.append(el('div','small',v.password_manager.kind.replaceAll('_',' ')+' · '+v.password_manager.status.replaceAll('_',' ')+' · '+v.password_manager.products));if(!v.password_manager&&v.route_status==='routes_catalogued'&&v.products&&!v.detailed)info.append(el('div','small',v.products));
+ if(v.records){const history=el('a','stub-link',v.records+(v.records===1?' incident record':' incident records')+(v.stub?' · Research needed':''));history.href=v.page_url+'#history';info.append(history)}
  const routes=el('div','routes'), state=el('div','vendor-status'), pill=el('span','state '+(v.route_status==='routes_catalogued'?'ready':'pending'));pill.append(el('span','dot'),el('span','',v.route_status==='routes_catalogued'?'Routes listed':'Needs review'));state.append(pill);
  if(v.channels.length){const ul=el('ul','route-list');for(const c of v.channels){const li=el('li','route-item');li.append(link(c.label,c.url),el('span','route-kind',shortScope(c.scope)+' · '+c.method));ul.append(li)}routes.append(ul);const details=el('details','evidence');details.append(el('summary','','Route details'));for(const c of v.channels){const p=el('p');p.append(el('strong','',c.label+': '),document.createTextNode(c.note+(c.recipient?' Recipient: '+c.recipient: ' Recipient not verified.')+' Reviewed '+c.review_date+'.'));details.append(p)}routes.append(details);state.append(el('div','small',v.channels.length+' '+(v.channels.length===1?'link':'links')))}
  else {routes.append(el('p','empty-route','No reviewed notification route yet.'))}

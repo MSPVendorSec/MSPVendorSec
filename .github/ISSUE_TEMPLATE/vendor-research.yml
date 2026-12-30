@@ -1,0 +1,53 @@
+name: Vendor research or correction
+description: Share public evidence for a vendor, product or incident record.
+title: "[Research] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Read the [research guide](https://www.mspvendorsec.com/research/) first.
+        Use only evidence anyone can read without an account. Public Zendesk help articles are welcome.
+        Never include tickets, attachments, screenshots, customer details, credentials, private messages or signed links.
+        Report new, undisclosed vulnerabilities privately through the affected vendor’s security process.
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor and product
+      description: Include the directory link or stable vendor ID if one exists.
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: What are you contributing?
+      options:
+        - Correction or follow-up
+        - New public incident
+        - Vendor or product research
+        - Response timeline or remediation evidence
+        - Public notification source
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Proposed addition or correction
+      description: Summarise the claim in your own words. Include the incident ID, dates, affected service, hosting, vendor role, reported impact and response where relevant. State what remains unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: Give the direct HTTPS link, publisher, publication or update date, date you checked it and the specific fact each source supports. Use links only. Leave out files.
+    validations:
+      required: true
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Public information check
+      options:
+        - label: I opened every link while signed out and verified the claims against the cited sources.
+          required: true
+        - label: I have included only public information and no customer data, private tickets, attachments or credentials.
+          required: true

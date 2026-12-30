@@ -2,6 +2,10 @@ import { existsSync, lstatSync, mkdirSync, realpathSync, writeFileSync } from 'n
 import { dirname, join } from 'node:path'
 import { root, read, readDirectory, assemble, yaml, assert } from './catalogue.mjs'
 import { agentIndex, csv, incidentCsv, vendorMarkdown } from './exports.mjs'
+import { comparison, reviewMarkdown } from './comparison.mjs'
+import { comparisonPage, introduction } from '../templates/comparison.mjs'
+import { sourceReview } from './coverage.mjs'
+import { coveragePage, researchPage } from '../templates/research.mjs'
 import { filterStyles } from '../templates/filters.mjs'
 import { checkForSecrets } from './public-content.mjs'
 import { date, header, eventIndex, methodContent, methodPage, offlineGuide, ranking, reach, vendorPage } from '../templates/pages.mjs'
@@ -17,8 +21,13 @@ if (process.argv.includes('--rank')) {
 
 const model=assemble(source)
 const {directory,events,top,schema,config}=model
+const report=comparison(model)
+const coverage=sourceReview(events)
+const research=read('content/research.md')
+const researchPrompt=read('content/research-prompt.md').trim()
+const reviewed=new Set(report.vendors.map(v=>v.vendor_id))
 const {vendors}=directory
-const names=new Map(top.map(v=>[v.vendor_id,v.vendor]))
+const names=new Map(vendors.filter(v=>v.profile||v.incident_stub).map(v=>[v.vendor_id,v.vendor]))
 const openapi=yaml('contracts/openapi.yaml')
 openapi.servers=[{url:config.origin||'/'}]
 openapi.info.version=config.version
@@ -27,7 +36,7 @@ for(const param of openapi.paths['/api/v1/incidents'].get.parameters){
   if(param.name==='hosting') param.schema.enum=schema.$defs.hosting.enum
   if(['severity','status'].includes(param.name)) param.schema.enum=schema.$defs.incident.properties[param.name].enum
 }
-const css=[read('templates/directory.css'),read('templates/charts.css'),filterStyles()].join('\n')
+const css=[read('templates/directory.css'),read('templates/charts.css'),filterStyles(),read('templates/comparison.css'),read('templates/research.css')].join('\n')
 const prompt=read('content/monitoring-prompt.md').trim()
   .replace('{{directory}}',config.origin?config.origin+'/llms.txt':'the supplied vendors.json file or the /llms.txt guide on the directory site')
 const methodology=methodContent(model,read('content/methodology.md'))
@@ -37,9 +46,9 @@ const ready=vendors.filter(v=>v.channels.length).length
 const routes=vendors.reduce((n,v)=>n+v.channels.length,0)
 const inline=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')
 const values={
-  header, ranking:ranking(model), date:date(config.review_date), total:vendors.length, ready, routes,
-  pending:vendors.length-ready, prompt:inline(prompt),
-  data:inline(vendors.map(({reach,profile,...v})=>({...v,detailed:!!profile})))
+  header, introduction:introduction(report), ranking:ranking(model), date:date(config.review_date), total:vendors.length, ready, routes,
+  stubs:vendors.filter(v=>v.incident_stub).length, pending:vendors.length-ready, prompt:inline(prompt),
+  data:inline(vendors.map(({reach,profile,incident_stub,...v})=>({...v,detailed:!!profile,stub:!!incident_stub,records:(profile??incident_stub)?.incidents.length??0})))
 }
 const home=read('templates/directory.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>{
   assert(Object.hasOwn(values,key),'Unexpected template field '+key)
@@ -48,19 +57,25 @@ const home=read('templates/directory.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>{
 const meta={version:config.version,review_date:config.review_date,updated:directory.updated,coverage:config.coverage}
 const files={
   '/index.html':home, '/directory.css':css,
+  '/coverage/':coveragePage(model,coverage,read('templates/coverage.js')), '/coverage.json':JSON.stringify(coverage),
+  '/research/':researchPage(model,research,researchPrompt,read('templates/research.js')),
+  '/research/llm.txt':research, '/research/llms.txt':research,
+  '/compare/':comparisonPage(report,read('templates/comparison.js')),
+  '/compare.json':JSON.stringify(report), '/compare.md':reviewMarkdown(report),
+  '/review-questions.md':reviewMarkdown(report,true),
   '/vendors.json':JSON.stringify(directory), '/schema.json':JSON.stringify(schema),
   '/openapi.json':JSON.stringify(openapi),
   '/profiles.json':JSON.stringify({...meta,vendors:top}),
   '/incidents.csv':incidentCsv(events),
   '/incidents.json':JSON.stringify({...meta,incidents:events}),
   '/vendors.csv':csv(vendors), '/discovery-sources.json':JSON.stringify(directory.discovery_sources),
-  '/llms.txt':guide,'/llm.txt':guide,'/llms-full.txt':guide+'\n'+all.join('\n---\n\n'),
+  '/llms.txt':guide,'/llm.txt':research,'/llms-full.txt':guide+'\n'+all.join('\n---\n\n'),
   '/agent-guide.md':read('content/agent-guide.md'),'/monitoring-prompt.txt':prompt+'\n',
   '/index.md':guide+'\n## All vendors\n\n'+vendors.map(v=>'- ['+v.vendor.replaceAll(']','\\]')+'](/vendors/'+v.vendor_id+'.md)').join('\n')+'\n',
   '/methodology/':methodPage(methodology), '/incidents/':eventIndex(model,names)
 }
 for (const [i,v] of vendors.entries()) {
-  files[v.page_url]=vendorPage(v,names,config)
+  files[v.page_url]=vendorPage(v,names,config,reviewed.has(v.vendor_id))
   files['/vendors/'+v.vendor_id+'.md']=all[i]
 }
 
@@ -96,4 +111,5 @@ const portable=offlineGuide(model,names,methodology,css)
 emit('dist/server/index.js',worker)
 emit('preview/MSP-vendor-profiles.html',portable)
 emit('preview/MSP-incidents.csv','\uFEFF'+files['/incidents.csv'])
+console.log('Compared '+report.vendors.length+' vendors across '+report.vendors.flatMap(v=>v.cases).length+' selected cases.')
 console.log(`Built ${vendors.length} vendor pages, ${top.length} profiles, ${events.length} distinct events and ${routes} channels.${'\n'}Worker ${Buffer.byteLength(worker).toLocaleString('en-AU')} bytes. Offline guide in preview/.`)

@@ -1,0 +1,13 @@
+name: VMware
+category: Virtualisation
+product_hint: VMware vCenter Server
+aliases:
+  - VMware by Broadcom
+  - Broadcom VMware
+  - vCenter
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: VMware
+    discovered_on: 2026-12-30
+    identity_reference: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495
+channels: []

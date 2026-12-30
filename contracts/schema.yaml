@@ -171,6 +171,7 @@ properties:
                   - third_party_directory
                   - csp_provider_evidence
                   - official_product_identity
+                  - incident_evidence
               profile_url:
                 type: string
                 format: uri

@@ -76,7 +76,7 @@ export function hostingOptions(products) {
 }
 const ajv = new Ajv({ allErrors: true, strict: false })
 formats(ajv)
-const validators = Object.fromEntries(['reach','profile','incident'].map(name =>
+const validators = Object.fromEntries(['reach','profile','incident','comparison','responseReview'].map(name =>
   [name, ajv.compile({$defs: defs, $ref: '#/$defs/'+name})]))
 export function valid(name, value, file) {
   assert(!JSON.stringify(value).includes('FILL_ME'), file+' contains an unfinished placeholder')
@@ -139,7 +139,7 @@ export function readDirectory() {
   const vendors = list('content/vendors').map(id => {
     assert(slug.test(id), 'Invalid vendor folder ' + id)
     const folder = 'content/vendors/'+id
-    for (const file of list(folder)) assert(['vendor.yaml','profile.md'].includes(file), folder+' unexpected file '+file)
+    for (const file of list(folder)) assert(['vendor.yaml','profile.md','response.md'].includes(file), folder+' unexpected file '+file)
     const file = folder+'/vendor.yaml'
     const v = yaml(file)
     assert(!JSON.stringify(v).includes('FILL_ME'),file+' contains an unfinished placeholder')
@@ -191,18 +191,18 @@ export function readDirectory() {
   return {config, discovery, vendors, rankings}
 }
 
-export function checkLinks(events, profiles) {
+export function checkLinks(events, known) {
   unique(events.map(e=>e.id),'incident IDs')
   unique(events.map(e=>e.date+':'+e.title.toLowerCase()),'incident titles')
   for (const event of events) for (const id of Object.keys(event.affects)) {
-    assert(profiles.has(id), event.id+' targets an unknown or unprofiled vendor '+id)
+    assert(known.has(id), event.id+' targets an unknown vendor '+id)
     // A single new record does not imply a fresh review of every linked history.
   }
 }
 
 // If the top cohort changes, keep older source material without publishing an extra profile.
-export function selectEvents(records, researched, active) {
-  checkLinks(records, researched)
+export function selectEvents(records, known, active) {
+  checkLinks(records, known)
   return records.filter(e=>Object.keys(e.affects).some(id=>active.has(id)))
 }
 
@@ -246,11 +246,17 @@ export function assemble({config,discovery,vendors,rankings}) {
     assert(id.startsWith(e.date+'-'),file+' must begin with the cited date')
     return e
   }).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))
-  const events=selectEvents(records,researched,profiles)
+  // A first incident needs only a public vendor identity. Preserve the
+  // existing retention rule for profiles that have fallen out of the cohort.
+  const known=new Map(vendors.map(v=>[v.vendor_id,v]))
   const inactive=[...researched].filter(id=>!profiles.has(id))
+  const active=new Set([...known.keys()].filter(id=>!inactive.includes(id)))
+  const events=selectEvents(records,known,active)
   if(inactive.length)console.warn('Outside this build: '+inactive.join(', ')+'. Retained '+(records.length-events.length)+' other events in source.')
   for (const event of events) for (const id of Object.keys(event.affects)) {
-    if (profiles.has(id)) profiles.get(id).profile.incidents.push(event)
+    const v=known.get(id)
+    if (v.profile) v.profile.incidents.push(event)
+    else if (active.has(id)) (v.incident_stub ??= {incidents:[]}).incidents.push(event)
   }
   const updated = [config.review_date,...events.map(e=>e.checked),...vendors.flatMap(v=>[v.checked,v.reach?.checked,v.profile?.checked,v.profile?.incident_review.checked])].filter(Boolean).sort().at(-1)
   const directory = {
@@ -268,6 +274,8 @@ export function assemble({config,discovery,vendors,rankings}) {
   })
   def.required.push('hosting','rank','age_years','age_as_of_year','incidents')
   Object.assign(schema.properties.vendors.items.properties,{
+    incident_stub:{type:'object',additionalProperties:false,required:['incidents'],
+      properties:{incidents:{...def.properties.incidents,minItems:1}}},
     page_url:{type:'string'},related_profile_id:{type:'string',pattern:slug.source},reach:{$ref:'#/$defs/reach'},profile:{$ref:'#/$defs/profile'}
   })
   Object.assign(schema.properties,{updated:{$ref:'#/$defs/date'},profile_count:{type:'integer'},incident_count:{type:'integer'}})

@@ -1,0 +1,11 @@
+name: Vercel
+category: Application platform
+product_hint: Next.js
+aliases:
+  - Next.js
+discovery:
+  - source_id: msp-incidents-alerts
+    listed_name: Vercel
+    discovered_on: 2026-12-30
+    identity_reference: https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw
+channels: []

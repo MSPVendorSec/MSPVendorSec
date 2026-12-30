@@ -1,0 +1,9 @@
+name: Pipedream
+category: Integration / automation
+product_hint: Connect and Workflows
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Pipedream
+    discovered_on: 2026-12-30
+    identity_reference: https://status.pipedream.com/incidents/b0z0nrj3gdk9
+channels: []

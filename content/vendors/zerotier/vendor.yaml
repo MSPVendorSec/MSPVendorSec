@@ -1,0 +1,9 @@
+name: ZeroTier
+category: Network / cloud
+product_hint: ZeroTier hosted network controllers
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: ZeroTier
+    discovered_on: 2026-12-30
+    identity_reference: https://status.zerotier.com/posts/details/PEAUZTB
+channels: []

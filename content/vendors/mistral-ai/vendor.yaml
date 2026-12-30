@@ -1,0 +1,11 @@
+name: Mistral AI
+category: AI tools
+product_hint: Vibe cloud workspaces
+aliases:
+  - Mistral Vibe
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Mistral AI
+    discovered_on: 2026-12-30
+    identity_reference: https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/
+channels: []

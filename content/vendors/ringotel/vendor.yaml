@@ -1,0 +1,9 @@
+name: Ringotel
+category: Communications
+product_hint: Ringotel cloud communications
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Ringotel
+    discovered_on: 2026-12-30
+    identity_reference: https://ringotelshell.statuspage.io/incidents/yy3z2qxl1zpc
+channels: []

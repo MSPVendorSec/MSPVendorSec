@@ -11,8 +11,12 @@ hosting_note: ConnectWise operated the affected cloud applications and their con
 title: Cloud Backup application credentials accessed without authorisation
 affects:
   connectwise: Cloud Backup (formerly SkyKick) and linked services
-checked: 2026-12-29
+  scalepad: Backup Radar collection interrupted while Cloud Backup was unavailable
+integration_only: [scalepad]
+checked: 2026-12-30
 sources:
+  - label: ScalePad on access to Cloud Backup data
+    url: https://status.scalepad.com/incidents/9jx5lptw74nk
   - label: Huntress on observed Microsoft 365 activity
     url: https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access
   - label: Todyl investigation of application access

@@ -1,0 +1,11 @@
+name: Adobe
+category: Content management
+product_hint: Adobe Experience Manager
+aliases:
+  - Adobe Experience Manager
+discovery:
+  - source_id: msp-incidents-alerts
+    listed_name: Adobe
+    discovered_on: 2026-12-30
+    identity_reference: https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html
+channels: []

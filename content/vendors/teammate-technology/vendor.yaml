@@ -1,0 +1,12 @@
+name: TeamMate Technology
+category: Communications
+product_hint: ConnecttoTeams API and provisioning portals
+aliases:
+  - ConnecttoTeams
+  - Teams Connector
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: TeamMate Technology
+    discovered_on: 2026-12-30
+    identity_reference: https://status.connecttoteams.com/incidents/1p1qjgcr5z5p
+channels: []

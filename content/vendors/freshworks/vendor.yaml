@@ -1,0 +1,11 @@
+name: Freshworks
+category: Service desk
+product_hint: Freshdesk
+aliases:
+  - Freshdesk
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Freshworks
+    discovered_on: 2026-12-30
+    identity_reference: https://support.freshdesk.com/support/solutions/articles/50000014592-freshdesk-security-notification-faq
+channels: []

@@ -24,19 +24,19 @@ const kinds = {
 }
 const status = {confirmed:'Confirmed',reported:'Reported',investigating:'Under investigation'}
 const upper = level => level[0].toUpperCase()+level.slice(1)
-const badge = level => `<span class="severity sev-${level}"><span class="visually-hidden">Severity </span>${upper(level)}</span>`
+export const badge = level => `<span class="severity sev-${level}"><span class="visually-hidden">Severity </span>${upper(level)}</span>`
 const totalAt = (events,level) => events.filter(e=>e.severity===level).length
 const severityMix = events => severities.filter(level=>totalAt(events,level)).map(level=>
   `<span class="severity sev-${level}">${totalAt(events,level)} ${level}</span>`).join('')
 export const header = `<header><div class="wrap nav">
-  <a class="brand" href="/"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path fill="#066a53" d="M15 1 29 6v10c0 9-8 14-14 17C9 30 1 25 1 16V6Z"/><path fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" d="M9 11h12M9 16h12M9 21h7"/></svg>MSP Security Notices</a>
-  <nav class="nav-links" aria-label="Main"><a href="/#profiles">Profiles</a><a href="/incidents/">Incidents</a><a href="/#directory">Directory</a><a href="/methodology/">Methodology</a><a href="/#agents">For agents</a></nav>
+  <a class="brand" href="/"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path fill="#066a53" d="M15 1 29 6v10c0 9-8 14-14 17C9 30 1 25 1 16V6Z"/><path fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" d="M9 11h12M9 16h12M9 21h7"/></svg>MSP VendorSec</a>
+  <nav class="nav-links" aria-label="Main"><a class="review-nav" href="/compare/">Compare</a><a href="/#profiles">Profiles</a><a href="/incidents/">Incidents</a><a href="/#directory">Directory</a><a href="/research/">Research</a><a href="/methodology/">Methodology</a><a href="/#agents">For agents</a></nav>
 </div></header>`
 
-function shell(title,content,alternates='') {
+export function shell(title,content,alternates='') {
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${esc(title)} | MSP Security Notices</title>
+  <title>${esc(title)} | MSP VendorSec</title>
   <link rel="stylesheet" href="/directory.css"><link rel="describedby" href="/llms.txt">${alternates}
   </head><body>${header}<main class="wrap">${content}</main>
   <footer class="wrap foot">Independent directory · ${link('/methodology/','Coverage and sources')} · ${link('/agent-guide.md','Agent guide')}</footer></body></html>`
@@ -64,7 +64,7 @@ function vendorFinder(top,offline) {
 export function ranking({top,directory,events,config},offline=false) {
   return `<section id="profiles" class="selection" aria-labelledby="profiles-title">
     <div class="lead"><div><p class="eyebrow">Research updated · ${date(directory.updated)}</p>
-    <h1 id="profiles-title">MSP vendor profiles</h1>
+    <${offline?'h1':'h2'} id="profiles-title">MSP vendor profiles</${offline?'h1':'h2'}>
     <p class="sub">Compare ${top.length} MSP vendors by product, hosting and security history.</p></div>
     <div class="lead-actions"><a class="btn primary" href="${offline?'#incidents':'/incidents/'}">Browse ${events.length} incidents <span aria-hidden="true">→</span></a>
     <a href="${offline?'#method':'/methodology/'}">How we chose the vendors</a></div></div>
@@ -92,16 +92,27 @@ export function ranking({top,directory,events,config},offline=false) {
 // One line per event. Multiple links preserve the scope at each vendor.
 export function eventIndex(model,names,offline=false) {
   const {events,top}=model
+  const stubs=model.directory.vendors.filter(v=>v.incident_stub)
   const years=[...new Set(events.map(e=>e.date.slice(0,4)))]
   const byYear=new Map(years.map(year=>[year,events.filter(e=>e.date.startsWith(year))]))
   const yearKeys=year=>matchKeys(byYear.get(year))
   const back=offline?'#profiles':'/#profiles'
   const section=`<article class="event-index" id="incidents">
     <div class="crumb">${link(back,'All MSP profiles')}${offline?'':'<div class="downloads">'+link('/incidents.csv','CSV')+link('/incidents.json','JSON')+'</div>'}</div>
-    <div class="profile-intro"><p class="eyebrow">${top.length} vendors reviewed · Updated ${date(model.directory.updated)}</p>
+    <div class="profile-intro"><p class="eyebrow">${top.length} full profiles · ${stubs.length} incident stubs · Updated ${date(model.directory.updated)}</p>
     <h1>Security incident index</h1>
     <p>Reports include attacks on customers and impersonation. Choose a vendor for details and sources. ${link(offline?'#method':'/methodology/','How we assign tags')}</p></div>
+    <nav class="jumps evidence-links" aria-label="Incident research">
+      ${link('#incident-stubs','Browse incident stubs')}
+      ${offline?'':link('/coverage/','Source review')+link('/research/','Contribute research')}
+    </nav>
     ${incidentChart(events)}
+    <details class="stub-list">
+      <summary>Vendors awaiting a full review (${stubs.length})</summary>
+      <div id="incident-stubs">
+        <p>Each page has at least one sourced record. Some vendors appear only through a connected product.</p>
+      <ul>${stubs.map(v=>`<li>${link(offline?'#'+v.vendor_id:v.page_url,v.vendor)} <span>${v.incident_stub.incidents.length}</span></li>`).join('')}</ul></div>
+    </details>
     ${incidentFilters(events)}
     ${years.map(year=>`<section id="year-${year}" data-match="${yearKeys(year)}"><h2>${year}</h2>
       ${byYear.get(year).map(e=>`<article class="index-entry" data-severity="${e.severity}" data-hosting="${e.hosting}" data-match="${matchKeys([e])}">
@@ -145,7 +156,8 @@ function scope(v,e){
 
 function timeline(v, names, offline) {
   const p=v.profile
-  const history=p.incidents
+  const history=(p??v.incident_stub).incidents
+  const latest=history.map(e=>e.checked).sort().at(-1)
   const connected=history.filter(e=>e.integration_only?.includes(v.vendor_id)).length
   const misuse=history.filter(e=>vendorRole(e,v.vendor_id)==='misuse').length
   const context=[
@@ -156,11 +168,11 @@ function timeline(v, names, offline) {
   return `<section class="block" id="history"><div class="block-title"><h2>Security history</h2><span>${label}</span></div>
     ${history.length>1?`<div class="severity-mix" aria-label="Records by severity">${severityMix(history)}</div>`:''}
     ${context.length?`<p class="fineprint">${context.join(' and ')}. ${misuse+connected===1?'This does':'These do'} not establish a breach of ${esc(v.vendor)}.</p>`:''}
-    ${incidentChart(history,id=>'#'+(offline?v.vendor_id+'-':'')+id,Number(p.incident_review.checked.slice(0,4)))}
-    <div class="review"><strong>History reviewed ${date(p.incident_review.checked)}</strong>
+    ${incidentChart(history,id=>'#'+(offline?v.vendor_id+'-':'')+id,Number((p?.incident_review.checked??latest).slice(0,4)))}
+    ${p?`<div class="review"><strong>History reviewed ${date(p.incident_review.checked)}</strong>
       ${history.length?'':'<p>No qualifying public incident found in this review. Private or undiscovered incidents may exist.</p>'}
       <p>${esc(p.incident_review.note)}</p>${references(p.incident_review.sources)}
-    </div>
+    </div>`:`<p class="review">Most recent record check · ${date(latest)}. This history is partial. Use the original sources to verify impact.</p>`}
     ${history.length?'':'<p class="fineprint">Check the official channels for new information.</p>'}
     ${history.map(e=>{
       const also=Object.keys(e.affects).filter(id=>id!==v.vendor_id&&names.has(id))
@@ -195,37 +207,45 @@ function listings(v) {
   if (!v.discovery_sources.length) return ''
   return `<details class="sources"><summary>Name and listing evidence</summary>
     <p>These listings establish the name only.</p>
-    <ul>${v.discovery_sources.map(d=>`<li>${link(d.profile_url||d.url,d.event)} · ${esc(d.listed_name)}</li>`).join('')}</ul>
+    <ul>${v.discovery_sources.map(d=>`<li>${link(d.identity_reference||d.profile_url||d.url,d.identity_reference?d.listed_name+' source':d.event)} · ${esc(d.listed_name)}</li>`).join('')}</ul>
     </details>`
 }
 
-export function vendorContent(v,names,config,offline=false) {
+export function vendorContent(v,names,config,offline=false,reviewed=false) {
   const p=v.profile
   const id=v.vendor_id
-  return `<article class="profile" id="${id}">
-    <div class="crumb">${link(offline?'#profiles':p?'/#profiles':'/#directory',p?'All MSP profiles':'All vendors')}
+  const contribute=offline?'':link('/research/?vendor='+id,'Research '+v.vendor+' →')
+  return `<article class="profile${v.incident_stub?' stub':''}" id="${id}">
+    <div class="crumb">${link(offline?(p?'#profiles':'#incident-stubs'):p?'/#profiles':'/#directory',p?'All MSP profiles':offline?'Incident stubs':'All vendors')}
       ${offline?'':`<div class="downloads">${link('/vendors/'+id+'.md','Markdown')}${link('/api/v1/vendors/'+id,'JSON')}</div>`}</div>
-    <div class="profile-intro"><div class="profile-category"><p class="eyebrow">${p?(v.reach.focus==='marketplace'?'Cloud marketplace':v.reach.focus==='msp-service'?'MSP vendor':'MSP platform'):'Directory entry'}</p>${p?portfolioTag(p):''}</div>
+    <div class="profile-intro"><div class="profile-category"><p class="eyebrow">${p?(v.reach.focus==='marketplace'?'Cloud marketplace':v.reach.focus==='msp-service'?'MSP vendor':'MSP platform'):v.incident_stub?'Incident stub · research open':'Directory entry'}</p>${p?portfolioTag(p):''}</div>
       <h1>${esc(v.vendor)}</h1>
       ${p?prose.render(p.summary):`<p>${esc(v.category)}${v.category_provisional?' · provisional category':''}</p>`}
       ${p&&v.aliases.length?`<p class="fineprint">Related names · ${v.aliases.map(esc).join(' · ')}</p>`:''}
       ${v.password_manager?`<p class="fineprint"><strong>Password management · ${esc(v.password_manager.kind.replaceAll('_',' '))} · ${esc(v.password_manager.status.replaceAll('_',' '))}</strong> · ${esc(v.password_manager.products)}. ${esc(v.password_manager.note)} ${link(v.password_manager.source,'Product evidence')} · Checked ${date(v.password_manager.checked)}. Product identity is separate from notification delivery.</p>`:''}
       ${v.csp_provider?`<p class="fineprint"><strong>Microsoft CSP distributor · ${v.csp_provider.status==='documented'?'Public programme evidence':'Historical / verification required'}</strong> · ${esc(v.csp_provider.regions)}. ${esc(v.csp_provider.note)} ${link(v.csp_provider.source,'Evidence')} · Checked ${date(v.csp_provider.checked)}. Current authorization is not verified.</p>`:''}
     </div>
-    ${p?`<nav class="jumps" aria-label="Profile sections"><a href="#products">Products</a><a href="#history">Security history</a><a href="#notices">Notification channels</a></nav>
+    ${p?`<nav class="jumps" aria-label="Profile sections"><a href="#products">Products</a><a href="#history">Security history</a><a href="#notices">Notification channels</a>${reviewed?link('/compare/?focus='+id,'Compare incident responses →'):''}${contribute}</nav>
       ${company(v,config)}<div class="detail-layout"><div>${products(p)}${timeline(v,names,offline)}</div>
       <aside>${channels(v)}${listings(v)}<p class="fineprint">Company and products checked ${date(p.checked)}.</p></aside></div>`:
+      v.incident_stub?`<nav class="jumps" aria-label="Incident stub sections">${link('#history','Security history')}${link('#notices','Notification channels')}${contribute}</nav>
+        <div class="detail-layout"><div>${timeline(v,names,offline)}</div>
+        <aside><section class="stub-invite"><h2>Help complete this profile</h2>
+          <p>We have public incident evidence for ${esc(v.vendor)}. Company details, product coverage and the wider history still need research.</p>
+          ${v.products?`<p><strong>Product context</strong><br>${esc(v.products)}</p>`:''}
+          ${v.aliases.length?`<p>Also known as ${v.aliases.map(esc).join(', ')}.</p>`:''}
+          ${contribute}</section>${channels(v)}${listings(v)}</aside></div>`:
       `<div class="basic"><p>${v.related_profile_id?
           `See the ${link('/vendors/'+v.related_profile_id+'/',names.get(v.related_profile_id)+' profile and incident history')}. Each record identifies the product or service involved.`:
           `Company details and incident history are outside the current profile review. ${link('/methodology/','Read the selection criteria')}`}</p>
         ${v.products?`<p>Product or service context · ${esc(v.products)}</p>`:''}
         ${v.aliases.length?`<p>Known names · ${v.aliases.map(esc).join(', ')}</p>`:''}
-        ${channels(v)}${listings(v)}</div>`}
+        <p>${contribute}</p>${channels(v)}${listings(v)}</div>`}
   </article>`
 }
 
-export function vendorPage(v,names,config) {
-  return shell(v.vendor,vendorContent(v,names,config),
+export function vendorPage(v,names,config,reviewed=false) {
+  return shell(v.vendor,vendorContent(v,names,config,false,reviewed),
     `<link rel="alternate" type="text/markdown" href="/vendors/${v.vendor_id}.md"><link rel="alternate" type="application/json" href="/api/v1/vendors/${v.vendor_id}">`)
 }
 
@@ -234,7 +254,7 @@ export function methodContent(model, copy) {
   return `<article class="method" id="method">
     <h1>Coverage and selection</h1>
     <p>We screened ${model.directory.vendors.length} directory listings. This edition covers ${model.top.length} MSP-focused vendors. The comparison notes below link to the evidence used for selection.</p>
-    ${md.render(copy)}
+    ${md.render(copy).replace('<h2>How we compare incident responses</h2>','<h2 id="response-method">How we compare incident responses</h2>')}
     <h2>Company comparisons</h2>
     <p>Source checks are dated individually. Dates show when we checked a claim. A source may refer to an earlier period.</p>
     ${[['MSP vendors considered for full profiles',model.rankings],['Other comparisons',compared.filter(v=>!model.rankings.includes(v))]].map(([label,items])=>
@@ -246,7 +266,7 @@ export const methodPage = content => shell('Coverage and selection',content)
 
 // A single reviewed, portable reading copy. No remote JavaScript or data requests.
 export function offlineGuide(model,names,method,css) {
-  const chapters=model.top.map(v=>vendorContent(v,names,model.config,true)
+  const chapters=[...model.top,...model.directory.vendors.filter(v=>v.incident_stub)].map(v=>vendorContent(v,names,model.config,true)
     .replace(/href="#(products|history|notices)"/g, 'href="#'+v.vendor_id+'-$1"')
     .replace(/id="(products|history|notices|\d{4}-[^"]+)"/g, 'id="'+v.vendor_id+'-$1"')).join('\n')
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">

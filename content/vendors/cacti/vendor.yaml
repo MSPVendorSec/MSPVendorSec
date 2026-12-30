@@ -1,0 +1,11 @@
+name: Cacti
+category: Network monitoring
+product_hint: Cacti Core
+aliases:
+  - Cacti Project
+discovery:
+  - source_id: msp-incidents-summaries
+    listed_name: Cacti
+    discovered_on: 2026-12-30
+    identity_reference: https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g
+channels: []

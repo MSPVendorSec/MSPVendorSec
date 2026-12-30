@@ -1464,3 +1464,21 @@
   included_vendor_count: 1
   omitted_non_target_count: 0
   source_kind: official_product_identity
+- source_id: msp-incidents-summaries
+  event: MSP Incidents · summaries reviewed on 30 December 2026
+  url: https://mspincidents.com/#incidents
+  retrieved: 2026-12-30
+  note: Public leads for the incident review. Counts cover summaries and new vendor entries only. Other rows can match existing vendors, overlap or describe routine notices.
+  listed_rows: 37
+  included_vendor_count: 13
+  omitted_non_target_count: 0
+  source_kind: incident_evidence
+- source_id: msp-incidents-alerts
+  event: MSP Incidents · alerts reviewed on 30 December 2026
+  url: https://mspincidents.com/#alerts
+  retrieved: 2026-12-30
+  note: Public leads for the incident review. Counts cover alerts and new vendor entries only. Other rows can match existing vendors, overlap or describe routine notices.
+  listed_rows: 250
+  included_vendor_count: 6
+  omitted_non_target_count: 0
+  source_kind: incident_evidence
