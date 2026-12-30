@@ -2,7 +2,7 @@ const directory=JSON.parse(assets['/vendors.json']);
 const meta={version:directory.version,updated:directory.updated,profile_count:directory.profile_count,incident_count:directory.incident_count,review_date:directory.review_date,coverage:directory.coverage,vendor_count:directory.vendors.length,channel_count:directory.vendors.reduce((n,v)=>n+v.channels.length,0),vendors_with_routes:directory.vendors.filter(v=>v.route_status==='routes_catalogued').length,discovery_only_count:directory.vendors.filter(v=>v.route_status==='needs_review').length,discovery_source_count:directory.discovery_sources.length,schema_url:'/schema.json'};
 const types={'.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.json':'application/json; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/markdown; charset=utf-8'};
 const typeOf=p=>p.endsWith('/')?types['.html']:types[p.slice(p.lastIndexOf('.'))]||'application/octet-stream';
-const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Link':'</llms.txt>; rel="describedby", </index.md>; rel="alternate"; type="text/markdown", </vendors.json>; rel="alternate"; type="application/json"'};
+const headers={...(sourceRevision?{'X-Directory-Revision':sourceRevision}:{}),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Link':'</llms.txt>; rel="describedby", </index.md>; rel="alternate"; type="text/markdown", </vendors.json>; rel="alternate"; type="application/json"'};
 const respond=(body,code=200,type='application/json; charset=utf-8',extra={})=>new Response(body,{status:code,headers:{...headers,'Content-Type':type,...extra}});
 const json=(obj,code=200)=>respond(JSON.stringify(obj),code);
 const norm=x=>String(x??'').trim().toLowerCase();

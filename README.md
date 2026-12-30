@@ -1,6 +1,6 @@
 # MSPVendorSec
 
-**MSP Security Notices** helps managed service providers check what a vendor supplies, who hosts it, which security events have been reported and where to look for updates.
+[**MSP Security Notices**](https://www.mspvendorsec.com/) helps managed service providers check what a vendor supplies, who hosts it, which security events have been reported and where to look for updates.
 
 [Browse the 100 vendor profiles](docs/review-2026-12-29.md#vendor-profiles) · [Read the incident index](docs/review-2026-12-29.md#incident-index) · [Review the evidence criteria](content/methodology.md) · [Agent instructions](AGENTS.md)
 
@@ -11,6 +11,17 @@ The directory includes 45 Microsoft CSP distributor records and 97 password mana
 Build locally for the full directory, related-brand links, searchable notification routes, severity and hosting filters, and annual incident charts. The build also creates a standalone HTML guide and a spreadsheet-ready incident CSV.
 
 The editable records live in [content](content/). One Node build renders the directory, individual vendor pages, a portable guide, Markdown, JSON, CSV and the existing read-only REST and MCP interfaces. No authoring database, browser session or vendor API credentials are required.
+
+## Publish a change
+
+The `main` branch of this repository is the source of truth. [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) watches that branch and deploys [www.mspvendorsec.com](https://www.mspvendorsec.com/). There is one production deployment path. GitHub Pages and a second deployment workflow are unnecessary.
+
+1. Edit the Markdown or YAML under [content](content/). Check that every claim and link is suitable for public release. The repository itself is public, so perform this review **before pushing**.
+2. Run `npm run check` and inspect the changed page or export locally. Push or merge the reviewed changes into `main`.
+3. Cloudflare runs `npx wrangler deploy`. The [Wrangler configuration](wrangler.jsonc) runs `npm run check` before upload. A failed check leaves the previous deployment serving traffic.
+4. Check the Cloudflare build for that commit. Compare `git rev-parse origin/main` after fetching with the `X-Directory-Revision` response header from `curl -sSI https://www.mspvendorsec.com/api/v1/meta`. If an update needs reverting, revert its commit on GitHub and let the same build run.
+
+Publish vendor announcements, official subscription routes and attributed public reporting. Keep client records, correspondence, personal contact details, credentials and signed or private links out of the repository. [Public content checks](scripts/public-content.mjs) catch common mistakes. They cannot determine whether a claim is public or a source is trustworthy.
 
 ## Build and read
 
@@ -84,7 +95,7 @@ There is no separate chart dataset to edit. After a change, run `npm run check` 
 
 ## Where the outputs come from
 
-[The loader](scripts/catalogue.mjs) parses safe YAML, validates front matter, ranks vendors and joins incidents. [Page templates](templates/pages.mjs) and [exports](scripts/exports.mjs) read the same objects. [The router](worker/routes.mjs) and generated contents are bundled into `dist/server/index.js` with `dist/.openai/hosting.json`. Keeping data in the generated bundle lets a request succeed without an external lookup. Watch bundle size and build time if all vendors gain long histories.
+[The loader](scripts/catalogue.mjs) parses safe YAML, validates front matter, ranks vendors and joins incidents. [Page templates](templates/pages.mjs) and [exports](scripts/exports.mjs) read the same objects. [The router](worker/routes.mjs) and generated contents are bundled into the single Worker entry point `dist/server/index.js`. Keeping data in the generated bundle lets a request succeed without an external lookup. Watch bundle size and build time if all vendors gain long histories.
 
 | Reader | Path |
 | --- | --- |
@@ -97,4 +108,4 @@ There is no separate chart dataset to edit. After a change, run `npm run check` 
 
 Either single-model filter includes records tagged `both`. The explicit `both` filter selects only records covering both. Each incident appears once in the CSV and API.
 
-The portable guide is a reading copy of the selected records. Deployment is independent of building. The preview uses the local server for internal pages. With no `origin` in `content/directory.yaml`, agent links are relative to the site root. A deployment can supply an HTTPS origin without a trailing slash. Keep project-specific hosting files local. A clean checkout builds and tests without a linked project.
+The portable guide and CSV stay in `preview/` for local use. The Worker serves its own exports. Agent links are relative to the site root unless `content/directory.yaml` specifies a public HTTPS origin. A local build or preview requires no Cloudflare credentials and makes no deployment.

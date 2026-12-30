@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { parseDocument } from 'yaml'
 import Ajv from 'ajv/dist/2020.js'
 import formats from 'ajv-formats'
+import {publicLink, publicText} from './public-content.mjs'
 
 export const root = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
 export const assert = (ok, message) => { if (!ok) throw new Error(message) }
@@ -12,7 +13,11 @@ export function pathTo(name) {
   assert(realpathSync(path) === path && !name.includes('..'), 'Unexpected path or redirect at ' + name)
   return path
 }
-export const read = name => readFileSync(pathTo(name), 'utf8').replace(/\r\n/g, '\n')
+export function read(name) {
+  const text=readFileSync(pathTo(name),'utf8').replace(/\r\n/g,'\n')
+  if (name.startsWith('content/')) publicText(text,name)
+  return text
+}
 const list = name => readdirSync(pathTo(name)).sort()
 export const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const today = new Date().toISOString().slice(0, 10)
@@ -54,10 +59,10 @@ function checkValues(value, file) {
   for (const [key, x] of Object.entries(value)) {
     assert(!['__proto__','constructor','prototype'].includes(key), file + ' unsafe key ' + key)
     if (x != null && ['url','profile_url','machine_feed_url','identity_reference','logo_file','listed_website','source','origin'].includes(key)) {
-      let url
-      try { url = new URL(x) } catch {}
-      assert(url?.protocol === 'https:' && !url.username && !url.password && !/[\s\\<>"\u0000-\u001f]/.test(x), file + ' invalid HTTPS link ' + x)
+      publicLink(x,file)
     }
+    // Also check decoded values such as quoted YAML strings.
+    if (typeof x === 'string') publicText(x,file)
     if (x != null && ['checked','review_date','discovered_on','retrieved','date'].includes(key)) date(x,file)
     checkValues(x,file)
   }
@@ -127,6 +132,7 @@ export function readDirectory() {
   assert(Number.isInteger(config.profile_limit) && config.profile_limit > 0, 'Check profile_limit')
   assert(Number.isSafeInteger(config.reach_scale_max) && config.reach_scale_max > 0, 'Check reach_scale_max')
   const discovery = yaml('content/discovery.yaml')
+  for (const row of discovery) keys(row, ['source_id','event','url','retrieved','note','listed_rows','included_vendor_count','omitted_non_target_count','source_kind'], 'discovery.yaml')
   checkValues(discovery,'discovery.yaml')
   unique(discovery.map(s=>s.source_id),'discovery.yaml')
   const sources = new Map(discovery.map(s=>[s.source_id,s]))
